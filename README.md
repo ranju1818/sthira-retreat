@@ -1,0 +1,148 @@
+# STHIRA
+
+Website for STHIRA, a yoga and wellness retreat brand based in Malta. Two offerings share one identity: STHIRA Yoga and STHIRA Retreats.
+
+**Status: preview.** The site is enquiry-first. Nothing can be booked or paid for. Retreat dates, venue, price and collaborating practitioners are proposed and are labelled as such throughout. The preview is blocked from search engines.
+
+## Stack
+
+- Next.js 16 (App Router, Cache Components), React 19, TypeScript
+- Tailwind CSS 4 with design tokens in `src/app/globals.css`
+- Motion for React, used sparingly and disabled under `prefers-reduced-motion`
+- Supabase for the database and admin authentication
+- Zod for validation
+- Resend for enquiry notification emails (optional)
+- Playwright and axe for end-to-end and accessibility tests
+
+## Pages
+
+Public: `/`, `/yoga`, `/retreats`, `/retreats/malta`, `/experiences`, `/experiences/sound`, `/experiences/meditation`, `/our-people`, `/about`, `/malta`, `/private-experiences`, `/contact`, `/privacy`, `/terms`
+
+Admin (sign-in required): `/admin`, `/admin/enquiries`, `/admin/enquiries/[id]`, `/admin/retreats`, `/admin/experiences`, `/admin/practitioners`
+
+## Local development
+
+Requirements: Node 20 or newer, Docker (for the local Supabase stack).
+
+```bash
+npm install
+npm run db:start          # starts Postgres, Auth and the REST API in Docker
+npx supabase status       # prints the local API URL and publishable key
+cp .env.example .env.local
+# set SUPABASE_URL and SUPABASE_PUBLISHABLE_KEY in .env.local from the status output
+npm run dev
+```
+
+The site runs at http://localhost:3000. Without Supabase variables the public pages still render from the seed content in `src/content/seed.ts`, and every enquiry form shows a notice and cannot be sent. A visitor is never shown a success message unless the database confirmed the save.
+
+### Create an admin
+
+Admin access needs a Supabase Auth user whose id is listed in `public.admins`.
+
+1. In the Supabase dashboard, open Authentication, Users, and add a user with an email and password. Public sign-up is switched off in `supabase/config.jsonc` and should stay off in the hosted project.
+2. In the SQL editor, run:
+
+```sql
+insert into public.admins (user_id, email)
+select id, email from auth.users where email = 'you@example.com';
+```
+
+Remove a row from `public.admins` to revoke access.
+
+## Environment variables
+
+See `.env.example` for the full list with comments.
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `SUPABASE_URL` | For forms and admin | Supabase project URL |
+| `SUPABASE_PUBLISHABLE_KEY` | For forms and admin | Publishable (anon) key. Server-side only |
+| `NEXT_PUBLIC_SITE_URL` | Recommended | Canonical URL. Falls back to `VERCEL_URL` |
+| `NEXT_PUBLIC_SITE_INDEXABLE` | No | Search engines are blocked unless this is exactly `true` |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | No | Shown on the site once confirmed |
+| `NEXT_PUBLIC_INSTAGRAM_URL` | No | Shown in the footer once confirmed |
+| `RESEND_API_KEY`, `ENQUIRY_FROM_EMAIL`, `ENQUIRY_NOTIFY_TO` | No | Enquiry notification emails. All three are needed |
+| `IP_HASH_SALT` | Recommended | Salt for hashing IP addresses used in rate limiting |
+
+The application never uses the Supabase service-role or secret key. Do not add it.
+
+## How enquiries work
+
+1. A visitor fills in a form. `src/components/enquiry-form.tsx` handles loading, error and success states.
+2. The server action `src/app/actions/enquiry.ts` checks a honeypot field and a minimum fill time, validates with Zod, and hashes the sender's IP address with a salt.
+3. It calls the Postgres function `public.submit_enquiry`, which validates again, applies rate limits (5 per hour per address, 3 per hour per email, 120 per hour overall) and inserts the row.
+4. If Resend is configured, operators get a short notification with a link to the enquiry in `/admin`. The message body is not included in the email.
+5. Only then does the visitor see the success state.
+
+The `enquiries` table is closed to the public API. Visitors can only call `submit_enquiry`. Admins read and update enquiries through their own signed-in session, and row level security checks `public.admins` on every query.
+
+## Admin and content
+
+- **Enquiries:** list with status and type filters, detail view, lead status (New, Contacted, Qualified, Converted, Closed), internal notes, and permanent deletion for erasure requests.
+- **Retreats:** headline details, publication state (draft hides the page) and confirmation state (proposed shows a Proposed label).
+- **Experiences:** titles, summaries and publication state.
+- **Practitioners:** name, role, introduction, website, approval state and whether the person is shown publicly. Anyone not approved is labelled as proposed or awaiting confirmation on the site.
+
+Longer editorial copy (the day-by-day programme, FAQs, destination text) lives in `src/content/` and is edited in code.
+
+## Database
+
+Schema, policies, functions and seed rows are in `supabase/migrations/`. To apply them to a hosted project:
+
+```bash
+npx supabase link --project-ref <project-ref>
+npx supabase db push
+```
+
+`npm run db:reset` rebuilds the local database from the migrations.
+
+## Tests and checks
+
+```bash
+npm run lint
+npm run typecheck
+npm run build
+npm run db:start && npm run test:e2e
+```
+
+The end-to-end suite runs against a production build and the local Supabase stack. It creates its own test accounts, clears the local `enquiries` table at the start of each run, and reads local keys from `supabase status`, so no credentials are stored in the repository. Do not point it at a hosted project.
+
+Coverage: every public page (status, heading, metadata, noindex, overflow, alt text, console errors), desktop and mobile navigation, keyboard access, form validation, database persistence, spam protection, rate limiting, public API lockdown, admin authentication and authorisation, the enquiry workflow, content publishing, reduced motion, and WCAG A and AA checks with axe.
+
+## Deployment (Vercel preview)
+
+1. Create a new Vercel project and import this repository only. Do not reuse another project.
+2. Set the production branch to `main` and deploy the feature branch as a preview.
+3. Add the variables above to the **Preview** environment. Leave `NEXT_PUBLIC_SITE_INDEXABLE` unset.
+4. Turn on Vercel Deployment Protection for previews if your plan includes it.
+5. Do not attach a custom domain until the launch checklist is complete.
+
+Indexing is blocked in three places while `NEXT_PUBLIC_SITE_INDEXABLE` is unset: `robots.txt`, the robots meta tag, and an `X-Robots-Tag` response header.
+
+## Design system
+
+- **Palette:** warm ivory, forest olive, sage, sand, terracotta and warm charcoal, defined as tokens in `globals.css`. Terracotta is the single accent.
+- **Type:** Cormorant Garamond for headings, Hanken Grotesk for text. Both are self-hosted from `src/fonts` under the SIL Open Font License.
+- **Shape:** square corners throughout.
+- **Motion:** content fades up once as it enters the viewport, the hero photograph settles on load, and the experiences index cross-fades its image. All of it is skipped under reduced motion.
+- **Components:** `src/components/ui.tsx` (buttons, links, photos, tags, FAQ), `src/components/sections.tsx` (heroes, programme, people, call to action), `src/components/enquiry-form.tsx`.
+
+## Imagery
+
+All photographs are licensed stock images, used for illustration. They do not show STHIRA retreats, venues, teachers or guests, and the site says so in the footer. Sources, photographers and licences are recorded in `IMAGE_CREDITS.md` and `src/content/images.json`. Replace them with commissioned photography before launch.
+
+## Before a production launch
+
+- [ ] Confirm business facts: legal entity, contact email, social profiles, founder introduction
+- [ ] Written approval from each named collaborator, then update their approval state in `/admin/practitioners`
+- [ ] Confirm the arrangement with Surf Creative Solutions, or remove the references
+- [ ] Legal review of `/privacy` and `/terms`, including package travel rules, consumer terms and insurance
+- [ ] Verify practitioner qualifications and insurance
+- [ ] Replace stock imagery with real, consented photography
+- [ ] Decide data retention and record data processing agreements with Supabase, Vercel and Resend
+- [ ] Create the production Supabase project in an EU region, apply migrations, create admin users, keep public sign-up off
+- [ ] Verify a sending domain in Resend and set the three email variables
+- [ ] Set a strong `IP_HASH_SALT`
+- [ ] Add a CAPTCHA such as Cloudflare Turnstile if spam appears
+- [ ] Set `NEXT_PUBLIC_SITE_URL` to the live domain and `NEXT_PUBLIC_SITE_INDEXABLE=true` only at launch
+- [ ] Run the full test suite against the production build
