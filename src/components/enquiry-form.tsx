@@ -63,7 +63,7 @@ export function EnquiryForm({
   defaultType = "general",
   types = ENQUIRY_TYPES,
   sourcePath,
-  submitLabel = "Send enquiry",
+  submitLabel,
 }: {
   /** False when the backend is not configured. The form is then inert. */
   enabled: boolean;
@@ -270,7 +270,7 @@ export function EnquiryForm({
             aria-busy={pending}
             className="inline-flex items-center justify-center gap-3 whitespace-nowrap bg-olive px-8 py-4 text-[0.8125rem] font-medium uppercase leading-none tracking-[0.14em] text-ivory transition-colors duration-300 hover:bg-olive-deep active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {pending ? "Sending" : submitLabel}
+            {pending ? "Sending" : (submitLabel ?? (type === "retreat" ? "Register interest" : "Send enquiry"))}
             {pending ? (
               <span aria-hidden className="h-3.5 w-3.5 animate-spin rounded-full border border-ivory/40 border-t-ivory" />
             ) : null}

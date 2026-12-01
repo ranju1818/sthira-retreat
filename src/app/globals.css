@@ -135,11 +135,6 @@
     html {
       scroll-behavior: auto;
     }
-    /* Scroll-reveal content is simply present. No fade, no movement. */
-    .reveal {
-      opacity: 1 !important;
-      transform: none !important;
-    }
     *,
     *::before,
     *::after {
@@ -243,5 +238,14 @@
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
     text-underline-offset: 0.3em;
+  }
+}
+
+/* Reduced motion: scroll-reveal content is simply present. No fade, no
+   movement. Unlayered and important so it beats Motion's inline styles. */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }

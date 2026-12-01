@@ -201,7 +201,7 @@ export default async function MaltaRetreatPage() {
       </section>
 
       {/* Suitability */}
-      <section className="section">
+      <section className="section bg-ivory-deep">
         <div className="shell grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <Reveal>
@@ -219,7 +219,7 @@ export default async function MaltaRetreatPage() {
       </section>
 
       {/* FAQ */}
-      <section className="section bg-ivory-deep">
+      <section className="section">
         <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <Reveal>

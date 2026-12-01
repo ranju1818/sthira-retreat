@@ -122,8 +122,12 @@ export function Photo({
   imageClassName?: string;
 }) {
   const image = getImage(slot);
+  // Callers may set their own position or placeholder colour. Avoid emitting
+  // two competing utilities, where stylesheet order would decide the winner.
+  const positioned = /\b(absolute|fixed|sticky)\b/.test(className ?? "");
+  const coloured = /\bbg-/.test(className ?? "");
   return (
-    <div className={cx("relative overflow-hidden bg-sand-soft", className)}>
+    <div className={cx(!positioned && "relative", "overflow-hidden", !coloured && "bg-sand-soft", className)}>
       {image ? (
         <Image
           src={image.file}

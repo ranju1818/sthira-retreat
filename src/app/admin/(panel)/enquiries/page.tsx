@@ -103,8 +103,8 @@ export default async function AdminEnquiriesPage({
             <thead>
               <tr className="border-b border-charcoal/30 text-[0.8125rem] text-ink-soft">
                 <th scope="col" className="py-2 pr-4 font-medium">Name</th>
-                <th scope="col" className="py-2 pr-4 font-medium">Type</th>
                 <th scope="col" className="py-2 pr-4 font-medium">Status</th>
+                <th scope="col" className="py-2 pr-4 font-medium">Type</th>
                 <th scope="col" className="py-2 pr-4 font-medium">People</th>
                 <th scope="col" className="py-2 pr-4 font-medium">Country</th>
                 <th scope="col" className="py-2 font-medium">Received</th>
@@ -119,7 +119,6 @@ export default async function AdminEnquiriesPage({
                     </Link>
                     <span className="block text-[0.8125rem] font-normal text-ink-soft">{enquiry.email}</span>
                   </th>
-                  <td className="py-3 pr-4">{ENQUIRY_TYPE_LABELS[enquiry.type as EnquiryType]}</td>
                   <td className="py-3 pr-4">
                     <span
                       className={`inline-block border px-2 py-0.5 text-[0.75rem] ${
@@ -129,6 +128,7 @@ export default async function AdminEnquiriesPage({
                       {ENQUIRY_STATUS_LABELS[enquiry.status as EnquiryStatus]}
                     </span>
                   </td>
+                  <td className="py-3 pr-4">{ENQUIRY_TYPE_LABELS[enquiry.type as EnquiryType]}</td>
                   <td className="py-3 pr-4 tabular-nums">{enquiry.participants ?? ""}</td>
                   <td className="py-3 pr-4">{enquiry.country ?? ""}</td>
                   <td className="py-3 text-ink-soft">{formatDateTime(enquiry.created_at)}</td>
