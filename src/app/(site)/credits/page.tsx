@@ -1,0 +1,75 @@
+import type { Metadata } from "next";
+import { PlainHero } from "@/components/sections";
+import { getAllImages } from "@/content/images";
+
+export const metadata: Metadata = {
+  title: "Image credits",
+  description:
+    "Photographers, sources and licences for the stock photography used on the STHIRA preview. The images are illustrative and do not show STHIRA retreats.",
+  alternates: { canonical: "/credits" },
+};
+
+export default function CreditsPage() {
+  const images = getAllImages();
+
+  return (
+    <>
+      <PlainHero
+        label="Credits"
+        title="Image credits"
+        lede="The photographs on this preview are stock images from Wikimedia Commons, used for illustration. They do not show STHIRA retreats, venues, teachers or guests."
+      />
+      <section className="section-tight">
+        <div className="shell">
+          <p className="max-w-[68ch] text-ink-soft">
+            Each image is used under the licence shown and has been resized, and in some cases cropped, from the
+            original. Where an image is under a Creative Commons ShareAlike licence, our adapted version is available
+            under the same licence. Thank you to the photographers.
+          </p>
+          <ul className="mt-12 grid gap-x-10 gap-y-8 border-t border-line pt-10 md:grid-cols-2">
+            {images.map((image) => (
+              <li key={image.file} className="border-b border-line pb-8 text-[0.9375rem]">
+                <p className="font-serif text-[1.3rem] leading-snug">{image.alt}</p>
+                <dl className="mt-3 space-y-1 text-ink-soft">
+                  <div className="flex gap-2">
+                    <dt className="shrink-0">Photograph:</dt>
+                    <dd className="min-w-0 break-words">
+                      <a href={image.sourceUrl} className="link" rel="noopener noreferrer" target="_blank">
+                        {image.title}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>{" "}
+                      by{" "}
+                      <a href={image.photographerUrl} className="link" rel="noopener noreferrer" target="_blank">
+                        {image.photographer}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    </dd>
+                  </div>
+                  <div className="flex gap-2">
+                    <dt className="shrink-0">Licence:</dt>
+                    <dd>
+                      <a href={image.licenceUrl} className="link" rel="noopener noreferrer license" target="_blank">
+                        {image.licence}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    </dd>
+                  </div>
+                  <div className="flex gap-2">
+                    <dt className="shrink-0">Changes:</dt>
+                    <dd>{image.changes}</dd>
+                  </div>
+                  {image.location ? (
+                    <div className="flex gap-2">
+                      <dt className="shrink-0">Location:</dt>
+                      <dd>{image.location}</dd>
+                    </div>
+                  ) : null}
+                </dl>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </>
+  );
+}

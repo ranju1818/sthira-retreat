@@ -72,7 +72,7 @@ export function ExperienceIndex({ items }: { items: ExperienceIndexItem[] }) {
 
       {/* Small screens */}
       <ul
-        className="-mx-[clamp(1.25rem,4vw,3.5rem)] flex snap-x snap-mandatory gap-5 overflow-x-auto px-[clamp(1.25rem,4vw,3.5rem)] pb-4 lg:hidden"
+        className="-mx-[clamp(1.25rem,4vw,3.5rem)] flex snap-x snap-mandatory scroll-px-[clamp(1.25rem,4vw,3.5rem)] gap-5 overflow-x-auto px-[clamp(1.25rem,4vw,3.5rem)] pb-4 lg:hidden"
         aria-label="Experiences"
       >
         {items.map((item) => (

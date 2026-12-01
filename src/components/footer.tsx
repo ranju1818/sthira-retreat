@@ -70,6 +70,11 @@ export function Footer() {
                   Terms
                 </Link>
               </li>
+              <li>
+                <Link href="/credits" className="link">
+                  Image credits
+                </Link>
+              </li>
             </ul>
           </div>
         </div>

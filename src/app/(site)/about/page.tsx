@@ -48,11 +48,12 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        image="about"
+        image="malta-countryside"
         label="About STHIRA"
         title={
           <>
-            Rooted in stillness. <em className="font-normal italic">Open to transformation.</em>
+            <span className="block">Rooted in stillness.</span>
+            <em className="block font-normal italic">Open to transformation.</em>
           </>
         }
       />
@@ -119,7 +120,7 @@ export default function AboutPage() {
         <div className="shell grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <Reveal>
-              <Photo slot="philosophy" sizes="(min-width: 1024px) 38vw, 100vw" className="aspect-[4/5]" />
+              <Photo slot="about" sizes="(min-width: 1024px) 38vw, 100vw" className="aspect-[4/5]" />
             </Reveal>
           </div>
           <div className="lg:col-span-6 lg:col-start-7">

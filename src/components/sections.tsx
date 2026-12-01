@@ -16,8 +16,10 @@ export function PageHero({
   lede,
   children,
   tall = false,
+  focal,
 }: {
   image: ImageSlot;
+  focal?: string;
   label?: string;
   title: ReactNode;
   lede?: ReactNode;
@@ -32,12 +34,17 @@ export function PageHero({
       )}
     >
       <HeroSettle>
-        <Photo slot={image} sizes="100vw" priority className="absolute inset-0 h-full w-full bg-olive-deep" />
+        <Photo
+          slot={image}
+          // The hero crops a landscape photo to the viewport, so narrow screens need a wider source than 100vw.
+          sizes="(max-width: 640px) 320vw, (max-width: 1024px) 170vw, 100vw"
+          priority
+          focal={focal} className="absolute inset-0 h-full w-full bg-olive-deep" />
       </HeroSettle>
       {/* Scrim keeps text at AA contrast over any photograph. */}
       <div
         aria-hidden
-        className="absolute inset-0 bg-linear-to-t from-olive-deep/90 via-olive-deep/35 to-olive-deep/20"
+        className="absolute inset-0 bg-linear-to-t from-olive-deep/95 via-olive-deep/60 via-45% to-olive-deep/25"
       />
       <div className="shell relative pb-14 pt-40 md:pb-20">
         <div className="max-w-4xl">

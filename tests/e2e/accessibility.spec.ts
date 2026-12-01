@@ -16,6 +16,7 @@ const routes = [
   "/contact",
   "/privacy",
   "/terms",
+  "/credits",
   "/admin/login",
 ];
 

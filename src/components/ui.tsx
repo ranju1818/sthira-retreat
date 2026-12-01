@@ -114,12 +114,15 @@ export function Photo({
   priority = false,
   className,
   imageClassName,
+  focal,
 }: {
   slot: ImageSlot;
   sizes: string;
   priority?: boolean;
   className?: string;
   imageClassName?: string;
+  /** Overrides the image's default focal point for this crop (CSS object-position). */
+  focal?: string;
 }) {
   const image = getImage(slot);
   // Callers may set their own position or placeholder colour. Avoid emitting
@@ -136,7 +139,7 @@ export function Photo({
           sizes={sizes}
           priority={priority}
           className={cx("object-cover", imageClassName)}
-          style={{ objectPosition: image.focal || "center" }}
+          style={{ objectPosition: focal || image.focal || "center" }}
         />
       ) : null}
     </div>

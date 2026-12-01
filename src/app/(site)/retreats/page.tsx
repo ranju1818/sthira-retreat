@@ -57,7 +57,7 @@ export default async function RetreatsPage() {
   return (
     <>
       <PageHero
-        image="exp-retreat"
+        image="hero-alt-1"
         label="STHIRA Retreats"
         title="A few days, well spent."
         lede="Small retreats that bring yoga, breath, meditation and sound together, with room left for rest."

@@ -22,7 +22,7 @@ export default function YogaPage() {
   return (
     <>
       <PageHero
-        image="yoga-2"
+        image="day-2"
         label="STHIRA Yoga"
         title="Practice that steadies."
         lede="Yoga taught slowly enough to feel, with the breath leading and the teaching shaped to the person in the room."

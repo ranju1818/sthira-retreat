@@ -55,7 +55,7 @@ export const retreatsIndexEntry: ExperienceDetail = {
   title: "Retreats",
   summary: "Three days in Malta, and private retreats shaped around your group.",
   href: "/retreats",
-  image: "exp-retreat",
+  image: "hero-alt-2",
   line: "A few days away, in good company.",
 };
 

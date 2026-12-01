@@ -66,7 +66,7 @@ export default function PrivateExperiencesPage() {
 
       <section className="bg-ivory-deep">
         <div className="grid lg:grid-cols-12">
-          <Photo slot="yoga-2" sizes="(min-width: 1024px) 42vw, 100vw" className="aspect-[4/3] lg:col-span-5 lg:aspect-auto" />
+          <Photo slot="exp-meditation" sizes="(min-width: 1024px) 42vw, 100vw" className="aspect-[4/3] lg:col-span-5 lg:aspect-auto" />
           <div className="section px-[clamp(1.25rem,4vw,3.5rem)] lg:col-span-7 lg:pl-20 lg:pr-[max(clamp(1.25rem,4vw,3.5rem),calc((100vw-84rem)/2+3.5rem))]">
             <Reveal>
               <SectionHeading

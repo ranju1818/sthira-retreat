@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ArrowLink, Photo, SectionHeading } from "@/components/ui";
 import { CtaBand, DefinitionGrid, PageHero } from "@/components/sections";
 import { Reveal } from "@/components/reveal";
@@ -52,8 +53,10 @@ export default function MaltaPage() {
           </Reveal>
         </div>
         <p className="shell mt-6 text-[0.8125rem] text-ink-soft">
-          Photographs show Malta and Gozo. They are stock images, not a STHIRA venue. Credits are listed in the project
-          repository.
+          Photographs show Malta and Gozo. They are stock images, not a STHIRA venue.{" "}
+          <Link href="/credits" className="link">
+            Image credits
+          </Link>
         </p>
       </section>
 

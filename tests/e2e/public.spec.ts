@@ -15,6 +15,7 @@ const routes = [
   "/contact",
   "/privacy",
   "/terms",
+  "/credits",
 ];
 
 test.use({ reducedMotion: "reduce" });

@@ -72,7 +72,7 @@ export default async function HomePage() {
       {/* Philosophy */}
       <section className="section">
         <div className="shell grid items-start gap-14 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-6">
             <Reveal>
               <p className="label mb-6 text-terracotta-deep">The STHIRA philosophy</p>
               <h2 className="display-1">
@@ -80,7 +80,7 @@ export default async function HomePage() {
               </h2>
             </Reveal>
             <Reveal delay={0.1}>
-              <div className="mt-10 max-w-[56ch] space-y-5 lg:ml-[16%]">
+              <div className="mt-10 max-w-[56ch] space-y-5 lg:ml-[14%]">
                 <p className="lede">
                   Sthira is a Sanskrit word for what is steady, stable and grounded. In the Yoga Sutras, Patanjali pairs
                   it with sukha, ease, in a single line on how to practise.
@@ -95,9 +95,9 @@ export default async function HomePage() {
               </div>
             </Reveal>
           </div>
-          <div className="lg:col-span-4 lg:col-start-9 lg:pt-24">
+          <div className="lg:col-span-5 lg:col-start-8 lg:pt-10">
             <Reveal delay={0.15}>
-              <Photo slot="philosophy" sizes="(min-width: 1024px) 30vw, 100vw" className="aspect-[4/5]" />
+              <Photo slot="philosophy" sizes="(min-width: 1024px) 38vw, 100vw" className="aspect-[4/5]" />
               <figure className="mt-7">
                 <blockquote className="font-serif text-[1.75rem] italic leading-[1.25]" lang="sa-Latn">
                   sthira sukham āsanam

@@ -25,7 +25,7 @@ export default async function ExperiencesPage() {
   return (
     <>
       <PageHero
-        image="exp-meditation"
+        image="meditation-2"
         label="Experiences"
         title="Different ways into stillness."
         lede="Movement, sound, breath and sitting each open a different door. Try one, or let us bring several together."

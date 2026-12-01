@@ -24,7 +24,8 @@ export default async function MeditationPage() {
   return (
     <>
       <PageHero
-        image="exp-breath"
+        image="day-3"
+        focal="32% 50%"
         title="Meditation and breath"
         lede="Two of the quietest practices in yoga, and often the ones people take home with them."
       >
