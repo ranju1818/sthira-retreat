@@ -111,13 +111,17 @@ The suite has 92 passing checks across a desktop and a mobile project. Coverage:
 
 ## Hosted Supabase project
 
-The hosted project has not been created yet. To set it up:
+A hosted project named `sthira` exists in the EU (Frankfurt, `eu-central-1`). The schema and seed content in `supabase/migrations/` are applied to it, and the migration filename matches the version recorded there.
 
-1. Create a new Supabase project in an EU region. Do not reuse a project from another product.
-2. Apply the schema: `npx supabase link --project-ref <project-ref>` then `npx supabase db push`. This also inserts the seed content.
-3. In Authentication settings, turn off public sign-ups.
-4. Add your admin user and insert it into `public.admins` (see "Create an admin" above).
-5. Copy the project URL and the publishable key into the Vercel Preview environment as `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`.
+Still to do in the Supabase dashboard:
+
+1. Authentication, Sign In / Providers: turn off "Allow new users to sign up". Sign-ups cannot reach any data, because access depends on `public.admins`, but there is no reason to leave them open.
+2. Add your admin user and insert it into `public.admins` (see "Create an admin" above).
+3. Copy the project URL and the publishable key from Project Settings, API, into the Vercel Preview environment as `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`.
+
+The database linter reports that `public.submit_enquiry` is a security definer function callable without signing in. That is intended: it is the only way a visitor can write, and it validates and rate limits every call.
+
+For later schema changes, add a new file to `supabase/migrations/` and run `npx supabase link --project-ref <project-ref>` then `npx supabase db push`.
 
 ## Deployment (Vercel preview)
 
@@ -165,7 +169,7 @@ To change an image, replace the file in `public/images/`, update its entry in `i
 - [ ] Verify practitioner qualifications and insurance
 - [ ] Replace stock imagery with real, consented photography, or re-verify every licence and keep `/credits` online
 - [ ] Decide data retention and record data processing agreements with Supabase, Vercel and Resend
-- [ ] Create the production Supabase project in an EU region, apply migrations, create admin users, keep public sign-up off
+- [ ] Decide whether the `sthira` Supabase project becomes production or stays as preview, create admin users, and turn public sign-up off
 - [ ] Verify a sending domain in Resend and set the three email variables
 - [ ] Set a strong `IP_HASH_SALT`
 - [ ] Add a CAPTCHA such as Cloudflare Turnstile if spam appears
