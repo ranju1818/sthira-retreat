@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLink, ButtonLink, Photo, SectionHeading } from "@/components/ui";
 import { Breadcrumb, DefinitionGrid, PageHero, PeopleList } from "@/components/sections";
 import { EnquirySection } from "@/components/enquiry-section";
+import { AmbientVideo, BreathPacer } from "@/components/experience";
 import { Reveal } from "@/components/reveal";
 import { breathPractices, meditationPractices } from "@/content/experiences";
 import { getPublishedExperiences, getVisiblePractitioners } from "@/lib/content";
@@ -19,7 +20,7 @@ export default async function MeditationPage() {
   const meditation = experiences.find((e) => e.slug === "meditation");
   const breathwork = experiences.find((e) => e.slug === "breathwork");
   if (!meditation && !breathwork) notFound();
-  const guides = people.filter((p) => p.slug === "olgica" || p.slug === "founder");
+  const guides = people.filter((p) => p.slug === "founder");
 
   return (
     <>
@@ -100,13 +101,33 @@ export default async function MeditationPage() {
         </section>
       ) : null}
 
+      <section className="relative isolate flex min-h-[90dvh] items-center overflow-hidden bg-ivory">
+        <AmbientVideo
+          src="/media/still-water.mp4"
+          poster="/media/still-water.jpg"
+          className="absolute inset-0 -z-10 h-full w-full object-cover"
+        />
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-ivory via-ivory/55 to-ivory/10" />
+        <div className="shell flex flex-col items-center py-24 text-center">
+          <Reveal>
+            <h2 className="display-2 mx-auto max-w-[16ch] text-olive-deep">Try one slow breath.</h2>
+            <p className="lede mx-auto mt-5 max-w-[44ch] text-charcoal">
+              In for four, out for six. A longer out-breath is where most people begin.
+            </p>
+          </Reveal>
+          <div className="mt-12">
+            <BreathPacer />
+          </div>
+        </div>
+      </section>
+
       {guides.length > 0 ? (
         <section className="section">
           <div className="shell">
             <Reveal>
               <SectionHeading
                 title="Who guides these sessions"
-                lede="Meditation and breath are woven into STHIRA yoga, and are planned as dedicated sessions with a collaborating practitioner."
+                lede="Meditation and breath are taught by Ranjith, on their own or woven into a yoga practice."
                 className="mb-12"
               />
             </Reveal>

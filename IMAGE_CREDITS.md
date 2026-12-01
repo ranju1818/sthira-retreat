@@ -29,3 +29,12 @@ Before launch, replace these with commissioned photography, or re-check each lic
 | `meditation-2` | An unlit white candle in a brass holder against a dark, softly blurred background. | [Janko Ferlič](https://unsplash.com/@thepootphotographer) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Cropped and resized | Not applicable | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Candle_in_candle_holder_(Unsplash).jpg) |
 | `yoga-3` | A person lying on a wooden floor with one arm stretched out, palm open. | [Shixart1985](https://commons.wikimedia.org/wiki/User:Shixart1985) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | Resized | Not applicable | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Woman_lying_on_a_yoga_mat_with_her_hands_flat_on_the_floor.jpg) |
 | `contact` | An open lined notebook with a pencil and a cup of coffee on a wooden table. | [Hope House Press](https://unsplash.com/@hopehousepress) | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) | Cropped and resized | Not applicable | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Planning_over_coffee_(Unsplash).jpg) |
+
+## Ambient video
+
+Two silent background loops are used for atmosphere. They are free hero backgrounds from the MotionSites media shelf (motionsites.ai/backgrounds), which may be used in sites built with the MotionSites skill. They are generated footage, not film of Malta or of any STHIRA venue.
+
+| File | Shows | Source |
+| --- | --- | --- |
+| `public/media/still-water.mp4` | Mossy rocks on still, misty water | MotionSites backgrounds, "Mossy Islets" |
+| `public/media/blossom-water.mp4` | A white blossom floating on dark green water | MotionSites backgrounds, "Floating Blossom" |

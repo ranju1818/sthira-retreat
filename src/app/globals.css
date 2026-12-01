@@ -109,6 +109,13 @@
   }
 
   /* Type scale. Cormorant has a small x-height, so display sizes run large. */
+  .display-hero {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    font-size: clamp(3.1rem, 8.4vw, 8rem);
+    line-height: 0.98;
+    letter-spacing: -0.025em;
+  }
   .display-1 {
     font-family: var(--font-serif);
     font-weight: 500;

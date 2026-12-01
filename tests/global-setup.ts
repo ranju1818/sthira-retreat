@@ -45,8 +45,8 @@ export default async function globalSetup() {
   await supabase.from("admins").delete().eq("user_id", ids[creds.viewer.email]);
 
   await supabase.from("enquiries").delete().neq("id", "00000000-0000-0000-0000-000000000000");
-  await supabase.from("practitioners").delete().not("slug", "in", "(founder,george-attard,olgica)");
-  await supabase.from("practitioners").update({ approval: "proposed", is_visible: true }).in("slug", ["george-attard", "olgica"]);
+  await supabase.from("practitioners").delete().not("slug", "in", "(founder,george-attard)");
+  await supabase.from("practitioners").update({ approval: "proposed", is_visible: true }).in("slug", ["george-attard"]);
   await supabase.from("experiences").update({ status: "published" }).neq("slug", "");
   await supabase.from("retreats").update({ status: "published", confirmation: "proposed" }).eq("slug", "malta");
 

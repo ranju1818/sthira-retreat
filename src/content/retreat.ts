@@ -137,7 +137,7 @@ export const retreatFaqs: { q: string; a: string }[] = [
   },
   {
     q: "Who will lead the sessions?",
-    a: "Yoga is led by STHIRA’s founder. Sound, meditation and pranayama are planned with collaborating practitioners, whose involvement is proposed and not yet confirmed.",
+    a: "Yoga, meditation and pranayama are led by Ranjith. Sound is planned with George Attard of Anāhata with George, a collaboration that is still being confirmed.",
   },
   {
     q: "Can I come on my own?",

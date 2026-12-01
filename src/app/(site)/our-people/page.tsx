@@ -34,7 +34,7 @@ export default async function OurPeoplePage() {
       <PlainHero
         label="Our people"
         title="A small circle of practitioners."
-        lede="STHIRA is led by its founder, who teaches the yoga. Around that sit a few independent practitioners in sound, meditation and breath, invited to collaborate on retreats and private experiences."
+        lede="STHIRA is led by Ranjith, who teaches yoga, meditation and pranayama. Sound is planned with George Attard, an independent practitioner."
       />
 
       <section className="section-tight">

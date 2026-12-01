@@ -26,6 +26,11 @@ export default function CreditsPage() {
             original. Where an image is under a Creative Commons ShareAlike licence, our adapted version is available
             under the same licence. Thank you to the photographers.
           </p>
+          <p className="mt-5 max-w-[68ch] text-ink-soft">
+            The two silent background videos, of still water and of a floating blossom, are free hero backgrounds from
+            MotionSites. They are generated footage used for atmosphere and do not show Malta or a STHIRA venue. The
+            singing bowl tone is synthesised in your browser and is not a recording.
+          </p>
           <ul className="mt-12 grid gap-x-10 gap-y-8 border-t border-line pt-10 md:grid-cols-2">
             {images.map((image) => (
               <li key={image.file} className="border-b border-line pb-8 text-[0.9375rem]">

@@ -117,7 +117,8 @@ test("an admin can delete an enquiry only after confirming", async ({ page }) =>
 
 test("practitioner approval changes what the public site shows", async ({ page }) => {
   await page.goto("/our-people");
-  await expect(page.getByText("Proposed collaborator", { exact: true })).toHaveCount(2);
+  await expect(page.getByRole("heading", { name: "Ranjith" })).toBeVisible();
+  await expect(page.getByText("Proposed collaborator", { exact: true })).toHaveCount(1);
 
   await signIn(page, "admin");
   await page.goto("/admin/practitioners");
@@ -128,28 +129,25 @@ test("practitioner approval changes what the public site shows", async ({ page }
 
   await page.goto("/our-people");
   await expect(page.getByText("Awaiting confirmation", { exact: true })).toHaveCount(1);
-  await expect(page.getByText("Proposed collaborator", { exact: true })).toHaveCount(1);
+  await expect(page.getByText("Proposed collaborator", { exact: true })).toHaveCount(0);
 
   // Hiding someone removes them from the public site entirely.
   await page.goto("/admin/practitioners");
-  const olgica = page.getByRole("region", { name: "Olgica" });
-  await olgica.getByLabel("Show on the public website").uncheck();
-  await olgica.getByRole("button", { name: "Save Olgica" }).click();
+  await page.getByRole("region", { name: "George Attard" }).getByLabel("Show on the public website").uncheck();
+  await page.getByRole("region", { name: "George Attard" }).getByRole("button", { name: "Save George Attard" }).click();
   await expect(page.getByRole("status")).toContainText("Saved");
   await page.goto("/our-people");
-  await expect(page.getByRole("heading", { name: "Olgica" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "George Attard" })).toHaveCount(0);
 
   // Restore the seeded state.
   await page.goto("/admin/practitioners");
-  await page.getByRole("region", { name: "George Attard" }).getByLabel("Approval").selectOption("proposed");
-  await page.getByRole("region", { name: "George Attard" }).getByRole("button", { name: "Save George Attard" }).click();
-  await expect(page).toHaveURL(/saved=george-attard/);
-  await page.getByRole("region", { name: "Olgica" }).getByLabel("Show on the public website").check();
-  await page.getByRole("region", { name: "Olgica" }).getByRole("button", { name: "Save Olgica" }).click();
-  // Wait for this save specifically. The earlier "Saved" notice is still on screen.
-  await expect(page).toHaveURL(/saved=olgica/);
+  const restored = page.getByRole("region", { name: "George Attard" });
+  await restored.getByLabel("Approval").selectOption("proposed");
+  await restored.getByLabel("Show on the public website").check();
+  await restored.getByRole("button", { name: "Save George Attard" }).click();
+  await expect(page.getByRole("status")).toContainText("Saved");
   await page.goto("/our-people");
-  await expect(page.getByText("Proposed collaborator", { exact: true })).toHaveCount(2);
+  await expect(page.getByText("Proposed collaborator", { exact: true })).toHaveCount(1);
 });
 
 test("unpublishing content hides it from the public site", async ({ page }) => {
@@ -216,7 +214,7 @@ test("the database refuses a non-admin session directly", async () => {
   expect(enquiries ?? []).toHaveLength(0);
   const { data: isAdmin } = await client.rpc("current_user_is_admin");
   expect(isAdmin).toBe(false);
-  const { data: updated } = await client.from("practitioners").update({ approval: "approved" }).eq("slug", "olgica").select();
+  const { data: updated } = await client.from("practitioners").update({ approval: "approved" }).eq("slug", "george-attard").select();
   expect(updated ?? []).toHaveLength(0);
   const { error: metricsError, data: metrics } = await client.rpc("enquiry_metrics");
   expect(metricsError === null ? metrics.total : 0).toBe(0);

@@ -147,8 +147,9 @@ export default function AboutPage() {
                   its dates, venue and price are not yet confirmed.
                 </p>
                 <p>
-                  STHIRA is led by its founder, who teaches the yoga at the centre of every programme. A fuller
-                  introduction, and introductions to our collaborators, will be published here before launch.
+                  STHIRA is led by Ranjith, a certified yoga, meditation and pranayama teacher from India, who teaches
+                  the practice at the centre of every programme. A fuller introduction will be published here before
+                  launch.
                 </p>
                 <p>
                   For now this website is a place to see what we’re building and to tell us you’re interested. Nothing

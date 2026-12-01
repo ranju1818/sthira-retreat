@@ -1,16 +1,44 @@
-import { ArrowLink, ButtonLink, Photo, SectionHeading, StatusTag } from "@/components/ui";
-import { CtaBand, PageHero, PeopleList, ProgrammeOverview } from "@/components/sections";
-import { ExperienceIndex } from "@/components/experience-index";
+import { ArrowLink, ButtonLink, Photo, StatusTag } from "@/components/ui";
+import { PeopleList } from "@/components/sections";
+import {
+  AmbientVideo,
+  BreathPacer,
+  DayJourney,
+  ExperienceStack,
+  HomeHero,
+  SingingBowl,
+  WordReveal,
+  type StackItem,
+} from "@/components/experience";
 import { Reveal } from "@/components/reveal";
-import { experienceDetails, retreatsIndexEntry } from "@/content/experiences";
+import { experienceDetails } from "@/content/experiences";
 import { programme } from "@/content/retreat";
 import { site } from "@/content/site";
 import { getPublishedExperiences, getRetreat, getVisiblePractitioners } from "@/lib/content";
 
+const stackCopy: Record<string, { body: string; linkLabel: string }> = {
+  yoga: {
+    body: "Slow, breath-led movement. Strength where it steadies you, softness where it frees you.",
+    linkLabel: "STHIRA Yoga",
+  },
+  sound: {
+    body: "You lie down, close your eyes and listen while resonant instruments are played live.",
+    linkLabel: "Sound experiences",
+  },
+  meditation: {
+    body: "Guided sitting, kept simple. Something to rest attention on, and a way back when it wanders.",
+    linkLabel: "Meditation",
+  },
+  breathwork: {
+    body: "Pranayama, the breathing practices of yoga, introduced one careful step at a time.",
+    linkLabel: "Breathwork",
+  },
+};
+
 const bespokeAudiences = [
   { title: "Private visitors", body: "A single session or a few days of practice while you are in Malta." },
   { title: "Couples", body: "Time set aside for two, at a pace you choose together." },
-  { title: "Visiting yoga groups", body: "Teachers bringing students to Malta, with local support for the programme." },
+  { title: "Visiting yoga groups", body: "Teachers bringing students to Malta, with local support." },
   { title: "Organisations", body: "Small team days built around movement, breath and rest." },
 ];
 
@@ -21,22 +49,22 @@ export default async function HomePage() {
     getVisiblePractitioners(),
   ]);
 
-  // Merge admin-managed titles with the editorial detail kept in code.
-  const indexItems = [
-    ...experienceDetails
-      .map((detail) => {
-        const managed = experiences.find((e) => e.slug === detail.slug);
-        return managed ? { ...detail, title: managed.title } : null;
-      })
-      .filter((item) => item !== null),
-    ...(retreat ? [retreatsIndexEntry] : []),
-  ].map((item) => ({
-    slug: item.slug,
-    title: item.title,
-    line: item.line,
-    href: item.href,
-    photo: <Photo slot={item.image} sizes="(min-width: 1024px) 36vw, 78vw" className="h-full w-full" />,
-  }));
+  const stack: StackItem[] = experienceDetails
+    .map((detail) => {
+      const managed = experiences.find((e) => e.slug === detail.slug);
+      const copy = stackCopy[detail.slug];
+      if (!managed || !copy) return null;
+      return {
+        slug: detail.slug,
+        title: managed.title,
+        body: copy.body,
+        href: detail.href,
+        linkLabel: copy.linkLabel,
+        photo: <Photo slot={detail.image} sizes="100vw" className="absolute inset-0 h-full w-full bg-olive-deep" />,
+        extra: detail.slug === "sound" ? <SingingBowl /> : undefined,
+      };
+    })
+    .filter((item) => item !== null);
 
   const organisation = {
     "@context": "https://schema.org",
@@ -51,14 +79,17 @@ export default async function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation) }} />
 
-      <PageHero
-        tall
-        image="hero-home"
-        title={
-          <>
-            Return to what <em className="font-normal italic">grounds</em> you.
-          </>
+      <HomeHero
+        photo={
+          <Photo
+            slot="hero-home"
+            sizes="(max-width: 640px) 170vw, (max-width: 1024px) 140vw, 100vw"
+            priority
+            className="absolute inset-0 h-full w-full bg-olive-deep"
+          />
         }
+        words={["Return", "to", "what", "grounds", "you."]}
+        accent="grounds"
         lede="Curated yoga, sound and stillness in Malta. Small retreats and private practice, shaped with care."
       >
         <ButtonLink href="/retreats" variant="light">
@@ -67,119 +98,123 @@ export default async function HomePage() {
         <ButtonLink href="/yoga" variant="outline-light" arrow={false}>
           Discover STHIRA Yoga
         </ButtonLink>
-      </PageHero>
+      </HomeHero>
+
+      {/* One breath */}
+      <section className="relative isolate flex min-h-[100dvh] items-center overflow-hidden bg-ivory">
+        <AmbientVideo
+          src="/media/still-water.mp4"
+          poster="/media/still-water.jpg"
+          className="absolute inset-0 -z-10 h-full w-full object-cover"
+        />
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-b from-ivory via-ivory/55 to-ivory/10" />
+        <div className="shell flex flex-col items-center py-24 text-center">
+          <Reveal>
+            <h2 className="display-2 mx-auto max-w-[16ch] text-olive-deep">Before anything else, one breath.</h2>
+            <p className="lede mx-auto mt-5 max-w-[44ch] text-charcoal">
+              This is how every STHIRA session begins. Try it here, for as long as you like.
+            </p>
+          </Reveal>
+          <div className="mt-12">
+            <BreathPacer />
+          </div>
+        </div>
+      </section>
 
       {/* Philosophy */}
       <section className="section">
-        <div className="shell grid items-start gap-14 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-6">
+        <div className="shell grid items-end gap-14 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-8">
+            <p className="label mb-8 text-terracotta-deep">The STHIRA philosophy</p>
+            <WordReveal
+              className="font-serif text-[clamp(1.9rem,4.2vw,3.75rem)] font-medium leading-[1.12] tracking-[-0.012em] text-olive-deep"
+              text="Sthira is the Sanskrit word for what is steady, stable and grounded. Yoga pairs it with sukha, ease. Enough structure to feel held. Enough softness to stay open."
+            />
+            <div className="mt-10">
+              <ArrowLink href="/about">Read our philosophy</ArrowLink>
+            </div>
+          </div>
+          <figure className="lg:col-span-3 lg:col-start-10">
             <Reveal>
-              <p className="label mb-6 text-terracotta-deep">The STHIRA philosophy</p>
-              <h2 className="display-1">
-                Steady, <em className="font-normal italic">and at ease.</em>
-              </h2>
+              <Photo slot="philosophy" sizes="(min-width: 1024px) 24vw, 100vw" className="aspect-[4/5]" />
+              <blockquote className="mt-6 font-serif text-[1.6rem] italic leading-[1.25]" lang="sa-Latn">
+                sthira sukham āsanam
+              </blockquote>
+              <figcaption className="mt-2 text-[0.9375rem] text-ink-soft">
+                “Posture should be steady and comfortable.” Yoga Sutras of Patanjali, 2.46
+              </figcaption>
             </Reveal>
-            <Reveal delay={0.1}>
-              <div className="mt-10 max-w-[56ch] space-y-5 lg:ml-[14%]">
-                <p className="lede">
-                  Sthira is a Sanskrit word for what is steady, stable and grounded. In the Yoga Sutras, Patanjali pairs
-                  it with sukha, ease, in a single line on how to practise.
-                </p>
-                <p className="text-ink-soft">
-                  We take that line as a way of working. Enough structure to feel held, enough softness to stay open. It
-                  shapes how we teach, how we plan a retreat and how many people we invite into a room.
-                </p>
-                <div className="pt-3">
-                  <ArrowLink href="/about">Read our philosophy</ArrowLink>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-          <div className="lg:col-span-5 lg:col-start-8 lg:pt-10">
-            <Reveal delay={0.15}>
-              <Photo slot="philosophy" sizes="(min-width: 1024px) 38vw, 100vw" className="aspect-[4/5]" />
-              <figure className="mt-7">
-                <blockquote className="font-serif text-[1.75rem] italic leading-[1.25]" lang="sa-Latn">
-                  sthira sukham āsanam
-                </blockquote>
-                <figcaption className="mt-3 text-[0.9375rem] text-ink-soft">
-                  “Posture should be steady and comfortable.” Yoga Sutras of Patanjali, 2.46
-                </figcaption>
-              </figure>
-            </Reveal>
-          </div>
+          </figure>
         </div>
       </section>
 
       {/* Experiences */}
-      <section className="section bg-ivory-deep">
-        <div className="shell">
-          <Reveal>
-            <SectionHeading
-              title="Yoga, sound, breath and stillness."
-              lede="Each can be practised on its own. Together they form the rhythm of a STHIRA retreat."
-              className="mb-14 lg:mb-20"
-            />
-          </Reveal>
-          <ExperienceIndex items={indexItems} />
-        </div>
-      </section>
+      {stack.length > 0 ? (
+        <section aria-labelledby="experiences-heading">
+          <div className="shell pb-14">
+            <Reveal>
+              <h2 id="experiences-heading" className="display-2 max-w-[18ch]">
+                Four ways into stillness.
+              </h2>
+              <p className="lede mt-5 max-w-[50ch] text-ink-soft">
+                Each can be practised on its own. Together they form the rhythm of a STHIRA retreat.
+              </p>
+            </Reveal>
+          </div>
+          <ExperienceStack items={stack} />
+        </section>
+      ) : null}
 
+      {/* The Malta retreat */}
       {retreat ? (
-        <>
-          {/* The Malta retreat */}
-          <section className="on-dark bg-olive text-ivory">
-            <div className="grid lg:grid-cols-2">
-              <Photo slot="malta-coast" sizes="(min-width: 1024px) 50vw, 100vw" className="aspect-[4/3] bg-olive-deep lg:aspect-auto lg:min-h-[44rem]" />
-              <div className="flex items-center px-[clamp(1.25rem,4vw,3.5rem)] py-20 lg:px-[clamp(3rem,6vw,6rem)] lg:py-28">
-                <Reveal>
-                  <div className="mb-6 flex flex-wrap items-center gap-4">
-                    <p className="label text-sand">The Malta retreat</p>
-                    {retreat.confirmation === "proposed" ? <StatusTag tone="light">Proposed</StatusTag> : null}
-                  </div>
-                  <h2 className="display-2">{retreat.title}</h2>
-                  <p className="lede mt-6 max-w-[48ch] text-ivory/85">
-                    Our flagship retreat is planned as three days of yoga, breath, meditation and sound for a small
-                    group. The intention is simple: arrive, slow down and leave steadier than you came.
-                  </p>
-                  <dl className="mt-10 grid max-w-xl gap-x-10 gap-y-6 border-t border-line-dark pt-8 sm:grid-cols-2">
-                    {[
-                      { term: "Format", value: retreat.duration },
-                      { term: "Setting", value: retreat.location },
-                      { term: "Group", value: retreat.group_size },
-                      { term: "Dates and price", value: "To be confirmed" },
-                    ].map((fact) => (
-                      <div key={fact.term}>
-                        <dt className="label text-sand">{fact.term}</dt>
-                        <dd className="mt-2 text-ivory/90">{fact.value}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                  <div className="mt-11 flex flex-wrap items-center gap-x-8 gap-y-5">
-                    <ButtonLink href="/retreats/malta" variant="light">
-                      View the retreat
-                    </ButtonLink>
-                    <ArrowLink href="/contact?type=retreat">Register interest</ArrowLink>
-                  </div>
-                </Reveal>
-              </div>
-            </div>
-          </section>
-
-          {/* Three days */}
-          <section className="section">
-            <div className="shell">
+        <section aria-labelledby="retreat-heading" className="bg-ivory">
+          <div className="shell section-tight grid items-end gap-10 lg:grid-cols-12">
+            <div className="lg:col-span-7">
               <Reveal>
-                <SectionHeading
-                  title="A journey through three days"
-                  lede="A proposed programme. Sessions may change as the venue and practitioners are confirmed."
-                  className="mb-14 lg:mb-20"
-                />
+                <div className="mb-6 flex flex-wrap items-center gap-4">
+                  <p className="label text-terracotta-deep">The Malta retreat</p>
+                  {retreat.confirmation === "proposed" ? <StatusTag>Proposed</StatusTag> : null}
+                </div>
+                <h2 id="retreat-heading" className="display-1">
+                  {retreat.title}
+                </h2>
+                <p className="lede mt-6 max-w-[48ch] text-ink-soft">
+                  Yoga, breath, meditation and sound for a small group. Arrive, slow down and leave steadier than you
+                  came. Scroll through the three days.
+                </p>
               </Reveal>
-              <ProgrammeOverview days={programme} />
             </div>
-          </section>
-        </>
+            <dl className="grid grid-cols-2 gap-x-8 gap-y-6 lg:col-span-4 lg:col-start-9">
+              {[
+                { term: "Format", value: retreat.duration },
+                { term: "Setting", value: retreat.location },
+                { term: "Group", value: retreat.group_size },
+                { term: "Dates and price", value: "To be confirmed" },
+              ].map((fact) => (
+                <div key={fact.term} className="border-t border-charcoal/25 pt-3">
+                  <dt className="label text-ink-soft">{fact.term}</dt>
+                  <dd className="mt-2 text-[0.9375rem]">{fact.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <DayJourney
+            days={programme.map((day) => ({
+              day: day.day,
+              title: day.title,
+              intention: day.intention,
+              moments: day.moments.map((moment) => moment.label),
+              photo: <Photo slot={day.image} sizes="100vw" className="absolute inset-0 h-full w-full bg-olive-deep" />,
+            }))}
+          />
+          <div className="shell flex flex-wrap items-center gap-x-8 gap-y-5 py-14">
+            <ButtonLink href="/retreats/malta">View the retreat</ButtonLink>
+            <ArrowLink href="/contact?type=retreat">Register interest</ArrowLink>
+            <p className="basis-full text-[0.875rem] text-ink-soft">
+              A proposed programme. Sessions may change as the venue and practitioners are confirmed.
+            </p>
+          </div>
+        </section>
       ) : null}
 
       {/* People */}
@@ -187,13 +222,9 @@ export default async function HomePage() {
         <section className="section bg-ivory-deep">
           <div className="shell">
             <Reveal>
-              <SectionHeading
-                title="The people behind the experiences"
-                lede="STHIRA brings together a small number of practitioners, each working in their own discipline. Collaborations marked as proposed are still being agreed."
-                className="mb-12 lg:mb-16"
-              />
+              <h2 className="display-2 mb-12 max-w-[16ch] lg:mb-16">The people who hold the space.</h2>
             </Reveal>
-            <PeopleList people={people} />
+            <PeopleList people={people} detailed />
             <div className="mt-10">
               <ArrowLink href="/our-people">Meet our people</ArrowLink>
             </div>
@@ -220,18 +251,6 @@ export default async function HomePage() {
                 Malta sits in the middle of the Mediterranean, small enough that the coast, the countryside and the old
                 cities are never far apart. It gives a short retreat room to breathe.
               </p>
-              <dl className="mt-9 border-t border-line">
-                {[
-                  { term: "Arriving", value: "Direct flights from many European cities" },
-                  { term: "Language", value: "English is an official language" },
-                  { term: "Best seasons", value: "Spring and autumn" },
-                ].map((fact) => (
-                  <div key={fact.term} className="flex items-baseline justify-between gap-6 border-b border-line py-4">
-                    <dt className="label shrink-0 text-ink-soft">{fact.term}</dt>
-                    <dd className="text-right">{fact.value}</dd>
-                  </div>
-                ))}
-              </dl>
               <div className="mt-9">
                 <ArrowLink href="/malta">Plan your visit</ArrowLink>
               </div>
@@ -245,10 +264,11 @@ export default async function HomePage() {
         <div className="grid lg:grid-cols-12">
           <div className="section px-[clamp(1.25rem,4vw,3.5rem)] lg:col-span-7 lg:pl-[max(clamp(1.25rem,4vw,3.5rem),calc((100vw-84rem)/2+3.5rem))] lg:pr-20">
             <Reveal>
-              <SectionHeading
-                title="Shaped around you."
-                lede="Not every experience belongs on a calendar. We plan private sessions and small programmes for people who would like something of their own."
-              />
+              <h2 className="display-2">Shaped around you.</h2>
+              <p className="lede mt-6 max-w-[50ch] text-ink-soft">
+                Not every experience belongs on a calendar. We plan private sessions and small programmes for people who
+                would like something of their own.
+              </p>
             </Reveal>
             <div className="mt-12 grid gap-x-12 gap-y-9 sm:grid-cols-2">
               {bespokeAudiences.map((audience, index) => (
@@ -270,11 +290,29 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <CtaBand
-        title="Be the first to know."
-        body="Retreat dates are not yet set. Register your interest and we’ll write to you when they are. There is no obligation and no payment."
-        primary={{ label: "Register interest", href: "/contact?type=retreat" }}
-      />
+      {/* Closing */}
+      <section className="on-dark relative isolate flex min-h-[86dvh] items-center overflow-hidden bg-olive-deep text-ivory">
+        <AmbientVideo
+          src="/media/blossom-water.mp4"
+          poster="/media/blossom-water.jpg"
+          className="absolute inset-0 -z-10 h-full w-full object-cover"
+        />
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-olive-deep/70" />
+        <div className="shell py-24 text-center">
+          <Reveal>
+            <h2 className="display-1 mx-auto max-w-[14ch]">Be the first to know.</h2>
+            <p className="lede mx-auto mt-6 max-w-[46ch] text-ivory/90">
+              Retreat dates are not yet set. Register your interest and we’ll write to you when they are. There is no
+              obligation and no payment.
+            </p>
+            <div className="mt-10 flex justify-center">
+              <ButtonLink href="/contact?type=retreat" variant="light">
+                Register interest
+              </ButtonLink>
+            </div>
+          </Reveal>
+        </div>
+      </section>
     </>
   );
 }

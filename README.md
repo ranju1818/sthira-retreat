@@ -141,6 +141,18 @@ Indexing is blocked in three places while `NEXT_PUBLIC_SITE_INDEXABLE` is unset:
 - **Motion:** content fades up once as it enters the viewport, the hero photograph settles on load, and the experiences index cross-fades its image. Hover and press feedback stays at or under 200ms. All of it is skipped under reduced motion.
 - **Components:** `src/components/ui.tsx` (buttons, links, photos, tags, FAQ), `src/components/sections.tsx` (heroes, programme, people, call to action), `src/components/enquiry-form.tsx`.
 
+## Experience layer
+
+The homepage is built as a short experience of a session, using Motion for React (`src/components/experience.tsx`):
+
+- **Hero:** the headline rises word by word and the photograph drifts back as you scroll.
+- **One breath:** a guided breath, four counts in and six out, that starts only when asked and pauses off screen.
+- **Philosophy:** a statement that fills in word by word at reading pace.
+- **Four practices:** full-screen panels that slide over one another. The sound panel has a bowl you can strike, a tone synthesised with the Web Audio API.
+- **Three days:** one pinned scene where scrolling moves through the retreat day by day.
+
+Background videos only play while on screen. Under `prefers-reduced-motion` the videos show a still frame, the breath ring does not animate and all content is visible without scrolling effects.
+
 ## Imagery
 
 All photographs are stock images from Wikimedia Commons, used for illustration. They do not show STHIRA retreats, venues, teachers or guests, and the site says so in the footer.

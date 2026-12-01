@@ -60,10 +60,10 @@ export const seedExperiences: Experience[] = [
 export const seedPractitioners: Practitioner[] = [
   {
     slug: "founder",
-    name: "STHIRA founder",
-    role: "Founder and lead yoga teacher",
+    name: "Ranjith",
+    role: "Founder. Yoga, meditation and pranayama teacher",
     summary:
-      "Leads the yoga at the centre of every STHIRA class, private session and retreat. A full introduction will be published before launch.",
+      "Ranjith is from India and is a certified yoga, meditation and pranayama teacher. Ranjith leads the practice at the centre of every STHIRA class, private session and retreat.",
     website_url: null,
     approval: "approved",
     is_visible: true,
@@ -75,16 +75,6 @@ export const seedPractitioners: Practitioner[] = [
     summary:
       "George runs Anāhata with George, his own independent sound practice. STHIRA hopes to work with him on sound journeys. This collaboration is proposed and subject to his approval.",
     website_url: "https://anahatawithgeorge.com",
-    approval: "proposed",
-    is_visible: true,
-  },
-  {
-    slug: "olgica",
-    name: "Olgica",
-    role: "Meditation and pranayama",
-    summary:
-      "Proposed collaborator for meditation and breathing practices. This involvement has not been confirmed.",
-    website_url: null,
     approval: "proposed",
     is_visible: true,
   },

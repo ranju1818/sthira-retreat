@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLink, ButtonLink, Photo, SectionHeading } from "@/components/ui";
 import { Breadcrumb, DefinitionGrid, PageHero, PeopleList, ProposedNotice } from "@/components/sections";
 import { EnquirySection } from "@/components/enquiry-section";
+import { AmbientVideo, SingingBowl } from "@/components/experience";
 import { Reveal } from "@/components/reveal";
 import { soundWhatToExpect } from "@/content/experiences";
 import { getPublishedExperiences, getVisiblePractitioners } from "@/lib/content";
@@ -75,6 +76,29 @@ export default async function SoundPage() {
                 <Photo slot="sound-2" sizes="(min-width: 1024px) 38vw, 100vw" className="aspect-[4/3] lg:aspect-[4/5]" />
               </Reveal>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="on-dark relative isolate overflow-hidden bg-olive-deep text-ivory">
+        <AmbientVideo
+          src="/media/blossom-water.mp4"
+          poster="/media/blossom-water.jpg"
+          className="absolute inset-0 -z-10 h-full w-full object-cover"
+        />
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-olive-deep/60" />
+        <div className="shell section grid items-center gap-12 md:grid-cols-12">
+          <div className="md:col-span-7">
+            <Reveal>
+              <h2 className="display-1">Hear it for a moment.</h2>
+              <p className="lede mt-6 max-w-[44ch] text-ivory/90">
+                One note, left to fade. Close your eyes and follow it until you can no longer tell whether it is still
+                there.
+              </p>
+            </Reveal>
+          </div>
+          <div className="md:col-span-4 md:col-start-9">
+            <SingingBowl />
           </div>
         </div>
       </section>
