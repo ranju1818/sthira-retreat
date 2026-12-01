@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { site } from "@/content/site";
+import { fontVariables } from "./fonts";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -32,7 +33,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB">
+    <html lang="en-GB" className={fontVariables}>
       <body className="flex min-h-dvh flex-col">
         {/* Without JavaScript, scroll-reveal content must still be visible. */}
         <noscript>

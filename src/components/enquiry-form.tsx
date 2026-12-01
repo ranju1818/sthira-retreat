@@ -77,6 +77,7 @@ export function EnquiryForm({
   const startedAt = useRef(0);
   const successRef = useRef<HTMLDivElement>(null);
   const alertRef = useRef<HTMLDivElement>(null);
+  const formRef = useRef<HTMLFormElement>(null);
 
   // Records when the form became usable. Bots usually submit instantly.
   // Kept in a ref, not a hidden input, so re-renders can never reset it.
@@ -86,7 +87,12 @@ export function EnquiryForm({
 
   useEffect(() => {
     if (state.status === "success") successRef.current?.focus();
-    if (state.status === "error") alertRef.current?.focus();
+    if (state.status === "error") {
+      // Go straight to the first field that needs attention. The alert is
+      // still announced to screen readers through role="alert".
+      const firstInvalid = formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
+      (firstInvalid ?? alertRef.current)?.focus();
+    }
   }, [state]);
 
   const errors: EnquiryFieldErrors = state.status === "error" ? (state.fieldErrors ?? {}) : {};
@@ -112,6 +118,7 @@ export function EnquiryForm({
 
   return (
     <form
+      ref={formRef}
       noValidate
       data-testid="enquiry-form"
       onSubmit={(event) => {
@@ -145,7 +152,7 @@ export function EnquiryForm({
         </div>
       ) : null}
 
-      <fieldset disabled={!enabled || pending} className="grid gap-x-10 gap-y-8 md:grid-cols-2">
+      <fieldset disabled={!enabled} className="grid gap-x-10 gap-y-8 md:grid-cols-2">
         <legend className="sr-only">Enquiry details</legend>
 
         {types.length > 1 ? (
@@ -268,7 +275,8 @@ export function EnquiryForm({
           <button
             type="submit"
             aria-busy={pending}
-            className="inline-flex items-center justify-center gap-3 whitespace-nowrap bg-olive px-8 py-4 text-[0.8125rem] font-medium uppercase leading-none tracking-[0.14em] text-ivory transition-colors duration-300 hover:bg-olive-deep active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60"
+            aria-disabled={pending}
+            className="inline-flex select-none items-center justify-center gap-3 whitespace-nowrap bg-olive px-8 py-4 text-[0.8125rem] font-medium uppercase leading-none tracking-[0.14em] text-ivory transition-colors duration-200 hover:bg-olive-deep active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 aria-disabled:opacity-70"
           >
             {pending ? "Sending" : (submitLabel ?? (type === "retreat" ? "Register interest" : "Send enquiry"))}
             {pending ? (

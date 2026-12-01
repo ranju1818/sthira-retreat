@@ -13,7 +13,7 @@ function cx(...parts: Array<string | false | null | undefined>): string {
 type ButtonVariant = "primary" | "light" | "outline" | "outline-light";
 
 const buttonBase =
-  "group inline-flex items-center justify-center gap-3 whitespace-nowrap px-7 py-4 text-[0.8125rem] font-medium uppercase tracking-[0.14em] leading-none transition-colors duration-300 ease-(--ease-soft) active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60";
+  "group inline-flex select-none items-center justify-center gap-3 whitespace-nowrap px-7 py-4 text-[0.8125rem] font-medium uppercase tracking-[0.14em] leading-none transition-colors duration-200 ease-(--ease-soft) active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60";
 
 const buttonVariants: Record<ButtonVariant, string> = {
   primary: "bg-olive text-ivory hover:bg-olive-deep",
@@ -42,7 +42,7 @@ export function ButtonLink({
         <ArrowRight
           aria-hidden
           size={15}
-          className="transition-transform duration-300 ease-(--ease-soft) group-hover:translate-x-1"
+          className="transition-transform duration-200 ease-(--ease-soft) group-hover:translate-x-1"
         />
       ) : null}
     </Link>
@@ -76,13 +76,13 @@ export function ArrowLink({
 }) {
   const content = (
     <>
-      <span className="border-b border-current/40 pb-1 transition-colors duration-300 group-hover:border-current">
+      <span className="border-b border-current/40 pb-1 transition-colors duration-200 group-hover:border-current">
         {children}
       </span>
       {external ? (
-        <ArrowUpRight aria-hidden size={16} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+        <ArrowUpRight aria-hidden size={16} className="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       ) : (
-        <ArrowRight aria-hidden size={16} className="transition-transform duration-300 ease-(--ease-soft) group-hover:translate-x-1" />
+        <ArrowRight aria-hidden size={16} className="transition-transform duration-200 ease-(--ease-soft) group-hover:translate-x-1" />
       )}
     </>
   );
@@ -211,7 +211,7 @@ export function Faq({ items }: { items: { q: string; a: ReactNode }[] }) {
             <span className="display-4">{item.q}</span>
             <span
               aria-hidden
-              className="relative mt-1 block h-3.5 w-3.5 shrink-0 before:absolute before:inset-x-0 before:top-1/2 before:h-px before:bg-current after:absolute after:inset-y-0 after:left-1/2 after:w-px after:bg-current after:transition-transform after:duration-300 group-open:after:rotate-90"
+              className="relative mt-1 block h-3.5 w-3.5 shrink-0 before:absolute before:inset-x-0 before:top-1/2 before:h-px before:bg-current after:absolute after:inset-y-0 after:left-1/2 after:w-px after:bg-current after:transition-transform after:duration-200 group-open:after:rotate-90"
             />
           </summary>
           <div className="prose-measure pb-7 text-ink-soft">{item.a}</div>

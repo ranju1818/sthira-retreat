@@ -16,7 +16,7 @@ Website for STHIRA, a yoga and wellness retreat brand based in Malta. Two offeri
 
 ## Pages
 
-Public: `/`, `/yoga`, `/retreats`, `/retreats/malta`, `/experiences`, `/experiences/sound`, `/experiences/meditation`, `/our-people`, `/about`, `/malta`, `/private-experiences`, `/contact`, `/privacy`, `/terms`
+Public: `/`, `/yoga`, `/retreats`, `/retreats/malta`, `/experiences`, `/experiences/sound`, `/experiences/meditation`, `/our-people`, `/about`, `/malta`, `/private-experiences`, `/contact`, `/privacy`, `/terms`, `/credits`
 
 Admin (sign-in required): `/admin`, `/admin/enquiries`, `/admin/enquiries/[id]`, `/admin/retreats`, `/admin/experiences`, `/admin/practitioners`
 
@@ -107,7 +107,17 @@ npm run db:start && npm run test:e2e
 
 The end-to-end suite runs against a production build and the local Supabase stack. It creates its own test accounts, clears the local `enquiries` table at the start of each run, and reads local keys from `supabase status`, so no credentials are stored in the repository. Do not point it at a hosted project.
 
-Coverage: every public page (status, heading, metadata, noindex, overflow, alt text, console errors), desktop and mobile navigation, keyboard access, form validation, database persistence, spam protection, rate limiting, public API lockdown, admin authentication and authorisation, the enquiry workflow, content publishing, reduced motion, and WCAG A and AA checks with axe.
+The suite has 92 passing checks across a desktop and a mobile project. Coverage: every public page (status, heading, metadata, noindex, overflow, alt text, console errors), desktop and mobile navigation, keyboard access, form validation, database persistence, spam protection, rate limiting, public API lockdown, admin authentication and authorisation, the enquiry workflow, content publishing, reduced motion, and WCAG A and AA checks with axe.
+
+## Hosted Supabase project
+
+The hosted project has not been created yet. To set it up:
+
+1. Create a new Supabase project in an EU region. Do not reuse a project from another product.
+2. Apply the schema: `npx supabase link --project-ref <project-ref>` then `npx supabase db push`. This also inserts the seed content.
+3. In Authentication settings, turn off public sign-ups.
+4. Add your admin user and insert it into `public.admins` (see "Create an admin" above).
+5. Copy the project URL and the publishable key into the Vercel Preview environment as `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`.
 
 ## Deployment (Vercel preview)
 
@@ -122,14 +132,29 @@ Indexing is blocked in three places while `NEXT_PUBLIC_SITE_INDEXABLE` is unset:
 ## Design system
 
 - **Palette:** warm ivory, forest olive, sage, sand, terracotta and warm charcoal, defined as tokens in `globals.css`. Terracotta is the single accent.
-- **Type:** Cormorant Garamond for headings, Hanken Grotesk for text. Both are self-hosted from `src/fonts` under the SIL Open Font License.
+- **Type:** Cormorant Garamond for headings, Hanken Grotesk for text. Both are self-hosted from `src/fonts` under the SIL Open Font License and loaded through `next/font/local` in `src/app/fonts.ts`, which preloads the Latin files and sizes the fallback fonts to avoid layout shift.
 - **Shape:** square corners throughout.
-- **Motion:** content fades up once as it enters the viewport, the hero photograph settles on load, and the experiences index cross-fades its image. All of it is skipped under reduced motion.
+- **Motion:** content fades up once as it enters the viewport, the hero photograph settles on load, and the experiences index cross-fades its image. Hover and press feedback stays at or under 200ms. All of it is skipped under reduced motion.
 - **Components:** `src/components/ui.tsx` (buttons, links, photos, tags, FAQ), `src/components/sections.tsx` (heroes, programme, people, call to action), `src/components/enquiry-form.tsx`.
 
 ## Imagery
 
-All photographs are licensed stock images, used for illustration. They do not show STHIRA retreats, venues, teachers or guests, and the site says so in the footer. Sources, photographers and licences are recorded in `IMAGE_CREDITS.md` and `src/content/images.json`. Replace them with commissioned photography before launch.
+All photographs are stock images from Wikimedia Commons, used for illustration. They do not show STHIRA retreats, venues, teachers or guests, and the site says so in the footer.
+
+Most are under Creative Commons Attribution or Attribution-ShareAlike licences, which require visible credit. That credit is the public `/credits` page, generated from `src/content/images.json`. Keep that page online, and linked from the footer, for as long as these images are used. `IMAGE_CREDITS.md` holds the same record for the repository.
+
+Licences were recorded as stated on each file's Wikimedia Commons page. Re-check them at the source, or replace the images with commissioned photography, before launch.
+
+To change an image, replace the file in `public/images/`, update its entry in `images.json` (including `width`, `height`, `alt` and the credit fields), and update `IMAGE_CREDITS.md`.
+
+## Decisions worth knowing
+
+- **No service-role key.** The website only holds the publishable key. Visitors write through one database function and admins read through their own session, so a leaked server environment cannot expose enquiries.
+- **Enquiry-first.** There is no payment, booking, inventory or pricing code. The data model keeps retreats, experiences and practitioners separate so those can be added later.
+- **Managed content with a fallback.** Titles, summaries and states come from Supabase. If the database is unreachable, pages render from `src/content/seed.ts`.
+- **Cache.** Managed content is cached and expired immediately when an admin saves. A one-minute revalidation is a safety net.
+- **Unique anchor ids.** Next.js keeps recently visited pages mounted, so in-page anchors such as `#enquire-yoga` are unique across the whole site.
+- **Proposed by default.** Retreats and practitioners start as proposed. Only an admin can mark them confirmed or approved.
 
 ## Before a production launch
 
@@ -138,11 +163,13 @@ All photographs are licensed stock images, used for illustration. They do not sh
 - [ ] Confirm the arrangement with Surf Creative Solutions, or remove the references
 - [ ] Legal review of `/privacy` and `/terms`, including package travel rules, consumer terms and insurance
 - [ ] Verify practitioner qualifications and insurance
-- [ ] Replace stock imagery with real, consented photography
+- [ ] Replace stock imagery with real, consented photography, or re-verify every licence and keep `/credits` online
 - [ ] Decide data retention and record data processing agreements with Supabase, Vercel and Resend
 - [ ] Create the production Supabase project in an EU region, apply migrations, create admin users, keep public sign-up off
 - [ ] Verify a sending domain in Resend and set the three email variables
 - [ ] Set a strong `IP_HASH_SALT`
 - [ ] Add a CAPTCHA such as Cloudflare Turnstile if spam appears
+- [ ] Add a Content Security Policy
+- [ ] Decide whether to send an automatic confirmation email to the enquirer
 - [ ] Set `NEXT_PUBLIC_SITE_URL` to the live domain and `NEXT_PUBLIC_SITE_INDEXABLE=true` only at launch
 - [ ] Run the full test suite against the production build

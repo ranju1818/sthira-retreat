@@ -74,7 +74,7 @@ export function Header() {
     <>
       <div ref={sentinelRef} aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-16" />
       <header
-        className={`fixed inset-x-0 top-0 z-40 transition-[background-color,color,border-color] duration-500 ease-(--ease-soft) ${
+        className={`fixed inset-x-0 top-0 z-40 transition-[background-color,color,border-color] duration-300 ease-(--ease-soft) ${
           open
             ? "border-b border-transparent bg-olive-deep text-ivory"
             : solid
@@ -107,7 +107,7 @@ export function Header() {
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`relative py-2 text-[0.9375rem] transition-opacity duration-300 after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-500 after:ease-(--ease-soft) hover:after:scale-x-100 ${
+                      className={`relative py-2 text-[0.9375rem] after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-200 after:ease-(--ease-soft) hover:after:scale-x-100 ${
                         active ? "after:scale-x-100" : "after:scale-x-0"
                       }`}
                     >
@@ -122,7 +122,7 @@ export function Header() {
           <div className="flex items-center gap-2">
             <Link
               href="/contact"
-              className={`hidden px-5 py-3 text-[0.75rem] font-medium uppercase leading-none tracking-[0.14em] transition-colors duration-300 sm:inline-flex ${
+              className={`hidden px-5 py-3 text-[0.75rem] font-medium uppercase leading-none tracking-[0.14em] transition-colors duration-200 select-none sm:inline-flex ${
                 light
                   ? "border border-ivory/70 hover:bg-ivory hover:text-olive-deep"
                   : open

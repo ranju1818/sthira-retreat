@@ -40,7 +40,7 @@ export function Footer() {
                 <ul className="mt-5 space-y-3 text-[0.9375rem]">
                   {group.items.map((item) => (
                     <li key={item.href}>
-                      <Link href={item.href} className="text-ivory/85 transition-colors duration-300 hover:text-ivory">
+                      <Link href={item.href} className="text-ivory/85 transition-colors duration-200 hover:text-ivory">
                         {item.label}
                       </Link>
                     </li>

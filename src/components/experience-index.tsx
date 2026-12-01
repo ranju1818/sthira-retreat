@@ -36,7 +36,7 @@ export function ExperienceIndex({ items }: { items: ExperienceIndexItem[] }) {
                 className="group flex items-baseline justify-between gap-8 py-7"
               >
                 <span
-                  className={`display-2 transition-[color,transform] duration-500 ease-(--ease-soft) ${
+                  className={`display-2 transition-[color,transform] duration-200 ease-(--ease-soft) ${
                     active === index ? "translate-x-3 text-olive" : "text-charcoal/55"
                   }`}
                 >
@@ -47,7 +47,7 @@ export function ExperienceIndex({ items }: { items: ExperienceIndexItem[] }) {
                   <ArrowRight
                     aria-hidden
                     size={18}
-                    className={`shrink-0 transition-[opacity,transform] duration-500 ease-(--ease-soft) ${
+                    className={`shrink-0 transition-[opacity,transform] duration-200 ease-(--ease-soft) ${
                       active === index ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0"
                     }`}
                   />
@@ -60,7 +60,7 @@ export function ExperienceIndex({ items }: { items: ExperienceIndexItem[] }) {
           {items.map((item, index) => (
             <div
               key={item.slug}
-              className={`absolute inset-0 transition-opacity duration-700 ease-(--ease-soft) ${
+              className={`absolute inset-0 transition-opacity duration-300 ease-(--ease-soft) ${
                 active === index ? "opacity-100" : "opacity-0"
               }`}
             >

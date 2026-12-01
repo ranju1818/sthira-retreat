@@ -7,7 +7,7 @@ import { useFormStatus } from "react-dom";
 import { signIn, type LoginState } from "@/app/admin/actions";
 
 export const adminInputClass =
-  "mt-1.5 block w-full rounded-none border border-sage-deep/70 bg-white/60 px-3 py-2.5 text-[0.9375rem] text-charcoal focus:border-olive";
+  "mt-1.5 block w-full rounded-none border border-sage-deep/70 bg-white/60 px-3 py-2.5 text-base text-charcoal focus:border-olive";
 
 export const adminLabelClass = "block text-[0.8125rem] font-medium text-charcoal";
 
@@ -64,9 +64,13 @@ export function SubmitButton({
   return (
     <button
       type="submit"
-      disabled={pending}
       aria-busy={pending}
-      className={`inline-flex items-center justify-center whitespace-nowrap px-5 py-2.5 text-[0.75rem] font-medium uppercase leading-none tracking-[0.12em] transition-colors disabled:opacity-60 ${tones[tone]}`}
+      aria-disabled={pending}
+      // Stays focusable while saving. Repeat clicks are ignored until the save settles.
+      onClick={(event) => {
+        if (pending) event.preventDefault();
+      }}
+      className={`inline-flex select-none items-center justify-center whitespace-nowrap px-5 py-2.5 text-[0.75rem] font-medium uppercase leading-none tracking-[0.12em] transition-colors aria-disabled:opacity-60 ${tones[tone]}`}
     >
       {pending ? pendingLabel : children}
     </button>
@@ -82,7 +86,7 @@ export function LoginForm({ disabled }: { disabled: boolean }) {
           {state.error}
         </p>
       ) : null}
-      <fieldset disabled={disabled || pending} className="space-y-5">
+      <fieldset disabled={disabled} className="space-y-5">
         <legend className="sr-only">Admin sign-in</legend>
         <div>
           <label htmlFor="email" className={adminLabelClass}>
@@ -106,7 +110,11 @@ export function LoginForm({ disabled }: { disabled: boolean }) {
         <button
           type="submit"
           aria-busy={pending}
-          className="w-full bg-olive px-5 py-3.5 text-[0.8125rem] font-medium uppercase leading-none tracking-[0.14em] text-ivory transition-colors hover:bg-olive-deep disabled:opacity-60"
+          aria-disabled={pending}
+          onClick={(event) => {
+            if (pending) event.preventDefault();
+          }}
+          className="w-full select-none bg-olive px-5 py-3.5 text-[0.8125rem] font-medium uppercase leading-none tracking-[0.14em] text-ivory transition-colors hover:bg-olive-deep disabled:opacity-60"
         >
           {pending ? "Signing in" : "Sign in"}
         </button>
