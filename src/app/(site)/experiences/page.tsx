@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { ArrowLink, ButtonLink, Photo, SectionHeading } from "@/components/ui";
-import { CtaBand, PageHero } from "@/components/sections";
+import { CtaBand, PageHero, Statement } from "@/components/sections";
+import { ExperienceStack, SingingBowl } from "@/components/experience";
 import { Reveal } from "@/components/reveal";
-import { experienceDetails } from "@/content/experiences";
+import { experienceDetails, stackCopy } from "@/content/experiences";
 import { getPublishedExperiences } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -31,35 +31,19 @@ export default async function ExperiencesPage() {
         lede="Movement, sound, breath and sitting each open a different door. Try one, or let us bring several together."
       />
 
-      <section className="section">
-        <div className="shell space-y-24 md:space-y-32">
-          {items.map((item, index) => (
-            <Reveal key={item.slug}>
-              <article className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
-                <Link
-                  href={item.href}
-                  tabIndex={-1}
-                  aria-hidden
-                  className={`block lg:col-span-6 ${index % 2 === 1 ? "lg:order-2 lg:col-start-7" : ""}`}
-                >
-                  <Photo
-                    slot={item.image}
-                    sizes="(min-width: 1024px) 46vw, 100vw"
-                    className={index % 2 === 1 ? "aspect-[4/3] lg:aspect-[5/4]" : "aspect-[4/3] lg:aspect-[4/5] lg:w-[84%]"}
-                  />
-                </Link>
-                <div className={`lg:col-span-5 ${index % 2 === 1 ? "lg:order-1 lg:col-start-1" : "lg:col-start-8"}`}>
-                  <h2 className="display-1 max-md:text-[2.75rem]">{item.title}</h2>
-                  <p className="lede mt-6 max-w-[44ch] text-ink-soft">{item.summary}</p>
-                  <div className="mt-8">
-                    <ArrowLink href={item.href}>About {item.title.toLowerCase()}</ArrowLink>
-                  </div>
-                </div>
-              </article>
-            </Reveal>
-          ))}
-        </div>
-      </section>
+      <Statement text="Movement, sound, sitting and breath. Each opens a different door into the same quiet room." />
+
+      <ExperienceStack
+        items={items.map((item) => ({
+          slug: item.slug,
+          title: item.title,
+          body: stackCopy[item.slug]?.body ?? item.summary,
+          href: item.href,
+          linkLabel: `About ${item.title.toLowerCase()}`,
+          photo: <Photo slot={item.image} sizes="100vw" className="absolute inset-0 h-full w-full bg-olive-deep" />,
+          extra: item.slug === "sound" ? <SingingBowl /> : undefined,
+        }))}
+      />
 
       <section className="section bg-ivory-deep">
         <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-10">

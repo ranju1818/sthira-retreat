@@ -5,35 +5,16 @@ import {
   BreathPacer,
   DayJourney,
   ExperienceStack,
-  HomeHero,
+  CinematicHero,
   SingingBowl,
   WordReveal,
   type StackItem,
 } from "@/components/experience";
 import { Reveal } from "@/components/reveal";
-import { experienceDetails } from "@/content/experiences";
+import { experienceDetails, stackCopy } from "@/content/experiences";
 import { programme } from "@/content/retreat";
 import { site } from "@/content/site";
 import { getPublishedExperiences, getRetreat, getVisiblePractitioners } from "@/lib/content";
-
-const stackCopy: Record<string, { body: string; linkLabel: string }> = {
-  yoga: {
-    body: "Slow, breath-led movement. Strength where it steadies you, softness where it frees you.",
-    linkLabel: "STHIRA Yoga",
-  },
-  sound: {
-    body: "You lie down, close your eyes and listen while resonant instruments are played live.",
-    linkLabel: "Sound experiences",
-  },
-  meditation: {
-    body: "Guided sitting, kept simple. Something to rest attention on, and a way back when it wanders.",
-    linkLabel: "Meditation",
-  },
-  breathwork: {
-    body: "Pranayama, the breathing practices of yoga, introduced one careful step at a time.",
-    linkLabel: "Breathwork",
-  },
-};
 
 const bespokeAudiences = [
   { title: "Private visitors", body: "A single session or a few days of practice while you are in Malta." },
@@ -79,7 +60,8 @@ export default async function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation) }} />
 
-      <HomeHero
+      <CinematicHero
+        tall
         photo={
           <Photo
             slot="hero-home"
@@ -88,8 +70,8 @@ export default async function HomePage() {
             className="absolute inset-0 h-full w-full bg-olive-deep"
           />
         }
-        words={["Return", "to", "what", "grounds", "you."]}
-        accent="grounds"
+        title="Return to what grounds you."
+        accent={["grounds"]}
         lede="Curated yoga, sound and stillness in Malta. Small retreats and private practice, shaped with care."
       >
         <ButtonLink href="/retreats" variant="light">
@@ -98,7 +80,7 @@ export default async function HomePage() {
         <ButtonLink href="/yoga" variant="outline-light" arrow={false}>
           Discover STHIRA Yoga
         </ButtonLink>
-      </HomeHero>
+      </CinematicHero>
 
       {/* One breath */}
       <section className="relative isolate flex min-h-[100dvh] items-center overflow-hidden bg-ivory">

@@ -130,3 +130,23 @@ export const breathPractices: { title: string; body: string }[] = [
     body: "Some breathing practices don’t suit everyone. Alternatives are offered each time, and you can return to ordinary breathing whenever you wish.",
   },
 ];
+
+/** Short lines for the full-screen practice panels. */
+export const stackCopy: Record<string, { body: string; linkLabel: string }> = {
+  yoga: {
+    body: "Slow, breath-led movement. Strength where it steadies you, softness where it frees you.",
+    linkLabel: "STHIRA Yoga",
+  },
+  sound: {
+    body: "You lie down, close your eyes and listen while resonant instruments are played live.",
+    linkLabel: "Sound experiences",
+  },
+  meditation: {
+    body: "Guided sitting, kept simple. Something to rest attention on, and a way back when it wanders.",
+    linkLabel: "Meditation",
+  },
+  breathwork: {
+    body: "Pranayama, the breathing practices of yoga, introduced one careful step at a time.",
+    linkLabel: "Breathwork",
+  },
+};

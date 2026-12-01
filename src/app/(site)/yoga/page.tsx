@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ArrowLink, ButtonLink, Photo, SectionHeading } from "@/components/ui";
-import { DefinitionGrid, PageHero } from "@/components/sections";
+import { DefinitionGrid, PageHero, Statement } from "@/components/sections";
 import { EnquirySection } from "@/components/enquiry-section";
 import { Reveal } from "@/components/reveal";
 import { yogaOfferings } from "@/content/experiences";
@@ -31,6 +31,8 @@ export default function YogaPage() {
           Enquire
         </ButtonLink>
       </PageHero>
+
+      <Statement text="Yoga taught slowly enough to feel. The breath leads, the body follows, and the teaching meets you where you are today." />
 
       <section className="section">
         <div className="shell grid items-start gap-14 lg:grid-cols-12 lg:gap-10">

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { ButtonLink, Photo, SectionHeading } from "@/components/ui";
-import { DefinitionGrid, PageHero } from "@/components/sections";
+import { DefinitionGrid, PageHero, Statement } from "@/components/sections";
 import { EnquirySection } from "@/components/enquiry-section";
 import { Reveal } from "@/components/reveal";
 
@@ -50,6 +50,8 @@ export default function PrivateExperiencesPage() {
           Enquire
         </ButtonLink>
       </PageHero>
+
+      <Statement text="Tell us who you are, when you are here and what you would like to practise. We shape the rest around you." />
 
       <section className="section">
         <div className="shell">

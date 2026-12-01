@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLink, Photo, SectionHeading } from "@/components/ui";
-import { CtaBand, DefinitionGrid, PageHero } from "@/components/sections";
+import { CtaBand, DefinitionGrid, PageHero, Statement } from "@/components/sections";
 import { Reveal } from "@/components/reveal";
 import { maltaReasons, nearby, visitorFacts } from "@/content/malta";
 
@@ -21,6 +21,8 @@ export default function MaltaPage() {
         title="Malta, at the centre of the sea."
         lede="A small island country south of Sicily, with clear light, limestone cities and water in every direction."
       />
+
+      <Statement text="A small island at the centre of the Mediterranean. Clear light, honey-coloured stone and water in every direction." />
 
       <section className="section">
         <div className="shell grid items-start gap-14 lg:grid-cols-12 lg:gap-10">

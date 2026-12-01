@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowLink, ButtonLink, Faq, Photo, SectionHeading, StatusTag } from "@/components/ui";
-import { Breadcrumb, DefinitionGrid, PageHero, PeopleList, ProgrammeDetail, ProposedNotice } from "@/components/sections";
+import { Breadcrumb, DefinitionGrid, PageHero, PeopleList, ProposedNotice } from "@/components/sections";
 import { EnquirySection } from "@/components/enquiry-section";
+import { DayJourney } from "@/components/experience";
 import { Reveal } from "@/components/reveal";
 import {
   mayBeIncluded,
@@ -117,22 +118,49 @@ export default async function MaltaRetreatPage() {
       </section>
 
       {/* Programme */}
-      <section id="programme" className="section scroll-mt-20 bg-ivory-deep">
-        <div className="shell">
+      <section id="programme" className="scroll-mt-20 bg-ivory-deep">
+        <div className="shell section-tight">
           <Reveal>
-            <div className="mb-16 flex flex-col gap-5 lg:mb-24">
+            <div className="flex flex-col gap-5">
               {proposed ? (
                 <div>
                   <StatusTag>Proposed programme</StatusTag>
                 </div>
               ) : null}
-              <SectionHeading
-                title="The programme, day by day"
-                lede="Session times are not fixed yet. The order below shows how each day is intended to unfold."
-              />
+              <h2 className="display-1 max-w-[14ch]">The programme, day by day</h2>
+              <p className="lede max-w-[52ch] text-ink-soft">
+                Scroll through the three days. Session times are not fixed yet. The order shows how each day is intended
+                to unfold.
+              </p>
             </div>
           </Reveal>
-          <ProgrammeDetail days={programme} />
+        </div>
+        <DayJourney
+          days={programme.map((day) => ({
+            day: day.day,
+            title: day.title,
+            intention: day.intention,
+            moments: day.moments.map((moment) => moment.label),
+            photo: <Photo slot={day.image} sizes="100vw" className="absolute inset-0 h-full w-full bg-olive-deep" />,
+          }))}
+        />
+        <div className="shell section-tight">
+          <div className="grid gap-x-12 gap-y-12 lg:grid-cols-3">
+            {programme.map((day) => (
+              <Reveal key={day.day}>
+                <p className="label text-terracotta-deep">{day.day}</p>
+                <h3 className="display-3 mt-3">{day.title}</h3>
+                <dl className="mt-6 border-t border-charcoal/25">
+                  {day.moments.map((moment) => (
+                    <div key={moment.label} className="border-b border-line py-4">
+                      <dt className="font-medium">{moment.label}</dt>
+                      <dd className="mt-1 text-[0.9375rem] text-ink-soft">{moment.detail}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 

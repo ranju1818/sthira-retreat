@@ -1,7 +1,8 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ArrowLink, ButtonLink, Photo, StatusTag, cx } from "@/components/ui";
-import { HeroSettle, Reveal } from "@/components/reveal";
+import { Reveal } from "@/components/reveal";
+import { AmbientVideo, CinematicHero, WordReveal } from "@/components/experience";
 import type { ImageSlot } from "@/content/images";
 import type { ProgrammeDay } from "@/content/retreat";
 import type { ApprovalState, Practitioner } from "@/content/seed";
@@ -13,48 +14,42 @@ export function PageHero({
   image,
   label,
   title,
+  accent,
   lede,
   children,
   tall = false,
   focal,
 }: {
   image: ImageSlot;
-  focal?: string;
   label?: string;
-  title: ReactNode;
-  lede?: ReactNode;
+  title: string;
+  /** Words of the title set in italic. */
+  accent?: string[];
+  lede?: string;
   children?: ReactNode;
   tall?: boolean;
+  focal?: string;
 }) {
   return (
-    <section
-      className={cx(
-        "on-dark relative isolate flex items-end overflow-hidden bg-olive-deep text-ivory",
-        tall ? "min-h-[100dvh]" : "min-h-[78dvh]",
-      )}
-    >
-      <HeroSettle>
+    <CinematicHero
+      photo={
         <Photo
           slot={image}
           // The hero crops a landscape photo to a tall viewport, so narrow screens need a wider source than 100vw.
           sizes="(max-width: 640px) 170vw, (max-width: 1024px) 140vw, 100vw"
           priority
-          focal={focal} className="absolute inset-0 h-full w-full bg-olive-deep" />
-      </HeroSettle>
-      {/* Scrim keeps text at AA contrast over any photograph. */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-linear-to-t from-olive-deep/95 via-olive-deep/60 via-45% to-olive-deep/25"
-      />
-      <div className="shell relative pb-14 pt-40 md:pb-20">
-        <div className="max-w-4xl">
-          {label ? <p className="label mb-6 text-sand">{label}</p> : null}
-          <h1 className={tall ? "display-1" : "display-1 max-md:text-[2.75rem]"}>{title}</h1>
-          {lede ? <p className="lede mt-7 max-w-[52ch] text-ivory/90">{lede}</p> : null}
-          {children ? <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap">{children}</div> : null}
-        </div>
-      </div>
-    </section>
+          focal={focal}
+          className="absolute inset-0 h-full w-full bg-olive-deep"
+        />
+      }
+      title={title}
+      accent={accent}
+      label={label}
+      lede={lede}
+      tall={tall}
+    >
+      {children}
+    </CinematicHero>
   );
 }
 
@@ -86,6 +81,7 @@ export function PlainHero({
 
 /* ---------------------------------------------------------------- CTA band */
 
+/** Closing invitation over slow footage of water. */
 export function CtaBand({
   title,
   body,
@@ -98,16 +94,39 @@ export function CtaBand({
   secondary?: { label: string; href: string };
 }) {
   return (
-    <section className="bg-sand-soft">
-      <div className="shell section text-center">
+    <section className="on-dark relative isolate flex min-h-[80dvh] items-center overflow-hidden bg-olive-deep text-ivory">
+      <AmbientVideo
+        src="/media/blossom-water.mp4"
+        poster="/media/blossom-water.jpg"
+        className="absolute inset-0 -z-10 h-full w-full object-cover"
+      />
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-olive-deep/70" />
+      <div className="shell py-24 text-center">
         <Reveal>
-          <h2 className="display-2 mx-auto max-w-[18ch]">{title}</h2>
-          {body ? <p className="lede mx-auto mt-6 max-w-[52ch] text-ink-soft">{body}</p> : null}
+          <h2 className="display-1 mx-auto max-w-[15ch]">{title}</h2>
+          {body ? <p className="lede mx-auto mt-6 max-w-[48ch] text-ivory/90">{body}</p> : null}
           <div className="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-5">
-            <ButtonLink href={primary.href}>{primary.label}</ButtonLink>
+            <ButtonLink href={primary.href} variant="light">
+              {primary.label}
+            </ButtonLink>
             {secondary ? <ArrowLink href={secondary.href}>{secondary.label}</ArrowLink> : null}
           </div>
         </Reveal>
+      </div>
+    </section>
+  );
+}
+
+/** A large statement that fills in word by word as it is scrolled. */
+export function Statement({ text, label }: { text: string; label?: string }) {
+  return (
+    <section className="section">
+      <div className="shell">
+        {label ? <p className="label mb-8 text-terracotta-deep">{label}</p> : null}
+        <WordReveal
+          className="max-w-[24ch] font-serif text-[clamp(2rem,4.6vw,4.25rem)] font-medium leading-[1.1] tracking-[-0.014em] text-olive-deep"
+          text={text}
+        />
       </div>
     </section>
   );

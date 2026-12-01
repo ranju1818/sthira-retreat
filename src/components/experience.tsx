@@ -53,21 +53,28 @@ export function AmbientVideo({ src, poster, className }: { src: string; poster: 
 
 /* ---------------------------------------------------------------- Home hero */
 
-/** Opening frame. The photograph drifts back as you scroll, as if stepping in. */
-export function HomeHero({
+/**
+ * Opening frame for every page with a photograph. The headline rises word by
+ * word, and the photograph drifts back as you scroll, as if stepping in.
+ */
+export function CinematicHero({
   photo,
-  words,
-  accent,
+  title,
+  accent = [],
+  label,
   lede,
+  tall = false,
   children,
 }: {
   photo: ReactNode;
-  /** Headline split into words. */
-  words: string[];
-  /** The word set in italic. */
-  accent: string;
-  lede: string;
-  children: ReactNode;
+  title: string;
+  /** Words of the title set in italic. */
+  accent?: string[];
+  label?: string;
+  lede?: string;
+  /** Full-screen on the homepage, slightly shorter elsewhere. */
+  tall?: boolean;
+  children?: ReactNode;
 }) {
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
@@ -75,9 +82,15 @@ export function HomeHero({
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.14]);
   const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
   const lift = useTransform(scrollYProgress, [0, 1], [0, -70]);
+  const words = title.split(" ");
 
   return (
-    <section ref={ref} className="on-dark relative isolate flex min-h-[100dvh] items-end overflow-hidden bg-olive-deep text-ivory">
+    <section
+      ref={ref}
+      className={`on-dark relative isolate flex items-end overflow-hidden bg-olive-deep text-ivory ${
+        tall ? "min-h-[100dvh]" : "min-h-[86dvh]"
+      }`}
+    >
       <motion.div className="absolute inset-0" style={reduce ? undefined : { scale }}>
         <motion.div
           className="absolute inset-0"
@@ -90,32 +103,44 @@ export function HomeHero({
       </motion.div>
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 bg-linear-to-t from-olive-deep/95 via-olive-deep/55 via-45% to-olive-deep/20"
+        className="pointer-events-none absolute inset-0 bg-linear-to-t from-olive-deep/95 via-olive-deep/60 via-45% to-olive-deep/25"
       />
       <motion.div className="shell relative pb-16 pt-40 md:pb-24" style={reduce ? undefined : { opacity: fade, y: lift }}>
-        <h1 className="display-hero max-w-[15ch]" aria-label={words.join(" ")}>
+        {label ? (
+          <motion.p
+            className="label mb-6 text-sand"
+            initial={reduce ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.15 }}
+          >
+            {label}
+          </motion.p>
+        ) : null}
+        <h1 className={tall ? "display-hero max-w-[15ch]" : "display-hero-inner max-w-[18ch]"} aria-label={title}>
           {words.map((word, index) => (
             <span key={`${word}-${index}`} aria-hidden className="inline-block overflow-hidden pb-[0.12em] align-bottom">
               <motion.span
-                className={`inline-block ${word === accent ? "font-normal italic" : ""}`}
+                className={`inline-block ${accent.includes(word) ? "font-normal italic" : ""}`}
                 initial={reduce ? false : { y: "105%", opacity: 0, filter: "blur(10px)" }}
                 animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
                 transition={{ duration: 1.1, delay: 0.25 + index * 0.09, ease: EASE }}
               >
                 {word}
-                {index < words.length - 1 ? " " : ""}
+                {index < words.length - 1 ? "\u00a0" : ""}
               </motion.span>
             </span>
           ))}
         </h1>
-        <motion.div
-          initial={reduce ? false : { opacity: 0, y: 18 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.95, ease: EASE }}
-        >
-          <p className="lede mt-8 max-w-[46ch] text-ivory/90">{lede}</p>
-          <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap">{children}</div>
-        </motion.div>
+        {lede || children ? (
+          <motion.div
+            initial={reduce ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.95, ease: EASE }}
+          >
+            {lede ? <p className="lede mt-8 max-w-[48ch] text-ivory/90">{lede}</p> : null}
+            {children ? <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap">{children}</div> : null}
+          </motion.div>
+        ) : null}
       </motion.div>
     </section>
   );

@@ -61,7 +61,7 @@ export const seedPractitioners: Practitioner[] = [
   {
     slug: "founder",
     name: "Ranjith",
-    role: "Founder. Yoga, meditation and pranayama teacher",
+    role: "Yoga, meditation and pranayama teacher",
     summary:
       "Ranjith is from India and is a certified yoga, meditation and pranayama teacher. Ranjith leads the practice at the centre of every STHIRA class, private session and retreat.",
     website_url: null,

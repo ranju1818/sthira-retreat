@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLink, ButtonLink, Photo, SectionHeading, StatusTag } from "@/components/ui";
-import { CtaBand, DefinitionGrid, PageHero } from "@/components/sections";
+import { CtaBand, DefinitionGrid, PageHero, Statement } from "@/components/sections";
 import { Reveal } from "@/components/reveal";
 import { getPublishedRetreats } from "@/lib/content";
 
@@ -66,6 +66,8 @@ export default async function RetreatsPage() {
           Register interest
         </ButtonLink>
       </PageHero>
+
+      <Statement text="A few people, a few days and more than one practice. Enough is planned to hold you. Enough is left open to rest." />
 
       <section className="section">
         <div className="shell">

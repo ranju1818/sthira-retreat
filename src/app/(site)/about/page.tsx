@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
 import { ArrowLink, Photo, SectionHeading } from "@/components/ui";
-import { CtaBand, DefinitionGrid, PageHero } from "@/components/sections";
+import {
+  CtaBand,
+  DefinitionGrid,
+  PageHero,
+  Statement,
+} from "@/components/sections";
 import { Reveal } from "@/components/reveal";
 
 export const metadata: Metadata = {
@@ -50,44 +55,47 @@ export default function AboutPage() {
       <PageHero
         image="malta-countryside"
         label="About STHIRA"
-        title={
-          <>
-            <span className="block">Rooted in stillness.</span>
-            <em className="block font-normal italic">Open to transformation.</em>
-          </>
-        }
+        title="Rooted in stillness. Open to transformation."
+        accent={["Open", "to", "transformation."]}
       />
+
+      <Statement text="Steadiness without ease becomes rigid. Ease without steadiness drifts. Practice is the daily work of holding both." />
 
       <section className="section">
         <div className="shell grid items-start gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-4">
             <Reveal>
-              <p className="font-serif text-[clamp(4rem,9vw,7.5rem)] italic leading-none text-olive" lang="sa-Latn">
+              <p
+                className="font-serif text-[clamp(4rem,9vw,7.5rem)] italic leading-none text-olive"
+                lang="sa-Latn"
+              >
                 sthira
               </p>
-              <p className="mt-5 text-ink-soft">Sanskrit. Steady, stable, grounded.</p>
+              <p className="mt-5 text-ink-soft">
+                Sanskrit. Steady, stable, grounded.
+              </p>
             </Reveal>
           </div>
           <div className="lg:col-span-7 lg:col-start-6">
             <Reveal delay={0.1}>
               <div className="max-w-[60ch] space-y-6">
                 <p className="lede">
-                  In the Yoga Sutras, Patanjali describes posture in three words: sthira sukham āsanam. Posture should
-                  be steady, and it should be comfortable. It is one of the shortest instructions in yoga and one of the
-                  hardest to live by.
+                  In the Yoga Sutras, Patanjali describes posture in three
+                  words: sthira sukham āsanam. Posture should be steady, and it
+                  should be comfortable. It is one of the shortest instructions
+                  in yoga and one of the hardest to live by.
                 </p>
                 <p className="text-ink-soft">
-                  Steadiness without ease becomes rigid. Ease without steadiness drifts. Practice is the daily work of
-                  holding both, on the mat first and then everywhere else.
+                  STHIRA was founded on that idea. We believe that when people
+                  are given a steady place to stand, change tends to follow on
+                  its own. So we don’t sell transformation. We offer good
+                  teaching, quiet surroundings, time, and the company of a few
+                  other people doing the same thing.
                 </p>
                 <p className="text-ink-soft">
-                  STHIRA was founded on that idea. We believe that when people are given a steady place to stand, change
-                  tends to follow on its own. So we don’t sell transformation. We offer good teaching, quiet
-                  surroundings, time, and the company of a few other people doing the same thing.
-                </p>
-                <p className="text-ink-soft">
-                  We are based in Malta and we work with yoga, sound, breath, meditation, movement, stillness and the
-                  outdoors. Human connection matters as much as any technique.
+                  We are based in Malta and we work with yoga, sound, breath,
+                  meditation, movement, stillness and the outdoors. Human
+                  connection matters as much as any technique.
                 </p>
               </div>
             </Reveal>
@@ -98,14 +106,19 @@ export default function AboutPage() {
       <section className="section bg-ivory-deep">
         <div className="shell">
           <Reveal>
-            <SectionHeading title="One identity, two offerings" className="mb-14" />
+            <SectionHeading
+              title="One identity, two offerings"
+              className="mb-14"
+            />
           </Reveal>
           <div className="grid gap-12 md:grid-cols-2 md:gap-16">
             {offerings.map((offering, index) => (
               <Reveal key={offering.title} delay={index * 0.08}>
                 <div className="border-t border-charcoal/25 pt-8">
                   <h3 className="display-2">{offering.title}</h3>
-                  <p className="lede mt-5 max-w-[42ch] text-ink-soft">{offering.body}</p>
+                  <p className="lede mt-5 max-w-[42ch] text-ink-soft">
+                    {offering.body}
+                  </p>
                   <div className="mt-7">
                     <ArrowLink href={offering.href}>{offering.link}</ArrowLink>
                   </div>
@@ -120,7 +133,11 @@ export default function AboutPage() {
         <div className="shell grid gap-14 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-5">
             <Reveal>
-              <Photo slot="about" sizes="(min-width: 1024px) 38vw, 100vw" className="aspect-[4/5]" />
+              <Photo
+                slot="about"
+                sizes="(min-width: 1024px) 38vw, 100vw"
+                className="aspect-[4/5]"
+              />
             </Reveal>
           </div>
           <div className="lg:col-span-6 lg:col-start-7">
@@ -143,17 +160,19 @@ export default function AboutPage() {
             <Reveal delay={0.1}>
               <div className="max-w-[60ch] space-y-5 text-ink-soft">
                 <p>
-                  STHIRA is at the beginning. Yoga teaching is where it starts. The first retreat is being planned, and
-                  its dates, venue and price are not yet confirmed.
+                  STHIRA is at the beginning. Yoga teaching is where it starts.
+                  The first retreat is being planned, and its dates, venue and
+                  price are not yet confirmed.
                 </p>
                 <p>
-                  STHIRA is led by Ranjith, a certified yoga, meditation and pranayama teacher from India, who teaches
-                  the practice at the centre of every programme. A fuller introduction will be published here before
-                  launch.
+                  STHIRA is led by Ranjith, a certified yoga, meditation and
+                  pranayama teacher from India, who teaches the practice at the
+                  centre of every programme. A fuller introduction will be
+                  published here before launch.
                 </p>
                 <p>
-                  For now this website is a place to see what we’re building and to tell us you’re interested. Nothing
-                  is sold here.
+                  For now this website is a place to see what we’re building and
+                  to tell us you’re interested. Nothing is sold here.
                 </p>
               </div>
               <div className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
