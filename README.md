@@ -107,7 +107,7 @@ The application never uses the Supabase service-role or secret key. Do not add i
 | Partnerships | `partnership` | Shared |
 | General enquiry | `general` | Shared |
 
-Existing values kept their keys, so no stored enquiry changed. The three new values were added by `supabase/migrations/20261202090000_enquiry_categories.sql`, which only adds enum values.
+Existing values kept their keys, so no stored enquiry changed. The three new values were added by `supabase/migrations/20261202043804_enquiry_categories.sql`, which only adds enum values.
 
 Routing decides which inbox is notified. It is configured through the three `ENQUIRY_NOTIFY_TO_*` variables and is off until addresses are agreed: no address is stored in the code. Routing does not change who can sign in to `/admin`. Every admin can read every enquiry, so add George, or anyone else, to `public.admins` only once access to customer details has been agreed.
 
