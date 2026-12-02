@@ -10,7 +10,7 @@ import { getPublishedExperiences } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Yoga and sound together",
   description:
-    "Combined yoga and sound experiences in Malta, planned together by Sthira Yoga and Anāhata Sound. Movement first, then listening, with meditation and breath alongside.",
+    "Combined yoga and sound experiences in Malta, planned together by Anāhata Sound and Sthira Yoga. Movement first, then listening, with meditation and breath alongside.",
   alternates: { canonical: "/experiences" },
 };
 
@@ -29,7 +29,7 @@ export default async function ExperiencesPage() {
         image="meditation-2"
         label="Yoga & Sound"
         title="Movement, then listening."
-        lede="Combined experiences planned by Ranjith and George together. Each practice also stands alone, and you can choose either."
+        lede="Combined experiences planned by George and Ranjith together. Each practice also stands alone, and you can choose either."
       />
 
       <Statement text="Yoga steadies the body and the breath. Sound gives the mind somewhere to rest. Put in that order, each makes the other easier." />
@@ -45,8 +45,8 @@ export default async function ExperiencesPage() {
           </Reveal>
           <DefinitionGrid items={combinedFormats} columns={3} />
           <div className="mt-12 flex flex-wrap gap-x-10 gap-y-4">
-            <ArrowLink href="/yoga">Sthira Yoga on its own</ArrowLink>
             <ArrowLink href="/sound">Anāhata Sound on its own</ArrowLink>
+            <ArrowLink href="/yoga">Sthira Yoga on its own</ArrowLink>
           </div>
         </div>
       </section>
@@ -84,8 +84,8 @@ export default async function ExperiencesPage() {
           <div className="lg:col-span-5 lg:col-start-8">
             <Reveal delay={0.1}>
               <p className="border-t border-charcoal/25 pt-6 text-ink-soft">
-                Yoga, meditation and breath are led by Ranjith of Sthira Yoga. Sound is led by George Attard of Anāhata
-                Sound. Yoga, breathwork, meditation and sound are offered as wellbeing practices and are not medical
+                Sound is led by George Attard of Anāhata Sound. Yoga, meditation and breath are led by Ranjith of Sthira
+                Yoga. Yoga, breathwork, meditation and sound are offered as wellbeing practices and are not medical
                 treatment.
               </p>
               <div className="mt-6">
@@ -99,7 +99,7 @@ export default async function ExperiencesPage() {
       <EnquirySection
         id="enquire-yoga-sound"
         title="Ask about yoga and sound."
-        body="Tell us roughly who it is for and when. Ranjith and George will reply together."
+        body="Tell us roughly who it is for and when. George and Ranjith will reply together."
         type="yoga_sound"
         sourcePath="/experiences"
         surface="ivory"

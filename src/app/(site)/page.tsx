@@ -18,8 +18,8 @@ const bespokeAudiences = [
 ];
 
 const enquiryPaths = [
-  { label: "Sthira Yoga", detail: "Classes, private and group yoga with Ranjith", href: "/contact?type=private_yoga" },
   { label: "Anāhata Sound", detail: "Sound journeys and sound for groups with George", href: "/contact?type=sound" },
+  { label: "Sthira Yoga", detail: "Classes, private and group yoga with Ranjith", href: "/contact?type=private_yoga" },
   { label: "Yoga & Sound", detail: "Both practices in one session", href: "/contact?type=yoga_sound" },
   { label: "Retreats", detail: "Hear first when Malta dates are set", href: "/contact?type=retreat" },
   { label: "Private Experiences", detail: "Something planned for your own group", href: "/contact?type=private_experience" },
@@ -53,16 +53,16 @@ export default async function HomePage() {
             className="absolute inset-0 h-full w-full bg-olive-deep"
           />
         }
-        label="Sthira Yoga × Anāhata Sound"
+        label="Anāhata Sound × Sthira Yoga"
         title="Where movement meets stillness."
         accent={["stillness."]}
         lede="Two complementary practices brought together through a shared passion for meaningful yoga, sound and wellness experiences in Malta and beyond."
       >
-        <ButtonLink href="/yoga" variant="outline-light">
-          Sthira Yoga
-        </ButtonLink>
         <ButtonLink href="/sound" variant="outline-light">
           Anāhata Sound
+        </ButtonLink>
+        <ButtonLink href="/yoga" variant="outline-light">
+          Sthira Yoga
         </ButtonLink>
         <ButtonLink href="/retreats" variant="light">
           Retreats
@@ -74,7 +74,7 @@ export default async function HomePage() {
         <div className="shell">
           <WordReveal
             className="max-w-[26ch] font-serif text-[clamp(1.9rem,4.2vw,3.75rem)] font-medium leading-[1.12] tracking-[-0.012em] text-olive-deep"
-            text="Sthira is Sanskrit for what is steady and grounded. Anāhata is the unstruck sound, the resonance of the heart. One practice begins in movement, the other in listening. Both arrive at stillness."
+            text="Anāhata is the unstruck sound, the resonance of the heart. Sthira is Sanskrit for what is steady and grounded. One practice begins in listening, the other in movement. Both arrive at stillness."
           />
           <dl className="mt-16 grid gap-px border-y border-charcoal/25 bg-charcoal/25 sm:grid-cols-2">
             {practiceList.map((practice, index) => (
@@ -102,15 +102,15 @@ export default async function HomePage() {
               Two practices, each complete on its own.
             </h2>
             <p className="lede mt-5 max-w-[52ch] text-ink-soft">
-              Come for yoga. Come for sound. Neither depends on the other, and each is led by the person who has made it
+              Come for sound. Come for yoga. Neither depends on the other, and each is led by the person who has made it
               their work.
             </p>
           </Reveal>
         </div>
         <PracticeDiptych
           items={[
-            { practice: practices.yoga, image: "exp-yoga" },
             { practice: practices.sound, image: "sound-2" },
+            { practice: practices.yoga, image: "exp-yoga" },
           ]}
         />
       </section>
@@ -125,17 +125,17 @@ export default async function HomePage() {
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-olive-deep/80" />
         <div className="shell section">
           <Reveal>
-            <h2 className="display-2 mx-auto max-w-[18ch] text-center">Begin with one breath, or one note.</h2>
+            <h2 className="display-2 mx-auto max-w-[18ch] text-center">Begin with one note, or one breath.</h2>
           </Reveal>
           <div className="mt-14 grid gap-16 md:grid-cols-2 md:gap-10">
+            <div className="flex flex-col items-center md:pt-0">
+              <SingingBowl size="large" />
+            </div>
             <div className="flex flex-col items-center text-center">
               <BreathPacer tone="light" />
               <p className="mt-2 max-w-[34ch] text-[0.8125rem] text-ivory/75">
                 How a Sthira Yoga session starts: four counts in, six counts out.
               </p>
-            </div>
-            <div className="flex flex-col items-center md:pt-0">
-              <SingingBowl size="large" />
             </div>
           </div>
         </div>
@@ -153,7 +153,7 @@ export default async function HomePage() {
             <Reveal>
               <h2 className="display-2 max-w-[14ch]">And when they meet.</h2>
               <p className="lede mt-6 max-w-[48ch] text-ink-soft">
-                Combined sessions are planned by Ranjith and George together, so the movement prepares the listening and
+                Combined sessions are planned by George and Ranjith together, so the movement prepares the listening and
                 the sound completes the practice.
               </p>
             </Reveal>

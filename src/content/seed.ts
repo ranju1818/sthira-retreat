@@ -1,5 +1,5 @@
 /**
- * Fallback copies of the admin-managed content. Ranjith and George are the two
+ * Fallback copies of the admin-managed content. George and Ranjith are the two
  * partners: the public site introduces them from src/content/brand.ts, and
  * these rows are kept so the practitioner slugs stay stable. Anyone else in
  * this list is part of the wider practitioner network.

@@ -4,7 +4,7 @@ import { DraftPolicy } from "@/components/draft-policy";
 
 export const metadata: Metadata = {
   title: "Terms and conditions",
-  description: "Draft terms for using the Sthira Yoga and Anāhata Sound preview website. The site is enquiry-only: nothing can be booked or paid for here.",
+  description: "Draft terms for using the Anāhata Sound and Sthira Yoga preview website. The site is enquiry-only: nothing can be booked or paid for here.",
   alternates: { canonical: "/terms" },
 };
 
@@ -16,7 +16,7 @@ export default function TermsPage() {
     >
       <h2>About this website</h2>
       <p>
-        This website presents Sthira Yoga, Anāhata Sound and the retreats the two practices are developing together, and
+        This website presents Anāhata Sound, Sthira Yoga and the retreats the two practices are developing together, and
         lets you send an enquiry. The shared identity is a proposal and not a confirmed legal or commercial structure.
         The legal entity operating the website, its registered address and its registration details are to be confirmed before launch.
       </p>

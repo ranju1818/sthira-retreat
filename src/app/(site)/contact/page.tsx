@@ -10,13 +10,13 @@ import { ENQUIRY_TYPE_LABELS, type EnquiryType } from "@/lib/enquiry";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact Sthira Yoga and Anāhata Sound about yoga, sound journeys, retreats, private experiences or partnerships in Malta.",
+    "Contact Anāhata Sound and Sthira Yoga about yoga, sound journeys, retreats, private experiences or partnerships in Malta.",
   alternates: { canonical: "/contact" },
 };
 
 const reasons: { type: EnquiryType; body: string }[] = [
-  { type: "private_yoga", body: "Classes, private and group yoga, and yoga programmes with Ranjith." },
   { type: "sound", body: "Sound journeys, sound baths and sound for groups with George. No yoga needed." },
+  { type: "private_yoga", body: "Classes, private and group yoga, and yoga programmes with Ranjith." },
   { type: "yoga_sound", body: "Both practices in one session or one day." },
   { type: "retreat", body: "Be told first when Malta retreat dates, venue and price are confirmed." },
   { type: "international_retreat", body: "Register interest in future retreats outside Malta." },
@@ -32,7 +32,7 @@ export default function ContactPage() {
       <PlainHero
         label="Contact"
         title="Start a conversation."
-        lede="Choose what your enquiry is about and it will reach the right person: Ranjith for yoga, George for sound, both for anything shared."
+        lede="Choose what your enquiry is about and it will reach the right person: George for sound, Ranjith for yoga, both for anything shared."
       />
 
       <section className="section-tight">

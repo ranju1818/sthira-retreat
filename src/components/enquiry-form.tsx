@@ -251,7 +251,7 @@ export function EnquiryForm({
                 className="mt-1 h-4.5 w-4.5 shrink-0 accent-olive"
               />
               <span>
-                I agree that Sthira Yoga and Anāhata Sound may use these details to reply to my enquiry, as described in the{" "}
+                I agree that Anāhata Sound and Sthira Yoga may use these details to reply to my enquiry, as described in the{" "}
                 <Link href="/privacy" className="link">
                   privacy information
                 </Link>

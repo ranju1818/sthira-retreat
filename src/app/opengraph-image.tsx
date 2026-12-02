@@ -39,7 +39,7 @@ export default async function OpenGraphImage() {
           </div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 30, color: "#d8c8b2" }}>
-          <span>Sthira Yoga and Anāhata Sound, Malta</span>
+          <span>Anāhata Sound and Sthira Yoga, Malta</span>
         </div>
       </div>
     ),

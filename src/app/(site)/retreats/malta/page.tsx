@@ -20,7 +20,7 @@ import { getRetreat, getVisiblePractitioners } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Three days in Malta",
   description:
-    "A proposed three-day retreat in Malta, developed together by Sthira Yoga and Anāhata Sound: yoga, breath, meditation and standalone sound journeys in a small group. Dates, venue and price are not yet confirmed.",
+    "A proposed three-day retreat in Malta, developed together by Anāhata Sound and Sthira Yoga: yoga, breath, meditation and standalone sound journeys in a small group. Dates, venue and price are not yet confirmed.",
   alternates: { canonical: "/retreats/malta" },
 };
 
@@ -46,7 +46,7 @@ export default async function MaltaRetreatPage() {
 
       <PageHero
         image="malta-coast"
-        label="Sthira Yoga × Anāhata Sound"
+        label="Anāhata Sound × Sthira Yoga"
         title={retreat.title}
         lede="Arrive and ground. Breathe and reconnect. Integrate and renew. A small-group retreat where yoga and sound each have their own place."
       >
@@ -98,8 +98,8 @@ export default async function MaltaRetreatPage() {
                 <p className="lede">{retreat.summary}</p>
                 <p className="text-ink-soft">
                   The retreat is planned around a simple arc. The first day is for arriving. The second goes deeper into
-                  breath, stillness and sound. The third gathers it together and looks towards home. Yoga is led by
-                  Ranjith and sound by George, and the sound journeys are sessions in their own right: you can come to
+                  breath, stillness and sound. The third gathers it together and looks towards home. Sound is led by
+                  George and yoga by Ranjith, and the sound journeys are sessions in their own right: you can come to
                   them whether or not you join the movement.
                 </p>
               </div>
@@ -161,7 +161,7 @@ export default async function MaltaRetreatPage() {
                       <dd className="mt-1 text-[0.9375rem] text-ink-soft">{moment.detail}</dd>
                       {moment.lead !== "Open" ? (
                         <dd className={`mt-2 text-[0.8125rem] ${moment.lead === "Anāhata Sound" ? "text-terracotta-deep" : "text-olive"}`}>
-                          {moment.lead === "Together" ? "Ranjith and George" : moment.lead}
+                          {moment.lead === "Together" ? "George and Ranjith" : moment.lead}
                         </dd>
                       ) : null}
                     </div>

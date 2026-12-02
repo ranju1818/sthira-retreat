@@ -73,7 +73,7 @@ export default async function AdminPractitionersPage({
     <div className="max-w-3xl">
       <h1 className="font-serif text-[2.25rem] leading-tight">Practitioners</h1>
       <p className="mt-1 text-ink-soft">
-        The wider practitioner network shown on the website, with each person’s approval state. Ranjith and George are introduced as the two partners from the brand configuration (src/content/brand.ts), so their rows here are not shown in the network list.
+        The wider practitioner network shown on the website, with each person’s approval state. George and Ranjith are introduced as the two partners from the brand configuration (src/content/brand.ts), so their rows here are not shown in the network list.
       </p>
       <AdminNotice saved={query.saved} error={query.error} />
 

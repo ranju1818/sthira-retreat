@@ -8,7 +8,7 @@ import { getVisiblePractitioners } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Practitioner network",
   description:
-    "The wider network of independent wellness practitioners who may join Sthira Yoga and Anāhata Sound on particular retreats. Each is shown as proposed until they have agreed.",
+    "The wider network of independent wellness practitioners who may join Anāhata Sound and Sthira Yoga on particular retreats. Each is shown as proposed until they have agreed.",
   alternates: { canonical: "/our-people" },
 };
 

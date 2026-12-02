@@ -90,7 +90,7 @@ export function Footer() {
             and sound are not medical treatment.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
-            <p>© Sthira Yoga and Anāhata Sound. Each practice keeps its own name and identity.</p>
+            <p>© Anāhata Sound and Sthira Yoga. Each practice keeps its own name and identity.</p>
             <ul className="flex flex-wrap gap-x-6 gap-y-2">
               <li>
                 <Link href="/privacy" className="link">

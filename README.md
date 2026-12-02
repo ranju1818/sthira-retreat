@@ -1,9 +1,11 @@
-# STHIRA × ANĀHATA
+# ANĀHATA × STHIRA
 
 Preview website for two independent practices in Malta and the retreats they are developing together:
 
-- **Sthira Yoga**, led by Ranjith: classes, private and group yoga, mindful movement and programmes.
 - **Anāhata Sound**, led by George Attard: standalone sound journeys, private and group sound, sound baths and bespoke sound experiences. None of it requires yoga.
+- **Sthira Yoga**, led by Ranjith: classes, private and group yoga, mindful movement and programmes.
+
+Anāhata is named first throughout: in the wordmark, navigation, page sections, enquiry categories and copy.
 - **Shared retreats and experiences**, developed by both: the three-day Malta retreat, combined yoga and sound, private and bespoke experiences, and future international retreats.
 
 The co-branded identity is a proposal for both partners to review. It is not a confirmed legal or commercial structure, and the site says so in the footer and on `/our-story`.
@@ -32,7 +34,7 @@ The wordmark is set in type. Neither practice's real logo, photography or other 
 
 Public: `/`, `/yoga` (Sthira Yoga), `/sound` (Anāhata Sound), `/retreats`, `/retreats/malta`, `/experiences` (yoga and sound together), `/experiences/meditation`, `/our-story`, `/our-people` (wider practitioner network), `/malta`, `/private-experiences`, `/contact`, `/privacy`, `/terms`, `/credits`
 
-Primary navigation: Home, Yoga, Sound, Retreats, Private Experiences, Our Story, Contact.
+Primary navigation: Home, Sound, Yoga, Retreats, Private Experiences, Our Story, Contact.
 
 Redirects (temporary, in `next.config.ts`): `/experiences/sound` to `/sound`, `/about` to `/our-story`.
 
@@ -118,7 +120,7 @@ The `enquiries` table is closed to the public API. Visitors can only call `submi
 - **Enquiries:** list with status, category and practice filters, the route each enquiry belongs to, detail view, lead status (New, Contacted, Qualified, Converted, Closed), internal notes, and permanent deletion for erasure requests.
 - **Retreats:** headline details, publication state (draft hides the page) and confirmation state (proposed shows a Proposed label).
 - **Experiences:** titles, summaries and publication state.
-- **Practitioners:** the wider practitioner network: name, role, introduction, website, approval state and whether the person is shown publicly. Anyone not approved is labelled as proposed or awaiting confirmation on the site. Ranjith and George are partners, introduced from `src/content/brand.ts`. Their rows (`founder`, `george-attard`) are kept but are not listed in the network.
+- **Practitioners:** the wider practitioner network: name, role, introduction, website, approval state and whether the person is shown publicly. Anyone not approved is labelled as proposed or awaiting confirmation on the site. George and Ranjith are partners, introduced from `src/content/brand.ts`. Their rows (`founder`, `george-attard`) are kept but are not listed in the network.
 
 Longer editorial copy (the day-by-day programme, FAQs, destination text) lives in `src/content/` and is edited in code.
 
@@ -184,7 +186,7 @@ The homepage is built as a short experience of a session, using Motion for React
 
 - **Hero:** the headline rises word by word and the photograph drifts back as you scroll.
 - **Two words:** a statement on sthira and anāhata that fills in word by word at reading pace.
-- **Two practices:** an equal diptych for Sthira Yoga and Anāhata Sound.
+- **Two practices:** an equal diptych for Anāhata Sound and Sthira Yoga.
 - **One breath, or one note:** a guided breath beside a bowl you can strike. The tone is synthesised with the Web Audio API and is labelled as not being a recording of George.
 - **Three days:** one pinned scene where scrolling moves through the retreat day by day.
 

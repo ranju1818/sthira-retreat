@@ -33,13 +33,13 @@ type BrandPreset = {
 
 const presets: Record<BrandIdentity, BrandPreset> = {
   shared: {
-    name: "STHIRA × ANĀHATA",
-    wordmark: ["Sthira", "Anāhata"],
-    spokenName: "Sthira and Anāhata",
+    name: "ANĀHATA × STHIRA",
+    wordmark: ["Anāhata", "Sthira"],
+    spokenName: "Anāhata and Sthira",
     tagline: "Two practices. One shared vision.",
-    retreatsName: "Sthira × Anāhata Retreats",
-    retreatsCredit: "Developed together by Sthira Yoga and Anāhata Sound",
-    monogram: "S×A",
+    retreatsName: "Anāhata × Sthira Retreats",
+    retreatsCredit: "Developed together by Anāhata Sound and Sthira Yoga",
+    monogram: "A×S",
   },
   anahata: {
     name: "ANĀHATA",
@@ -47,7 +47,7 @@ const presets: Record<BrandIdentity, BrandPreset> = {
     spokenName: "Anāhata",
     tagline: "Yoga, sound and retreats in Malta.",
     retreatsName: "Anāhata Retreats",
-    retreatsCredit: "Anāhata Retreats, with yoga by Sthira Yoga and sound by Anāhata Sound",
+    retreatsCredit: "Anāhata Retreats, with sound by Anāhata Sound and yoga by Sthira Yoga",
     monogram: "A",
   },
 };
@@ -121,7 +121,7 @@ export const practices: Record<PracticeKey, Practice> = {
   },
 };
 
-export const practiceList: Practice[] = [practices.yoga, practices.sound];
+export const practiceList: Practice[] = [practices.sound, practices.yoga];
 
 /* ----------------------------------------------------------------- Partners */
 
@@ -143,16 +143,6 @@ export type Partner = {
 
 export const partners: Partner[] = [
   {
-    slug: "founder",
-    name: "Ranjith",
-    practice: "yoga",
-    role: "Yoga, meditation and pranayama teacher",
-    intro: [
-      "Ranjith is from India and is a certified yoga, meditation and pranayama teacher. Ranjith leads Sthira Yoga: classes, private teaching, and the movement, breath and meditation on every shared retreat.",
-    ],
-    pendingNote: null,
-  },
-  {
     slug: "george-attard",
     name: "George Attard",
     practice: "sound",
@@ -161,6 +151,16 @@ export const partners: Partner[] = [
       "George was born in Malta and has shared sound journeys for nine years. George leads Anāhata Sound, and continues to offer private sound journeys through Anāhata with George, the independent practice based in Żejtun.",
     ],
     pendingNote: "Drawn from George’s own website. To be replaced with George’s own words after review.",
+  },
+  {
+    slug: "founder",
+    name: "Ranjith",
+    practice: "yoga",
+    role: "Yoga, meditation and pranayama teacher",
+    intro: [
+      "Ranjith is from India and is a certified yoga, meditation and pranayama teacher. Ranjith leads Sthira Yoga: classes, private teaching, and the movement, breath and meditation on every shared retreat.",
+    ],
+    pendingNote: null,
   },
 ];
 

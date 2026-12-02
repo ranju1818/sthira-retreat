@@ -7,7 +7,7 @@ import { Reveal } from "@/components/reveal";
 export const metadata: Metadata = {
   title: "Private experiences",
   description:
-    "Bespoke yoga, sound and wellness experiences in Malta for private visitors, couples, visiting groups and organisations. Planned by enquiry with Sthira Yoga and Anāhata Sound.",
+    "Bespoke yoga, sound and wellness experiences in Malta for private visitors, couples, visiting groups and organisations. Planned by enquiry with Anāhata Sound and Sthira Yoga.",
   alternates: { canonical: "/private-experiences" },
 };
 
@@ -33,7 +33,7 @@ const audiences = [
 const process = [
   { title: "Enquire", body: "Tell us who you are, roughly when, and how many people. A few lines is enough." },
   { title: "Talk", body: "We’ll reply by email and arrange a short conversation to understand what you’d like." },
-  { title: "Proposal", body: "You receive a written outline: what we suggest, whether Ranjith, George or both would lead it, and what it would cost." },
+  { title: "Proposal", body: "You receive a written outline: what we suggest, whether George, Ranjith or both would lead it, and what it would cost." },
   { title: "Confirm", body: "Nothing is booked until you have agreed the proposal in writing." },
 ];
 
@@ -73,7 +73,7 @@ export default function PrivateExperiencesPage() {
             <Reveal>
               <SectionHeading
                 title="What it can include"
-                lede="A private experience can be yoga alone, sound alone, or the two together. Yoga is led by Ranjith and sound by George."
+                lede="A private experience can be yoga alone, sound alone, or the two together. Sound is led by George and yoga by Ranjith."
               />
               <ul className="mt-10 grid gap-x-12 border-t border-charcoal/25 sm:grid-cols-2">
                 {[

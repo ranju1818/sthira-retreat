@@ -18,7 +18,7 @@ export const site = {
   name: brand.name,
   tagline: brand.tagline,
   description:
-    "Sthira Yoga and Anāhata Sound in Malta. Yoga, standalone sound journeys and shared retreats, developed together by two complementary practices.",
+    "Anāhata Sound and Sthira Yoga in Malta. Yoga, standalone sound journeys and shared retreats, developed together by two complementary practices.",
   url: resolveSiteUrl(),
   /** Only "true" in a reviewed production launch. Previews are never indexed. */
   indexable: process.env.NEXT_PUBLIC_SITE_INDEXABLE === "true",
@@ -30,8 +30,8 @@ export type NavItem = { label: string; href: string };
 
 export const primaryNav: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "Yoga", href: "/yoga" },
   { label: "Sound", href: "/sound" },
+  { label: "Yoga", href: "/yoga" },
   { label: "Retreats", href: "/retreats" },
   { label: "Private Experiences", href: "/private-experiences" },
   { label: "Our Story", href: "/our-story" },
@@ -42,8 +42,8 @@ export const footerNav: { heading: string; items: NavItem[] }[] = [
   {
     heading: "Practices",
     items: [
-      { label: "Sthira Yoga", href: "/yoga" },
       { label: "Anāhata Sound", href: "/sound" },
+      { label: "Sthira Yoga", href: "/yoga" },
       { label: "Yoga and sound together", href: "/experiences" },
       { label: "Meditation and breath", href: "/experiences/meditation" },
     ],

@@ -46,7 +46,7 @@ test("retreat interest is saved to the database", async ({ page }, testInfo) => 
   await form.getByLabel("Preferred dates or time of year (optional)").fill("Spring");
   await form.getByLabel("Number of people (optional)").fill("2");
   await form.getByLabel("Message (optional)").fill("We would love to hear when dates are set.");
-  await form.getByLabel(/I agree that Sthira Yoga and Anāhata Sound may use these details/).check();
+  await form.getByLabel(/I agree that Anāhata Sound and Sthira Yoga may use these details/).check();
   await form.getByLabel(/Tell me when retreat dates are announced/).check();
   await waitLikeAHuman(page);
   await form.getByRole("button", { name: "Register interest" }).click();
@@ -85,7 +85,7 @@ test("each form saves the right enquiry type", async ({ page }, testInfo) => {
     const form = page.getByTestId("enquiry-form");
     await form.getByLabel("Name").fill("Type Check");
     await form.getByLabel("Email").fill(email);
-    await form.getByLabel(/I agree that Sthira Yoga and Anāhata Sound may use these details/).check();
+    await form.getByLabel(/I agree that Anāhata Sound and Sthira Yoga may use these details/).check();
     await waitLikeAHuman(page);
     await form.getByRole("button", { name: "Send enquiry" }).click();
     await expect(page.getByTestId("enquiry-success")).toBeVisible();
@@ -99,8 +99,8 @@ test("the contact form offers every enquiry type and preselects from the link", 
   const select = page.getByLabel("What is your enquiry about?");
   await expect(select).toHaveValue("partnership");
   await expect(select.locator("option")).toHaveText([
-    "Sthira Yoga",
     "Anāhata Sound",
+    "Sthira Yoga",
     "Yoga & Sound",
     "Malta Retreats",
     "International Retreats",
@@ -123,7 +123,7 @@ test("the contact form offers every enquiry type and preselects from the link", 
   await select.selectOption("general");
   await page.getByLabel("Name").fill("General Person");
   await page.getByLabel("Email").fill(email);
-  await page.getByLabel(/I agree that Sthira Yoga and Anāhata Sound may use these details/).check();
+  await page.getByLabel(/I agree that Anāhata Sound and Sthira Yoga may use these details/).check();
   await waitLikeAHuman(page);
   await page.getByRole("button", { name: "Send enquiry" }).click();
   await expect(page.getByTestId("enquiry-success")).toBeVisible();
@@ -146,7 +146,7 @@ test("invalid input shows field errors and saves nothing", async ({ page }, test
   // What the visitor typed is kept so they can correct it.
   await page.getByLabel("Name").fill("Keeps Value");
   await page.getByLabel("Email").fill("not-an-email");
-  await page.getByLabel(/I agree that Sthira Yoga and Anāhata Sound may use these details/).check();
+  await page.getByLabel(/I agree that Anāhata Sound and Sthira Yoga may use these details/).check();
   await page.getByRole("button", { name: "Send enquiry" }).click();
   await expect(page.locator('[data-field-error="email"]')).toContainText("valid email");
   await expect(page.getByLabel("Name")).toHaveValue("Keeps Value");
@@ -158,7 +158,7 @@ test("spam protection: honeypot and instant submissions are rejected", async ({ 
   await page.goto("/contact");
   await page.getByLabel("Name").fill("Bot");
   await page.getByLabel("Email").fill(email);
-  await page.getByLabel(/I agree that Sthira Yoga and Anāhata Sound may use these details/).check();
+  await page.getByLabel(/I agree that Anāhata Sound and Sthira Yoga may use these details/).check();
 
   // Submitted immediately, faster than a person could.
   await page.getByRole("button", { name: "Send enquiry" }).click();
@@ -185,7 +185,7 @@ test("rate limiting stops a burst from one address", async ({ page }, testInfo) 
     await page.goto("/contact");
     await page.getByLabel("Name").fill(`Burst ${attempt}`);
     await page.getByLabel("Email").fill(`burst-${stamp}-${attempt}@example.com`);
-    await page.getByLabel(/I agree that Sthira Yoga and Anāhata Sound may use these details/).check();
+    await page.getByLabel(/I agree that Anāhata Sound and Sthira Yoga may use these details/).check();
     await waitLikeAHuman(page);
     await page.getByRole("button", { name: "Send enquiry" }).click();
     if (attempt <= 5) {

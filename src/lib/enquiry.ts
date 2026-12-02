@@ -12,8 +12,8 @@ import { z } from "zod";
  *   private_experience -> Private Experiences, partnership -> Partnerships.
  */
 export const ENQUIRY_TYPES = [
-  "private_yoga",
   "sound",
+  "private_yoga",
   "yoga_sound",
   "retreat",
   "international_retreat",
@@ -38,7 +38,7 @@ export const ENQUIRY_TYPE_LABELS: Record<EnquiryType, string> = {
  * Who an enquiry is for. Notification recipients for each route are set in the
  * environment (see .env.example), never in code, so no address is assumed.
  */
-export const ENQUIRY_ROUTES = ["yoga", "sound", "shared"] as const;
+export const ENQUIRY_ROUTES = ["sound", "yoga", "shared"] as const;
 export type EnquiryRoute = (typeof ENQUIRY_ROUTES)[number];
 
 export const ENQUIRY_ROUTE_LABELS: Record<EnquiryRoute, string> = {
@@ -79,8 +79,8 @@ export const ENQUIRY_STATUS_LABELS: Record<EnquiryStatus, string> = {
 
 /** Types where group size and timing are worth asking about. */
 export const TYPES_WITH_PLANNING: EnquiryType[] = [
-  "private_yoga",
   "sound",
+  "private_yoga",
   "yoga_sound",
   "retreat",
   "international_retreat",

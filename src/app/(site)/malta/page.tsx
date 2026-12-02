@@ -8,7 +8,7 @@ import { maltaReasons, nearby, visitorFacts } from "@/content/malta";
 export const metadata: Metadata = {
   title: "Why Malta",
   description:
-    "Why Sthira Yoga and Anāhata Sound are based in Malta, and what to know before you visit: getting there, language, seasons and places to see around a retreat.",
+    "Why Anāhata Sound and Sthira Yoga are based in Malta, and what to know before you visit: getting there, language, seasons and places to see around a retreat.",
   alternates: { canonical: "/malta" },
 };
 

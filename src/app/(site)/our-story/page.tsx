@@ -7,7 +7,7 @@ import { brand, practiceList, sharedOfferings } from "@/content/brand";
 export const metadata: Metadata = {
   title: "Our story",
   description:
-    "Sthira Yoga and Anāhata Sound: two independent practices in Malta, led by Ranjith and George Attard, developing shared retreats and wellness experiences together.",
+    "Anāhata Sound and Sthira Yoga: two independent practices in Malta, led by George Attard and Ranjith, developing shared retreats and wellness experiences together.",
   alternates: { canonical: "/our-story" },
 };
 
@@ -40,7 +40,7 @@ export default function OurStoryPage() {
         accent={["One", "shared", "vision."]}
       />
 
-      <Statement text="One practice works with movement and breath. The other works with sound. They reach the same stillness from different directions, so we are planning something together." />
+      <Statement text="One practice works with sound. The other works with movement and breath. They reach the same stillness from different directions, so we are planning something together." />
 
       {/* The two people */}
       <section className="section pt-0">

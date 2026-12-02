@@ -194,7 +194,7 @@ export const soundWithin: { title: string; body: string; href: string; link: str
   },
   {
     title: "With yoga",
-    body: "For those who want both, Ranjith and George plan combined sessions in which movement comes first and sound completes it.",
+    body: "For those who want both, George and Ranjith plan combined sessions in which movement comes first and sound completes it.",
     href: "/experiences",
     link: "Yoga and sound together",
   },

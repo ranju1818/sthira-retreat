@@ -1,8 +1,8 @@
 import { expect, test } from "@playwright/test";
 
 const links = [
-  { label: "Yoga", path: "/yoga" },
   { label: "Sound", path: "/sound" },
+  { label: "Yoga", path: "/yoga" },
   { label: "Retreats", path: "/retreats" },
   { label: "Private Experiences", path: "/private-experiences" },
   { label: "Our Story", path: "/our-story" },
@@ -40,7 +40,7 @@ test.describe("desktop navigation", () => {
   });
 
   test("hero calls to action lead to yoga, sound and retreats", async ({ page }) => {
-    for (const [name, path] of [["Sthira Yoga", "/yoga"], ["Anāhata Sound", "/sound"], ["Retreats", "/retreats"]]) {
+    for (const [name, path] of [["Anāhata Sound", "/sound"], ["Sthira Yoga", "/yoga"], ["Retreats", "/retreats"]]) {
       await page.goto("/");
       await page.getByRole("main").getByRole("link", { name, exact: true }).first().click();
       await expect(page).toHaveURL(new RegExp(`${path}$`));
@@ -54,13 +54,13 @@ test.describe("desktop navigation", () => {
     await expect(skip).toBeFocused();
     await expect(skip).toBeVisible();
     await page.keyboard.press("Tab");
-    await expect(page.getByRole("link", { name: /Sthira\s*×\s*Anāhata\s*home/i })).toBeFocused();
+    await expect(page.getByRole("link", { name: /Anāhata\s*×\s*Sthira\s*home/i })).toBeFocused();
     await page.keyboard.press("Tab");
     await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Home" })).toBeFocused();
     await page.keyboard.press("Tab");
-    await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Yoga" })).toBeFocused();
+    await expect(page.getByRole("navigation", { name: "Primary" }).getByRole("link", { name: "Sound" })).toBeFocused();
     await page.keyboard.press("Enter");
-    await expect(page).toHaveURL(/\/yoga$/);
+    await expect(page).toHaveURL(/\/sound$/);
   });
 
   test("the header turns solid after scrolling", async ({ page }) => {

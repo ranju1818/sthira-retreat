@@ -246,7 +246,7 @@ export function PracticeDiptych({ items }: { items: { practice: Practice; image:
   );
 }
 
-/** Ranjith and George, introduced side by side with identical weight. */
+/** George and Ranjith, introduced side by side with identical weight. */
 export function PartnerPair({
   people = partners,
   surface = "ivory",

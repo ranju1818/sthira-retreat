@@ -9,7 +9,7 @@ import { getPublishedRetreats } from "@/lib/content";
 export const metadata: Metadata = {
   title: "Retreats",
   description:
-    "Retreats developed together by Sthira Yoga and Anāhata Sound: a proposed three-day retreat in Malta, bespoke private retreats, and international programmes in development.",
+    "Retreats developed together by Anāhata Sound and Sthira Yoga: a proposed three-day retreat in Malta, bespoke private retreats, and international programmes in development.",
   alternates: { canonical: "/retreats" },
 };
 
@@ -91,7 +91,7 @@ export default async function RetreatsPage() {
             <div className="flex items-center px-[clamp(1.25rem,4vw,3.5rem)] py-20 lg:order-1 lg:px-[clamp(3rem,6vw,6rem)] lg:py-28">
               <Reveal>
                 <div className="mb-6 flex flex-wrap items-center gap-4">
-                  <p className="label text-sand">Sthira Yoga × Anāhata Sound</p>
+                  <p className="label text-sand">Anāhata Sound × Sthira Yoga</p>
                   {retreat.confirmation === "proposed" ? <StatusTag tone="light">Proposed</StatusTag> : null}
                 </div>
                 <h2 className="display-2">

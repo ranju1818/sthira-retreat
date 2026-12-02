@@ -8,7 +8,7 @@
     }
   </style>
   <rect class="bg" width="64" height="64"/>
-  <text class="fg" x="19" y="43" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30">S</text>
-  <text class="fg" x="45" y="43" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30">A</text>
+  <text class="fg" x="19" y="43" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30">A</text>
+  <text class="fg" x="45" y="43" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="30">S</text>
   <rect class="fg" x="31.5" y="18" width="1" height="28" opacity="0.5"/>
 </svg>

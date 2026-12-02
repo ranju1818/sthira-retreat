@@ -91,7 +91,7 @@ export const notYetConfirmed: { item: string; note: string }[] = [
   { item: "Venue", note: "Several settings in Malta are being considered. None is confirmed." },
   { item: "Price", note: "Pricing depends on the venue and on what is included." },
   { item: "Accommodation and meals", note: "Whether the retreat is residential has not been decided." },
-  { item: "Additional facilitators", note: "Yoga is led by Ranjith and sound by George. Anyone else is proposed and subject to their agreement." },
+  { item: "Additional facilitators", note: "Sound is led by George and yoga by Ranjith. Anyone else is proposed and subject to their agreement." },
   { item: "How the retreat is run", note: "The shared identity and the arrangements between the two practices are a proposal still under discussion." },
   { item: "Group size", note: "The intention is a small group. The number is not final." },
   { item: "Booking terms", note: "Terms will be published and legally reviewed before any place is sold." },
@@ -143,7 +143,7 @@ export const retreatFaqs: { q: string; a: string }[] = [
   },
   {
     q: "Who will lead the sessions?",
-    a: "The retreat is being developed by two practices together. Ranjith of Sthira Yoga leads yoga, meditation and pranayama. George Attard of Anāhata Sound leads the sound journeys. Any additional facilitators are proposed until they have agreed.",
+    a: "The retreat is being developed by two practices together. George Attard of Anāhata Sound leads the sound journeys. Ranjith of Sthira Yoga leads yoga, meditation and pranayama. Any additional facilitators are proposed until they have agreed.",
   },
   {
     q: "Can I come mainly for the sound?",

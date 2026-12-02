@@ -95,7 +95,7 @@ test("earlier addresses redirect to their new homes", async ({ page }) => {
 
 test("both practices are presented as equals", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("link", { name: /Sthira\s*×\s*Anāhata\s*home/i })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Anāhata\s*×\s*Sthira\s*home/i })).toBeVisible();
   const yoga = page.getByRole("heading", { level: 3, name: "Sthira Yoga", exact: true }).first();
   const sound = page.getByRole("heading", { level: 3, name: "Anāhata Sound", exact: true }).first();
   await yoga.scrollIntoViewIfNeeded();
