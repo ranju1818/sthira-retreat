@@ -1,6 +1,22 @@
-# STHIRA
+# ANĀHATA × STHIRA
 
-Website for STHIRA, a yoga and wellness retreat brand based in Malta. Two offerings share one identity: STHIRA Yoga and STHIRA Retreats.
+Preview website for two independent practices in Malta and the retreats they are developing together:
+
+- **Anāhata Sound**, led by George Attard: standalone sound journeys, private and group sound, sound baths and bespoke sound experiences. None of it requires yoga.
+- **Sthira Yoga**, led by Ranjith: classes, private and group yoga, mindful movement and programmes.
+
+Anāhata is named first throughout: in the wordmark, navigation, page sections, enquiry categories and copy.
+- **Shared retreats and experiences**, developed by both: the three-day Malta retreat, combined yoga and sound, private and bespoke experiences, and future international retreats.
+
+The co-branded identity is a proposal for both partners to review. It is not a confirmed legal or commercial structure, and the site says so in the footer and on `/our-story`.
+
+## Brand architecture
+
+Everything that names the shared venture reads from `src/content/brand.ts`: the wordmark, site name, tagline, retreat naming, the two practices and the two partner introductions.
+
+To preview an Anāhata-led retreat identity, set `NEXT_PUBLIC_BRAND_IDENTITY=anahata` (the default is `shared`). No page needs editing. Both practices keep their own names in either mode.
+
+The wordmark is set in type. Neither practice's real logo, photography or other brand assets are used. George's introduction is limited to facts published on anahatawithgeorge.com and is marked for his review. Anāhata with George keeps its own website and booking system: this site links to it and never embeds, copies or changes it.
 
 **Status: preview.** The site is enquiry-first. Nothing can be booked or paid for. Retreat dates, venue, price and collaborating practitioners are proposed and are labelled as such throughout. The preview is blocked from search engines.
 
@@ -16,7 +32,11 @@ Website for STHIRA, a yoga and wellness retreat brand based in Malta. Two offeri
 
 ## Pages
 
-Public: `/`, `/yoga`, `/retreats`, `/retreats/malta`, `/experiences`, `/experiences/sound`, `/experiences/meditation`, `/our-people`, `/about`, `/malta`, `/private-experiences`, `/contact`, `/privacy`, `/terms`, `/credits`
+Public: `/`, `/yoga` (Sthira Yoga), `/sound` (Anāhata Sound), `/retreats`, `/retreats/malta`, `/experiences` (yoga and sound together), `/experiences/meditation`, `/our-story`, `/our-people` (wider practitioner network), `/malta`, `/private-experiences`, `/contact`, `/privacy`, `/terms`, `/credits`
+
+Primary navigation: Home, Sound, Yoga, Retreats, Private Experiences, Our Story, Contact.
+
+Redirects (temporary, in `next.config.ts`): `/experiences/sound` to `/sound`, `/about` to `/our-story`.
 
 Admin (sign-in required): `/admin`, `/admin/enquiries`, `/admin/enquiries/[id]`, `/admin/retreats`, `/admin/experiences`, `/admin/practitioners`
 
@@ -61,7 +81,9 @@ See `.env.example` for the full list with comments.
 | `NEXT_PUBLIC_SITE_INDEXABLE` | No | Search engines are blocked unless this is exactly `true` |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | No | Shown on the site once confirmed |
 | `NEXT_PUBLIC_INSTAGRAM_URL` | No | Shown in the footer once confirmed |
+| `NEXT_PUBLIC_BRAND_IDENTITY` | No | `shared` (default) or `anahata`. See Brand architecture |
 | `RESEND_API_KEY`, `ENQUIRY_FROM_EMAIL`, `ENQUIRY_NOTIFY_TO` | No | Enquiry notification emails. All three are needed |
+| `ENQUIRY_NOTIFY_TO_YOGA`, `ENQUIRY_NOTIFY_TO_SOUND`, `ENQUIRY_NOTIFY_TO_SHARED` | No | Per-practice recipients. A route with none set uses `ENQUIRY_NOTIFY_TO` |
 | `IP_HASH_SALT` | Recommended | Salt for hashing IP addresses used in rate limiting |
 
 The application never uses the Supabase service-role or secret key. Do not add it.
@@ -74,14 +96,31 @@ The application never uses the Supabase service-role or secret key. Do not add i
 4. If Resend is configured, operators get a short notification with a link to the enquiry in `/admin`. The message body is not included in the email.
 5. Only then does the visitor see the success state.
 
+### Categories and routing
+
+| Category | Database value | Routed to |
+| --- | --- | --- |
+| Sthira Yoga | `private_yoga` | Sthira Yoga |
+| Anāhata Sound | `sound` | Anāhata Sound |
+| Yoga & Sound | `yoga_sound` | Shared |
+| Malta Retreats | `retreat` | Shared |
+| International Retreats | `international_retreat` | Shared |
+| Private Experiences | `private_experience` | Shared |
+| Partnerships | `partnership` | Shared |
+| General enquiry | `general` | Shared |
+
+Existing values kept their keys, so no stored enquiry changed. The three new values were added by `supabase/migrations/20261202043804_enquiry_categories.sql`, which only adds enum values.
+
+Routing decides which inbox is notified. It is configured through the three `ENQUIRY_NOTIFY_TO_*` variables and is off until addresses are agreed: no address is stored in the code. Routing does not change who can sign in to `/admin`. Every admin can read every enquiry, so add George, or anyone else, to `public.admins` only once access to customer details has been agreed.
+
 The `enquiries` table is closed to the public API. Visitors can only call `submit_enquiry`. Admins read and update enquiries through their own signed-in session, and row level security checks `public.admins` on every query.
 
 ## Admin and content
 
-- **Enquiries:** list with status and type filters, detail view, lead status (New, Contacted, Qualified, Converted, Closed), internal notes, and permanent deletion for erasure requests.
+- **Enquiries:** list with status, category and practice filters, the route each enquiry belongs to, detail view, lead status (New, Contacted, Qualified, Converted, Closed), internal notes, and permanent deletion for erasure requests.
 - **Retreats:** headline details, publication state (draft hides the page) and confirmation state (proposed shows a Proposed label).
 - **Experiences:** titles, summaries and publication state.
-- **Practitioners:** name, role, introduction, website, approval state and whether the person is shown publicly. Anyone not approved is labelled as proposed or awaiting confirmation on the site.
+- **Practitioners:** the wider practitioner network: name, role, introduction, website, approval state and whether the person is shown publicly. Anyone not approved is labelled as proposed or awaiting confirmation on the site. George and Ranjith are partners, introduced from `src/content/brand.ts`. Their rows (`founder`, `george-attard`) are kept but are not listed in the network.
 
 Longer editorial copy (the day-by-day programme, FAQs, destination text) lives in `src/content/` and is edited in code.
 
@@ -107,7 +146,7 @@ npm run db:start && npm run test:e2e
 
 The end-to-end suite runs against a production build and the local Supabase stack. It creates its own test accounts, clears the local `enquiries` table at the start of each run, and reads local keys from `supabase status`, so no credentials are stored in the repository. Do not point it at a hosted project.
 
-The suite has 92 passing checks across a desktop and a mobile project. Coverage: every public page (status, heading, metadata, noindex, overflow, alt text, console errors), desktop and mobile navigation, keyboard access, form validation, database persistence, spam protection, rate limiting, public API lockdown, admin authentication and authorisation, the enquiry workflow, content publishing, reduced motion, and WCAG A and AA checks with axe.
+The suite has 99 passing checks across a desktop and a mobile project. Coverage: every public page (status, heading, metadata, noindex, overflow, alt text, console errors), desktop and mobile navigation, keyboard access, form validation, database persistence, spam protection, rate limiting, public API lockdown, admin authentication and authorisation, the enquiry workflow, content publishing, equal presentation of the two practices, standalone sound, redirects, category and practice filters, reduced motion, and WCAG A and AA checks with axe.
 
 ## Hosted Supabase project
 
@@ -146,9 +185,9 @@ Indexing is blocked in three places while `NEXT_PUBLIC_SITE_INDEXABLE` is unset:
 The homepage is built as a short experience of a session, using Motion for React (`src/components/experience.tsx`):
 
 - **Hero:** the headline rises word by word and the photograph drifts back as you scroll.
-- **One breath:** a guided breath, four counts in and six out, that starts only when asked and pauses off screen.
-- **Philosophy:** a statement that fills in word by word at reading pace.
-- **Four practices:** full-screen panels that slide over one another. The sound panel has a bowl you can strike, a tone synthesised with the Web Audio API.
+- **Two words:** a statement on sthira and anāhata that fills in word by word at reading pace.
+- **Two practices:** an equal diptych for Anāhata Sound and Sthira Yoga.
+- **One breath, or one note:** a guided breath beside a bowl you can strike. The tone is synthesised with the Web Audio API and is labelled as not being a recording of George.
 - **Three days:** one pinned scene where scrolling moves through the retreat day by day.
 
 Background videos only play while on screen. Under `prefers-reduced-motion` the videos show a still frame, the breath ring does not animate and all content is visible without scrolling effects.
@@ -174,7 +213,10 @@ To change an image, replace the file in `public/images/`, update its entry in `i
 
 ## Before a production launch
 
-- [ ] Confirm business facts: legal entity, contact email, social profiles, founder introduction
+- [ ] Agree the brand structure (shared identity or Anāhata-led) and set `NEXT_PUBLIC_BRAND_IDENTITY`, then set `isProposal` to false in `src/content/brand.ts`
+- [ ] George to review and replace his introduction, and to authorise any logo, photography or recordings
+- [ ] Agree enquiry routing and admin access, then set the `ENQUIRY_NOTIFY_TO_*` variables
+- [ ] Confirm business facts: legal entity, data controller, contact email, social profiles
 - [ ] Written approval from each named collaborator, then update their approval state in `/admin/practitioners`
 - [ ] Confirm the arrangement with Surf Creative Solutions, or remove the references
 - [ ] Legal review of `/privacy` and `/terms`, including package travel rules, consumer terms and insurance

@@ -5,22 +5,66 @@ import { z } from "zod";
  * no secrets, no server-only code.
  */
 
+/**
+ * Enquiry categories, in the order they are offered. The first three existing
+ * database values keep their original keys so that no stored enquiry changes:
+ *   private_yoga -> Sthira Yoga, retreat -> Malta Retreats,
+ *   private_experience -> Private Experiences, partnership -> Partnerships.
+ */
 export const ENQUIRY_TYPES = [
-  "general",
-  "retreat",
+  "sound",
   "private_yoga",
+  "yoga_sound",
+  "retreat",
+  "international_retreat",
   "private_experience",
   "partnership",
+  "general",
 ] as const;
 export type EnquiryType = (typeof ENQUIRY_TYPES)[number];
 
 export const ENQUIRY_TYPE_LABELS: Record<EnquiryType, string> = {
+  private_yoga: "Sthira Yoga",
+  sound: "Anāhata Sound",
+  yoga_sound: "Yoga & Sound",
+  retreat: "Malta Retreats",
+  international_retreat: "International Retreats",
+  private_experience: "Private Experiences",
+  partnership: "Partnerships",
   general: "General enquiry",
-  retreat: "Retreat interest",
-  private_yoga: "Private yoga session",
-  private_experience: "Private wellness experience",
-  partnership: "Partnership or collaboration",
 };
+
+/**
+ * Who an enquiry is for. Notification recipients for each route are set in the
+ * environment (see .env.example), never in code, so no address is assumed.
+ */
+export const ENQUIRY_ROUTES = ["sound", "yoga", "shared"] as const;
+export type EnquiryRoute = (typeof ENQUIRY_ROUTES)[number];
+
+export const ENQUIRY_ROUTE_LABELS: Record<EnquiryRoute, string> = {
+  yoga: "Sthira Yoga",
+  sound: "Anāhata Sound",
+  shared: "Shared",
+};
+
+export const ENQUIRY_TYPE_ROUTE: Record<EnquiryType, EnquiryRoute> = {
+  private_yoga: "yoga",
+  sound: "sound",
+  yoga_sound: "shared",
+  retreat: "shared",
+  international_retreat: "shared",
+  private_experience: "shared",
+  partnership: "shared",
+  general: "shared",
+};
+
+export function isEnquiryRoute(value: unknown): value is EnquiryRoute {
+  return typeof value === "string" && (ENQUIRY_ROUTES as readonly string[]).includes(value);
+}
+
+export function typesForRoute(route: EnquiryRoute): EnquiryType[] {
+  return ENQUIRY_TYPES.filter((type) => ENQUIRY_TYPE_ROUTE[type] === route);
+}
 
 export const ENQUIRY_STATUSES = ["new", "contacted", "qualified", "converted", "closed"] as const;
 export type EnquiryStatus = (typeof ENQUIRY_STATUSES)[number];
@@ -34,7 +78,17 @@ export const ENQUIRY_STATUS_LABELS: Record<EnquiryStatus, string> = {
 };
 
 /** Types where group size and timing are worth asking about. */
-export const TYPES_WITH_PLANNING: EnquiryType[] = ["retreat", "private_yoga", "private_experience"];
+export const TYPES_WITH_PLANNING: EnquiryType[] = [
+  "sound",
+  "private_yoga",
+  "yoga_sound",
+  "retreat",
+  "international_retreat",
+  "private_experience",
+];
+
+/** Types where the visitor is registering interest in something not yet scheduled. */
+export const INTEREST_TYPES: EnquiryType[] = ["retreat", "international_retreat"];
 
 export function isEnquiryType(value: unknown): value is EnquiryType {
   return typeof value === "string" && (ENQUIRY_TYPES as readonly string[]).includes(value);

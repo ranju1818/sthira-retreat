@@ -6,8 +6,8 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "STHIRA | Yoga and wellness retreats in Malta",
-    template: "%s | STHIRA",
+    default: `${site.name} | Yoga, sound and retreats in Malta`,
+    template: `%s | ${site.name}`,
   },
   description: site.description,
   applicationName: site.name,
@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
     locale: "en_GB",
-    title: "STHIRA | Yoga and wellness retreats in Malta",
+    title: `${site.name} | Yoga, sound and retreats in Malta`,
     description: site.description,
   },
   twitter: { card: "summary_large_image" },

@@ -16,6 +16,7 @@ export function EnquirySection({
   sourcePath,
   submitLabel,
   aside,
+  surface = "ivory-deep",
 }: {
   /** Must be unique across the whole site, not just the page. */
   id: string;
@@ -25,9 +26,11 @@ export function EnquirySection({
   sourcePath: string;
   submitLabel?: string;
   aside?: ReactNode;
+  /** Use "ivory" when the section above is already ivory-deep. */
+  surface?: "ivory" | "ivory-deep";
 }) {
   return (
-    <section id={id} className="section scroll-mt-24 bg-ivory-deep">
+    <section id={id} className={`section scroll-mt-24 ${surface === "ivory" ? "border-t border-line bg-ivory" : "bg-ivory-deep"}`}>
       <div className="shell grid gap-14 lg:grid-cols-12 lg:gap-10">
         <div className="lg:col-span-4">
           <Reveal>

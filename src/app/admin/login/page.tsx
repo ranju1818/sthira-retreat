@@ -55,7 +55,7 @@ export default function LoginPage({ searchParams }: { searchParams: Promise<{ re
       <div className="w-full max-w-sm">
         <p className="font-serif text-[1.75rem] font-medium uppercase leading-none tracking-[0.3em]">Sthira</p>
         <h1 className="mt-8 font-serif text-[2rem] leading-tight">Admin sign-in</h1>
-        <p className="mb-8 mt-2 text-ink-soft">For STHIRA staff. Enquiries contain personal information.</p>
+        <p className="mb-8 mt-2 text-ink-soft">For authorised operators only. Enquiries contain personal information.</p>
         <Suspense fallback={<div className="h-56 animate-pulse bg-ivory-deep" aria-hidden />}>
           <LoginPanel searchParams={searchParams} />
         </Suspense>

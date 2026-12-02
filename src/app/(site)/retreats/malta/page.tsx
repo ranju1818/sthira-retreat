@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ArrowLink, ButtonLink, Faq, Photo, SectionHeading, StatusTag } from "@/components/ui";
-import { Breadcrumb, DefinitionGrid, PageHero, PeopleList, ProposedNotice } from "@/components/sections";
+import { Breadcrumb, DefinitionGrid, PageHero, PartnerPair, PeopleList, ProposedNotice } from "@/components/sections";
 import { EnquirySection } from "@/components/enquiry-section";
 import { DayJourney } from "@/components/experience";
 import { Reveal } from "@/components/reveal";
@@ -14,12 +14,13 @@ import {
   underConsideration,
   whoItIsFor,
 } from "@/content/retreat";
+import { brand, partnerSlugs } from "@/content/brand";
 import { getRetreat, getVisiblePractitioners } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Three days in Malta",
   description:
-    "A proposed three-day STHIRA retreat in Malta: yoga, pranayama, meditation and sound in a small group. Dates, venue and price are not yet confirmed. Register your interest.",
+    "A proposed three-day retreat in Malta, developed together by Anāhata Sound and Sthira Yoga: yoga, breath, meditation and standalone sound journeys in a small group. Dates, venue and price are not yet confirmed.",
   alternates: { canonical: "/retreats/malta" },
 };
 
@@ -28,6 +29,7 @@ export default async function MaltaRetreatPage() {
   if (!retreat) notFound();
 
   const proposed = retreat.confirmation === "proposed";
+  const network = people.filter((person) => !partnerSlugs.includes(person.slug));
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -44,8 +46,9 @@ export default async function MaltaRetreatPage() {
 
       <PageHero
         image="malta-coast"
+        label="Anāhata Sound × Sthira Yoga"
         title={retreat.title}
-        lede="Arrive and ground. Breathe and reconnect. Integrate and renew. A small-group retreat of yoga, breath, meditation and sound."
+        lede="Arrive and ground. Breathe and reconnect. Integrate and renew. A small-group retreat where yoga and sound each have their own place."
       >
         <ButtonLink href="#register" variant="light">
           Register interest
@@ -95,8 +98,9 @@ export default async function MaltaRetreatPage() {
                 <p className="lede">{retreat.summary}</p>
                 <p className="text-ink-soft">
                   The retreat is planned around a simple arc. The first day is for arriving. The second goes deeper into
-                  breath and stillness. The third gathers it together and looks towards home. Each day pairs guided
-                  practice with open time, so that rest is part of the programme and not an afterthought.
+                  breath, stillness and sound. The third gathers it together and looks towards home. Sound is led by
+                  George and yoga by Ranjith, and the sound journeys are sessions in their own right: you can come to
+                  them whether or not you join the movement.
                 </p>
               </div>
             </Reveal>
@@ -155,6 +159,11 @@ export default async function MaltaRetreatPage() {
                     <div key={moment.label} className="border-b border-line py-4">
                       <dt className="font-medium">{moment.label}</dt>
                       <dd className="mt-1 text-[0.9375rem] text-ink-soft">{moment.detail}</dd>
+                      {moment.lead !== "Open" ? (
+                        <dd className={`mt-2 text-[0.8125rem] ${moment.lead === "Anāhata Sound" ? "text-terracotta-deep" : "text-olive"}`}>
+                          {moment.lead === "Together" ? "George and Ranjith" : moment.lead}
+                        </dd>
+                      ) : null}
                     </div>
                   ))}
                 </dl>
@@ -169,14 +178,25 @@ export default async function MaltaRetreatPage() {
         <div className="shell">
           <Reveal>
             <SectionHeading
-              title="Facilitators"
-              lede="Yoga is led by STHIRA. Sound, meditation and pranayama are planned with collaborating practitioners, shown here with their current status."
+              title="Who leads the retreat"
+              lede={`${brand.retreatsCredit}. Each leads their own practice throughout.`}
               className="mb-12"
             />
           </Reveal>
-          <PeopleList people={people} />
+          <PartnerPair />
+          {network.length > 0 ? (
+            <div className="mt-16">
+              <h3 className="display-3 mb-8">Additional practitioners</h3>
+              <PeopleList people={network} />
+            </div>
+          ) : (
+            <p className="mt-8 max-w-[64ch] text-[0.9375rem] text-ink-soft">
+              Additional facilitators, for example for massage or other complementary sessions, are proposed and will be
+              named here only once they have agreed.
+            </p>
+          )}
           <div className="mt-10">
-            <ArrowLink href="/our-people">More about our people</ArrowLink>
+            <ArrowLink href="/our-story">Our story</ArrowLink>
           </div>
         </div>
       </section>

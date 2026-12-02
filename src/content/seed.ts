@@ -1,4 +1,9 @@
 /**
+ * Fallback copies of the admin-managed content. George and Ranjith are the two
+ * partners: the public site introduces them from src/content/brand.ts, and
+ * these rows are kept so the practitioner slugs stay stable. Anyone else in
+ * this list is part of the wider practitioner network.
+ *
  * Fallback copies of the admin-managed content. Used when Supabase is not
  * configured or cannot be reached, so public pages still render. Keep in step
  * with the seed rows in supabase/migrations.
@@ -63,7 +68,7 @@ export const seedPractitioners: Practitioner[] = [
     name: "Ranjith",
     role: "Yoga, meditation and pranayama teacher",
     summary:
-      "Ranjith is from India and is a certified yoga, meditation and pranayama teacher. Ranjith leads the practice at the centre of every STHIRA class, private session and retreat.",
+      "Ranjith is from India and is a certified yoga, meditation and pranayama teacher. Ranjith leads Sthira Yoga.",
     website_url: null,
     approval: "approved",
     is_visible: true,
@@ -71,9 +76,9 @@ export const seedPractitioners: Practitioner[] = [
   {
     slug: "george-attard",
     name: "George Attard",
-    role: "Sound practitioner, Anāhata with George",
+    role: "Sound practitioner, Anāhata Sound",
     summary:
-      "George runs Anāhata with George, his own independent sound practice. STHIRA hopes to work with him on sound journeys. This collaboration is proposed and subject to his approval.",
+      "George leads Anāhata Sound and runs Anāhata with George, an independent sound practice in Malta.",
     website_url: "https://anahatawithgeorge.com",
     approval: "proposed",
     is_visible: true,

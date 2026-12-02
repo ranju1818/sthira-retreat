@@ -27,7 +27,7 @@ export const experienceDetails: ExperienceDetail[] = [
     slug: "sound",
     title: "Sound journeys",
     summary: "Time to lie back and listen while resonant instruments are played live.",
-    href: "/experiences/sound",
+    href: "/sound",
     image: "exp-sound",
     line: "Lie back, close your eyes and listen.",
   },
@@ -62,19 +62,23 @@ export const retreatsIndexEntry: ExperienceDetail = {
 export const yogaOfferings: { title: string; body: string }[] = [
   {
     title: "Classes and personal teaching",
-    body: "Group classes built around steady movement and an easy breath. A regular timetable has not been published yet. Ask and we’ll tell you what is running.",
+    body: "Group classes built around steady movement and an easy breath. A regular timetable has not been published yet. Ask and Ranjith will tell you what is running.",
   },
   {
     title: "Private yoga",
     body: "One-to-one sessions planned around your body, your experience and what you want from practice. Useful if you are starting out, returning after a break, or want to refine what you already do.",
   },
   {
-    title: "Small group sessions",
+    title: "Group yoga",
     body: "Practice for friends, families or colleagues, at a pace that suits everyone in the room. A good way to share yoga with people you already know.",
   },
   {
-    title: "Yoga and sound",
-    body: "A yoga practice that closes with live sound, planned in collaboration with a sound practitioner. Collaborations are proposed and arranged case by case.",
+    title: "Mindful movement",
+    body: "Slower, simpler movement for days when a full practice is too much, or as a way into stillness.",
+  },
+  {
+    title: "Yoga programmes",
+    body: "A series of sessions planned towards something: starting out, building a home practice, or preparing for a retreat.",
   },
   {
     title: "Meditation and breathwork",
@@ -89,7 +93,7 @@ export const soundWhatToExpect: { title: string; body: string }[] = [
   },
   {
     title: "The instruments are played live",
-    body: "The practitioner chooses the instruments and how the session unfolds. Tones are layered slowly and left to fade.",
+    body: "George chooses the instruments and how the session unfolds. Tones are layered slowly and left to fade.",
   },
   {
     title: "You listen",
@@ -135,11 +139,11 @@ export const breathPractices: { title: string; body: string }[] = [
 export const stackCopy: Record<string, { body: string; linkLabel: string }> = {
   yoga: {
     body: "Slow, breath-led movement. Strength where it steadies you, softness where it frees you.",
-    linkLabel: "STHIRA Yoga",
+    linkLabel: "Sthira Yoga",
   },
   sound: {
     body: "You lie down, close your eyes and listen while resonant instruments are played live.",
-    linkLabel: "Sound experiences",
+    linkLabel: "Anāhata Sound",
   },
   meditation: {
     body: "Guided sitting, kept simple. Something to rest attention on, and a way back when it wanders.",
@@ -150,3 +154,92 @@ export const stackCopy: Record<string, { body: string; linkLabel: string }> = {
     linkLabel: "Breathwork",
   },
 };
+
+/* ------------------------------------------------------------ Anāhata Sound */
+
+/**
+ * Ways to experience Anāhata Sound. None of them involves or requires yoga.
+ * No prices, durations or schedules are stated here: George sets those.
+ */
+export const soundOfferings: { title: string; body: string; note?: string }[] = [
+  {
+    title: "Sound journeys",
+    body: "A full session of live sound with nothing before or after it. You arrive, lie down and listen.",
+  },
+  {
+    title: "Private sound sessions",
+    body: "For one person or a few people who know each other. George’s established private journeys run through Anāhata with George and are booked there directly.",
+    note: "Booked at anahatawithgeorge.com",
+  },
+  {
+    title: "Group sound experiences",
+    body: "Sound for a larger room: a gathering, a team that needs a pause, an occasion of your own.",
+  },
+  {
+    title: "Sound baths",
+    body: "A simpler, open format where a group rests together in sustained sound.",
+  },
+  {
+    title: "Bespoke sound experiences",
+    body: "Something designed with George for a particular place, group or moment. It starts with a conversation.",
+  },
+];
+
+export const soundWithin: { title: string; body: string; href: string; link: string }[] = [
+  {
+    title: "Within retreats",
+    body: "On the proposed Malta retreat, sound has its own place in the programme: an opening evening journey, a standalone journey on the second day, and a closing session.",
+    href: "/retreats/malta",
+    link: "The Malta retreat",
+  },
+  {
+    title: "With yoga",
+    body: "For those who want both, George and Ranjith plan combined sessions in which movement comes first and sound completes it.",
+    href: "/experiences",
+    link: "Yoga and sound together",
+  },
+];
+
+export const soundFaqs: { q: string; a: string }[] = [
+  {
+    q: "Do I need to do yoga to come to a sound session?",
+    a: "No. Anāhata Sound stands on its own. Standalone sound journeys involve no yoga, before or after. Combined yoga and sound sessions exist for people who want both.",
+  },
+  {
+    q: "How do I book a private sound journey with George?",
+    a: "Through George’s own website, anahatawithgeorge.com, where private sessions and their availability are published. This website does not take bookings or payments and does not hold his calendar.",
+  },
+  {
+    q: "What does it cost?",
+    a: "No prices are published on this website. George’s private journeys are arranged and priced through that website. Group, retreat and bespoke sound experiences are quoted after a conversation.",
+  },
+  {
+    q: "Can sound be arranged for a group, an event or a retreat of our own?",
+    a: "Yes, by enquiry. Tell us the size of the group, roughly when and where, and George will reply.",
+  },
+  {
+    q: "What happens in a session?",
+    a: "You rest, usually lying down, while instruments are played live around you. George decides the instruments and the shape of each session. People experience sound differently and no particular outcome is promised.",
+  },
+  {
+    q: "Is it suitable for everyone?",
+    a: "Sound sessions can include strong resonance and sustained tones. They are an experiential practice, not medical or psychological care. If you are pregnant, sensitive to sound or managing a health condition, speak to your doctor first and mention it in conversation, not in the enquiry form.",
+  },
+];
+
+/* --------------------------------------------------------- Yoga and sound */
+
+export const combinedFormats: { title: string; body: string }[] = [
+  {
+    title: "Yoga into sound",
+    body: "A steady yoga practice that settles into live sound for the final rest.",
+  },
+  {
+    title: "A half day of both",
+    body: "Movement and breath, a pause, then a full sound journey. Planned for private groups.",
+  },
+  {
+    title: "On retreat",
+    body: "Across three days in Malta the two practices alternate, and each also has sessions to itself.",
+  },
+];

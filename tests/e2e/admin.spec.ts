@@ -115,39 +115,72 @@ test("an admin can delete an enquiry only after confirming", async ({ page }) =>
   expect(count).toBe(0);
 });
 
-test("practitioner approval changes what the public site shows", async ({ page }) => {
+test("the two partners are never shown as proposed, and network approval is managed in admin", async ({ page }) => {
+  // George and Ranjith are partners. Their database rows still say "proposed" for George,
+  // and that must not surface anywhere on the public site.
   await page.goto("/our-people");
-  await expect(page.getByRole("heading", { name: "Ranjith" })).toBeVisible();
-  await expect(page.getByText("Proposed collaborator", { exact: true })).toHaveCount(1);
+  await expect(page.getByText("Ranjith", { exact: true })).toBeVisible();
+  await expect(page.getByText("George Attard", { exact: true })).toBeVisible();
+  await expect(page.getByText("Proposed practitioner", { exact: true })).toHaveCount(0);
 
+  // A member of the wider network follows the approval workflow.
+  await serviceClient().from("practitioners").upsert(
+    {
+      slug: "network-test",
+      name: "Network Tester",
+      role: "Massage practitioner",
+      summary: "A test entry for the wider network.",
+      approval: "proposed",
+      is_visible: true,
+      sort_order: 50,
+    },
+    { onConflict: "slug" },
+  );
   await signIn(page, "admin");
   await page.goto("/admin/practitioners");
-  const george = page.getByRole("region", { name: "George Attard" });
-  await george.getByLabel("Approval").selectOption("awaiting_approval");
-  await george.getByRole("button", { name: "Save George Attard" }).click();
+  const row = page.getByRole("region", { name: "Network Tester" });
+  await row.getByLabel("Approval").selectOption("awaiting_approval");
+  await row.getByRole("button", { name: "Save Network Tester" }).click();
   await expect(page.getByRole("status")).toContainText("Saved");
 
   await page.goto("/our-people");
+  await expect(page.getByRole("heading", { name: "Network Tester" })).toBeVisible();
   await expect(page.getByText("Awaiting confirmation", { exact: true })).toHaveCount(1);
-  await expect(page.getByText("Proposed collaborator", { exact: true })).toHaveCount(0);
 
   // Hiding someone removes them from the public site entirely.
   await page.goto("/admin/practitioners");
-  await page.getByRole("region", { name: "George Attard" }).getByLabel("Show on the public website").uncheck();
-  await page.getByRole("region", { name: "George Attard" }).getByRole("button", { name: "Save George Attard" }).click();
+  await page.getByRole("region", { name: "Network Tester" }).getByLabel("Show on the public website").uncheck();
+  await page.getByRole("region", { name: "Network Tester" }).getByRole("button", { name: "Save Network Tester" }).click();
   await expect(page.getByRole("status")).toContainText("Saved");
   await page.goto("/our-people");
-  await expect(page.getByRole("heading", { name: "George Attard" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Network Tester" })).toHaveCount(0);
 
-  // Restore the seeded state.
-  await page.goto("/admin/practitioners");
-  const restored = page.getByRole("region", { name: "George Attard" });
-  await restored.getByLabel("Approval").selectOption("proposed");
-  await restored.getByLabel("Show on the public website").check();
-  await restored.getByRole("button", { name: "Save George Attard" }).click();
-  await expect(page.getByRole("status")).toContainText("Saved");
-  await page.goto("/our-people");
-  await expect(page.getByText("Proposed collaborator", { exact: true })).toHaveCount(1);
+  await serviceClient().from("practitioners").delete().eq("slug", "network-test");
+});
+
+test("enquiries can be filtered by category and by practice", async ({ page }) => {
+  await seedEnquiry("Sound Seeker", "sound");
+  await seedEnquiry("Yoga Seeker", "private_yoga");
+  await seedEnquiry("Abroad Seeker", "international_retreat");
+  await signIn(page, "admin");
+
+  await page.goto("/admin/enquiries");
+  await page.getByRole("navigation", { name: "Filter by category" }).getByRole("link", { name: "Anāhata Sound" }).click();
+  await expect(page).toHaveURL(/type=sound/);
+  await expect(page.getByRole("link", { name: "Sound Seeker" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Yoga Seeker" })).toHaveCount(0);
+
+  await page.getByRole("navigation", { name: "Filter by practice" }).getByRole("link", { name: "For Sthira Yoga" }).click();
+  await expect(page).toHaveURL(/route=yoga/);
+  await expect(page.getByRole("link", { name: "Yoga Seeker" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Sound Seeker" })).toHaveCount(0);
+
+  await page.getByRole("navigation", { name: "Filter by practice" }).getByRole("link", { name: "For Shared" }).click();
+  await expect(page.getByRole("link", { name: "Abroad Seeker" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Sound Seeker" })).toHaveCount(0);
+
+  await page.getByRole("link", { name: "Sound Seeker" }).or(page.getByRole("link", { name: "Abroad Seeker" })).first().click();
+  await expect(page.getByText("Routed to")).toBeVisible();
 });
 
 test("unpublishing content hides it from the public site", async ({ page }) => {
@@ -159,7 +192,7 @@ test("unpublishing content hides it from the public site", async ({ page }) => {
   await soundForm.getByLabel("Publication").selectOption("draft");
   await soundForm.getByRole("button", { name: /^Save/ }).click();
   await expect(page.getByRole("status")).toContainText("Saved");
-  expect((await page.goto("/experiences/sound"))?.status()).toBe(404);
+  expect((await page.goto("/sound"))?.status()).toBe(404);
   await page.goto("/experiences");
   await expect(page.getByRole("heading", { name: "Sound journeys" })).toHaveCount(0);
 
@@ -167,7 +200,7 @@ test("unpublishing content hides it from the public site", async ({ page }) => {
   await soundForm.getByLabel("Publication").selectOption("published");
   await soundForm.getByRole("button", { name: /^Save/ }).click();
   await expect(page.getByRole("status")).toContainText("Saved");
-  expect((await page.goto("/experiences/sound"))?.status()).toBe(200);
+  expect((await page.goto("/sound"))?.status()).toBe(200);
 
   // Retreat edits reach the public page, and draft removes it.
   await page.goto("/admin/retreats");

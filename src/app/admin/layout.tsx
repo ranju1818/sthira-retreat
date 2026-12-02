@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: { default: "Admin", template: "%s | STHIRA admin" },
+  title: { default: "Admin", template: "%s | ANĀHATA × STHIRA admin" },
   robots: { index: false, follow: false, nocache: true },
 };
 

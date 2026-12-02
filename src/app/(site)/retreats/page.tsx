@@ -3,12 +3,13 @@ import Link from "next/link";
 import { ArrowLink, ButtonLink, Photo, SectionHeading, StatusTag } from "@/components/ui";
 import { CtaBand, DefinitionGrid, PageHero, Statement } from "@/components/sections";
 import { Reveal } from "@/components/reveal";
+import { brand } from "@/content/brand";
 import { getPublishedRetreats } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Retreats",
   description:
-    "STHIRA Retreats: a proposed three-day retreat in Malta, bespoke private retreats, and international programmes in development.",
+    "Retreats developed together by Anāhata Sound and Sthira Yoga: a proposed three-day retreat in Malta, bespoke private retreats, and international programmes in development.",
   alternates: { canonical: "/retreats" },
 };
 
@@ -18,8 +19,8 @@ const principles = [
     body: "Groups are kept small so that teaching stays personal and the days stay quiet.",
   },
   {
-    title: "More than one practice",
-    body: "Yoga, breath, meditation and sound each do something different. A retreat lets them work together.",
+    title: "Two practices, both whole",
+    body: "Yoga and sound each do something different. Some sessions bring them together, and each also has sessions to itself.",
   },
   {
     title: "Space left open",
@@ -35,19 +36,21 @@ const inDevelopment = [
   {
     title: "Private retreats",
     status: "By enquiry",
-    body: "A retreat planned for your own group, family or team, in Malta. Shaped around your dates and what you’d like to practise.",
+    body: "A retreat planned for your own group, family or team, in Malta. Yoga, sound or both, shaped around your dates.",
     href: "/private-experiences",
     link: "Private experiences",
   },
   {
     title: "International retreats",
     status: "In development",
-    body: "Programmes outside Malta are being explored. Nothing is scheduled yet.",
+    body: "Programmes outside Malta are being explored by both practices. Nothing is scheduled yet.",
+    href: "/contact?type=international_retreat",
+    link: "Register interest",
   },
   {
     title: "India",
     status: "Future",
-    body: "A retreat in India, closer to the roots of the practice, is a long-term intention. There are no dates or details to share yet.",
+    body: "A retreat in India, closer to the roots of yoga, is a long-term intention. There are no dates or details to share yet.",
   },
 ];
 
@@ -58,23 +61,23 @@ export default async function RetreatsPage() {
     <>
       <PageHero
         image="hero-alt-1"
-        label="STHIRA Retreats"
+        label={brand.retreatsName}
         title="A few days, well spent."
-        lede="Small retreats that bring yoga, breath, meditation and sound together, with room left for rest."
+        lede="Shared retreats in which yoga and sound each have their own place, with room left for rest."
       >
         <ButtonLink href="/contact?type=retreat" variant="light">
           Register interest
         </ButtonLink>
       </PageHero>
 
-      <Statement text="A few people, a few days and more than one practice. Enough is planned to hold you. Enough is left open to rest." />
+      <Statement text="A few people, a few days and two practices that each know their own work. Enough is planned to hold you. Enough is left open to rest." />
 
       <section className="section">
         <div className="shell">
           <Reveal>
             <SectionHeading
               title="How we plan a retreat"
-              lede="STHIRA Retreats is new. These are the principles every programme is being built on."
+              lede={`${brand.retreatsCredit}. These are the principles every programme is being built on.`}
               className="mb-14"
             />
           </Reveal>
@@ -88,7 +91,7 @@ export default async function RetreatsPage() {
             <div className="flex items-center px-[clamp(1.25rem,4vw,3.5rem)] py-20 lg:order-1 lg:px-[clamp(3rem,6vw,6rem)] lg:py-28">
               <Reveal>
                 <div className="mb-6 flex flex-wrap items-center gap-4">
-                  <p className="label text-sand">Flagship retreat</p>
+                  <p className="label text-sand">Anāhata Sound × Sthira Yoga</p>
                   {retreat.confirmation === "proposed" ? <StatusTag tone="light">Proposed</StatusTag> : null}
                 </div>
                 <h2 className="display-2">

@@ -10,16 +10,18 @@ import { ENQUIRY_TYPE_LABELS, type EnquiryType } from "@/lib/enquiry";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact STHIRA about retreats, private yoga, wellness experiences or partnerships in Malta. Register your interest in the proposed Malta retreat.",
+    "Contact Anāhata Sound and Sthira Yoga about yoga, sound journeys, retreats, private experiences or partnerships in Malta.",
   alternates: { canonical: "/contact" },
 };
 
 const reasons: { type: EnquiryType; body: string }[] = [
-  { type: "retreat", body: "Be told first when retreat dates, venue and price are confirmed." },
-  { type: "private_yoga", body: "One-to-one or small group yoga in Malta." },
-  { type: "private_experience", body: "Sound, meditation, breath or a programme for your own group." },
+  { type: "sound", body: "Sound journeys, sound baths and sound for groups with George. No yoga needed." },
+  { type: "private_yoga", body: "Classes, private and group yoga, and yoga programmes with Ranjith." },
+  { type: "yoga_sound", body: "Both practices in one session or one day." },
+  { type: "retreat", body: "Be told first when Malta retreat dates, venue and price are confirmed." },
+  { type: "international_retreat", body: "Register interest in future retreats outside Malta." },
+  { type: "private_experience", body: "A session, a day or a retreat planned for your own group." },
   { type: "partnership", body: "Practitioners, venues and organisations who’d like to work with us." },
-  { type: "general", body: "Anything else. We’re happy to hear from you." },
 ];
 
 export default function ContactPage() {
@@ -30,7 +32,7 @@ export default function ContactPage() {
       <PlainHero
         label="Contact"
         title="Start a conversation."
-        lede="Use the form to ask a question or register your interest. We read every message ourselves and reply by email."
+        lede="Choose what your enquiry is about and it will reach the right person: George for sound, Ranjith for yoga, both for anything shared."
       />
 
       <section className="section-tight">
@@ -64,8 +66,8 @@ export default function ContactPage() {
               </p>
             ) : null}
             <p className="mt-8 text-[0.875rem] text-ink-soft">
-              STHIRA does not take bookings or payments through this website. Sending an enquiry does not reserve a
-              place.
+              No bookings or payments are taken through this website, and sending an enquiry does not reserve a place.
+              George’s private sound journeys are booked at anahatawithgeorge.com.
             </p>
           </aside>
         </div>

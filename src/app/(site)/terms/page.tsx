@@ -4,7 +4,7 @@ import { DraftPolicy } from "@/components/draft-policy";
 
 export const metadata: Metadata = {
   title: "Terms and conditions",
-  description: "Draft terms for using the STHIRA website. The site is enquiry-only: nothing can be booked or paid for here.",
+  description: "Draft terms for using the Anāhata Sound and Sthira Yoga preview website. The site is enquiry-only: nothing can be booked or paid for here.",
   alternates: { canonical: "/terms" },
 };
 
@@ -12,12 +12,13 @@ export default function TermsPage() {
   return (
     <DraftPolicy
       title="Terms and conditions"
-      lede="The basis on which this website is offered while STHIRA is in preview."
+      lede="The basis on which this website is offered while it is in preview."
     >
       <h2>About this website</h2>
       <p>
-        This website presents STHIRA Yoga and STHIRA Retreats and lets you send an enquiry. The legal entity operating
-        STHIRA, its registered address and its registration details are to be confirmed before launch.
+        This website presents Anāhata Sound, Sthira Yoga and the retreats the two practices are developing together, and
+        lets you send an enquiry. The shared identity is a proposal and not a confirmed legal or commercial structure.
+        The legal entity operating the website, its registered address and its registration details are to be confirmed before launch.
       </p>
 
       <h2>Enquiries are not bookings</h2>
@@ -38,12 +39,13 @@ export default function TermsPage() {
       <p>
         Some sessions are planned with independent practitioners who run their own practices. Where a collaboration is
         shown as proposed, the practitioner has not confirmed their involvement. Their own services, including any
-        private sessions they offer, are separate from STHIRA and are subject to their own terms.
+        private sessions they offer, are separate from this website and are subject to their own terms. This includes the private sound journeys George
+        Attard offers through anahatawithgeorge.com.
       </p>
 
       <h2>Retreat coordination</h2>
       <p>
-        STHIRA Retreats is intended to be coordinated through Surf Creative Solutions, subject to final agreement. The
+        Retreat coordination is intended to be handled through Surf Creative Solutions, subject to final agreement. The
         organiser of any retreat, and the party you contract with, will be stated clearly before a place is sold.
       </p>
 
@@ -65,7 +67,7 @@ export default function TermsPage() {
 
       <h2>Photography</h2>
       <p>
-        Photographs on this preview are licensed stock images used for illustration. They do not show STHIRA retreats,
+        Photographs on this preview are licensed stock images used for illustration. They do not show our retreats,
         venues, teachers or guests.
       </p>
 

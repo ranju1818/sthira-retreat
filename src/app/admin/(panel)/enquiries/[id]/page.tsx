@@ -4,10 +4,13 @@ import { notFound } from "next/navigation";
 import { addEnquiryNote, deleteEnquiry, updateEnquiryStatus } from "@/app/admin/actions";
 import { SubmitButton, adminInputClass, adminLabelClass } from "@/components/admin-ui";
 import { requireAdmin, formatDateTime } from "@/lib/admin";
+import { isRouteConfigured } from "@/lib/env";
 import {
   ENQUIRY_STATUSES,
   ENQUIRY_STATUS_LABELS,
+  ENQUIRY_ROUTE_LABELS,
   ENQUIRY_TYPE_LABELS,
+  ENQUIRY_TYPE_ROUTE,
   type EnquiryStatus,
   type EnquiryType,
 } from "@/lib/enquiry";
@@ -45,7 +48,14 @@ export default async function AdminEnquiryPage({
 
   const message = query.saved ? messages[`saved=${query.saved}`] : query.error ? messages[`error=${query.error}`] : null;
 
+  const route = ENQUIRY_TYPE_ROUTE[enquiry.type as EnquiryType] ?? "shared";
   const details: { label: string; value: React.ReactNode }[] = [
+    {
+      label: "Routed to",
+      value: `${ENQUIRY_ROUTE_LABELS[route]} (${
+        isRouteConfigured(route) ? "own notification recipients set" : "no separate recipients yet, default inbox used"
+      })`,
+    },
     { label: "Email", value: <a href={`mailto:${enquiry.email}`} className="link">{enquiry.email}</a> },
     { label: "Phone", value: enquiry.phone ? <a href={`tel:${enquiry.phone}`} className="link">{enquiry.phone}</a> : "Not given" },
     { label: "Country", value: enquiry.country ?? "Not given" },
@@ -163,7 +173,7 @@ export default async function AdminEnquiryPage({
             </h2>
             <p className="mt-2 text-ink-soft">Replies are sent from your own email. Mark the enquiry as contacted afterwards.</p>
             <a
-              href={`mailto:${enquiry.email}?subject=${encodeURIComponent("Your enquiry to STHIRA")}`}
+              href={`mailto:${enquiry.email}?subject=${encodeURIComponent("Your enquiry")}`}
               className="mt-4 inline-flex border border-charcoal/50 px-5 py-2.5 text-[0.75rem] font-medium uppercase leading-none tracking-[0.12em] transition-colors hover:bg-charcoal hover:text-ivory"
             >
               Write an email

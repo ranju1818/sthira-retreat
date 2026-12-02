@@ -5,6 +5,7 @@ import { Reveal } from "@/components/reveal";
 import { AmbientVideo, CinematicHero, WordReveal } from "@/components/experience";
 import type { ImageSlot } from "@/content/images";
 import type { ProgrammeDay } from "@/content/retreat";
+import { partners, practices, type Partner, type Practice } from "@/content/brand";
 import type { ApprovalState, Practitioner } from "@/content/seed";
 
 /* --------------------------------------------------------------- Page hero */
@@ -194,10 +195,102 @@ export function ProgrammeDetail({ days }: { days: ProgrammeDay[] }) {
 /* ------------------------------------------------------------------ People */
 
 const approvalLabels: Record<ApprovalState, { text: string; tone: "proposed" | "confirmed" } | null> = {
-  proposed: { text: "Proposed collaborator", tone: "proposed" },
+  proposed: { text: "Proposed practitioner", tone: "proposed" },
   awaiting_approval: { text: "Awaiting confirmation", tone: "proposed" },
   approved: null,
 };
+
+/**
+ * The two practices as one diptych: equal halves, the same structure, the same
+ * type sizes. Neither panel is the lead. Stacks on small screens.
+ */
+export function PracticeDiptych({ items }: { items: { practice: Practice; image: ImageSlot; focal?: string }[] }) {
+  return (
+    <div className="grid gap-px bg-ivory md:grid-cols-2">
+      {items.map(({ practice, image, focal }, index) => (
+        <article
+          key={practice.key}
+          className="on-dark relative isolate flex min-h-[78dvh] items-end overflow-hidden bg-olive-deep text-ivory md:min-h-[92dvh]"
+        >
+          <Photo
+            slot={image}
+            focal={focal}
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="absolute inset-0 -z-10 h-full w-full bg-olive-deep"
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-olive-deep/95 via-olive-deep/65 via-50% to-olive-deep/25"
+          />
+          <Reveal delay={index * 0.1} className="w-full px-[clamp(1.25rem,4vw,3.5rem)] pb-12 pt-40 md:pb-16">
+            <h3 className="display-1">{practice.name}</h3>
+            <p className="mt-3 text-[0.9375rem] text-sand">{practice.leadLine}</p>
+            <p className="lede mt-6 max-w-[36ch] text-ivory/90 md:min-h-[3.2em]">{practice.summary}</p>
+            <ul className="mt-8 grid gap-y-2 text-[0.9375rem] text-ivory/85">
+              {practice.offerings.map((offering) => (
+                <li key={offering} className="flex items-center gap-3">
+                  <span aria-hidden className="h-px w-3 bg-sand" />
+                  {offering}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-10">
+              <ButtonLink href={practice.href} variant="outline-light">
+                {practice.name}
+              </ButtonLink>
+            </div>
+          </Reveal>
+        </article>
+      ))}
+    </div>
+  );
+}
+
+/** George and Ranjith, introduced side by side with identical weight. */
+export function PartnerPair({
+  people = partners,
+  surface = "ivory",
+}: {
+  people?: Partner[];
+  /** Background of the section this sits on, so the hairline between the two shows through. */
+  surface?: "ivory" | "ivory-deep";
+}) {
+  const cell = surface === "ivory" ? "bg-ivory" : "bg-ivory-deep";
+  return (
+    <div className="grid gap-px border-y border-charcoal/25 bg-charcoal/25 md:grid-cols-2">
+      {people.map((person, index) => {
+        const practice = practices[person.practice];
+        return (
+          <div key={person.slug} className={cell}>
+            <Reveal delay={index * 0.08} className="h-full">
+              <div className={cx("flex h-full flex-col py-10 md:py-14", index === 0 ? "md:pr-10" : "md:pl-10")}>
+                <p className="label text-terracotta-deep">{practice.name}</p>
+                <h3 className="display-2 mt-4">{person.name}</h3>
+                <p className="mt-3 text-ink-soft">{person.role}</p>
+                <div className="mt-6 max-w-[52ch] space-y-4">
+                  {person.intro.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                </div>
+                {person.pendingNote ? (
+                  <p className="mt-5 max-w-[52ch] text-[0.875rem] text-ink-soft">{person.pendingNote}</p>
+                ) : null}
+                <div className="mt-auto flex flex-wrap gap-x-8 gap-y-3 pt-8">
+                  <ArrowLink href={practice.href}>{practice.name}</ArrowLink>
+                  {practice.externalUrl && practice.externalLabel ? (
+                    <ArrowLink href={practice.externalUrl} external>
+                      {practice.externalLabel}
+                    </ArrowLink>
+                  ) : null}
+                </div>
+              </div>
+            </Reveal>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 
 /** Typographic list of people. No portraits until real ones are approved. */
 export function PeopleList({ people, detailed = false }: { people: Practitioner[]; detailed?: boolean }) {

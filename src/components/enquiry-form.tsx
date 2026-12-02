@@ -8,6 +8,7 @@ import { submitEnquiry } from "@/app/actions/enquiry";
 import {
   ENQUIRY_TYPES,
   ENQUIRY_TYPE_LABELS,
+  INTEREST_TYPES,
   TYPES_WITH_PLANNING,
   isEnquiryType,
   type EnquiryFieldErrors,
@@ -110,7 +111,7 @@ export function EnquiryForm({
         <CheckCircle aria-hidden size={34} weight="light" className="text-olive" />
         <h3 className="display-3 mt-5">Thank you. Your enquiry has been received.</h3>
         <p className="mt-4 max-w-[52ch] text-ink-soft">
-          We read every message ourselves and will reply by email. Nothing is booked or charged at this stage.
+          Your message goes to the practice it concerns, and the reply comes by email. Nothing is booked or charged at this stage.
         </p>
       </div>
     );
@@ -250,7 +251,7 @@ export function EnquiryForm({
                 className="mt-1 h-4.5 w-4.5 shrink-0 accent-olive"
               />
               <span>
-                I agree that STHIRA may use these details to reply to my enquiry, as described in the{" "}
+                I agree that Anāhata Sound and Sthira Yoga may use these details to reply to my enquiry, as described in the{" "}
                 <Link href="/privacy" className="link">
                   privacy information
                 </Link>
@@ -278,7 +279,7 @@ export function EnquiryForm({
             aria-disabled={pending}
             className="inline-flex select-none items-center justify-center gap-3 whitespace-nowrap bg-olive px-8 py-4 text-[0.8125rem] font-medium uppercase leading-none tracking-[0.14em] text-ivory transition-colors duration-200 hover:bg-olive-deep active:translate-y-px disabled:cursor-not-allowed disabled:opacity-60 aria-disabled:opacity-70"
           >
-            {pending ? "Sending" : (submitLabel ?? (type === "retreat" ? "Register interest" : "Send enquiry"))}
+            {pending ? "Sending" : (submitLabel ?? (INTEREST_TYPES.includes(type) ? "Register interest" : "Send enquiry"))}
             {pending ? (
               <span aria-hidden className="h-3.5 w-3.5 animate-spin rounded-full border border-ivory/40 border-t-ivory" />
             ) : null}

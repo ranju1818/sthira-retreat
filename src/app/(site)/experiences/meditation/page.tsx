@@ -11,7 +11,7 @@ import { getPublishedExperiences, getVisiblePractitioners } from "@/lib/content"
 export const metadata: Metadata = {
   title: "Meditation and breathwork",
   description:
-    "Guided meditation and pranayama with STHIRA in Malta. Simple sitting practices and traditional breathing techniques, introduced gradually and always optional.",
+    "Guided meditation and pranayama with Sthira Yoga in Malta. Simple sitting practices and traditional breathing techniques, introduced gradually and always optional.",
   alternates: { canonical: "/experiences/meditation" },
 };
 
@@ -134,7 +134,7 @@ export default async function MeditationPage() {
             <PeopleList people={guides} />
             <div className="mt-10 flex flex-wrap gap-x-10 gap-y-4">
               <ArrowLink href="/retreats/malta">The Malta retreat</ArrowLink>
-              <ArrowLink href="/experiences/sound">Sound experiences</ArrowLink>
+              <ArrowLink href="/sound">Anāhata Sound</ArrowLink>
             </div>
           </div>
         </section>

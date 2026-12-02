@@ -21,9 +21,9 @@ export function DraftPolicy({
             <div className="mb-12 border border-terracotta-deep/40 bg-ivory-deep px-6 py-6">
               <StatusTag>Draft for legal review</StatusTag>
               <p className="mt-4 text-[0.9375rem]">
-                This page is a working draft prepared for the STHIRA preview. It has not been reviewed by a lawyer and
-                is not yet in force. It must be reviewed and completed before STHIRA launches publicly or sells
-                anything.
+                This page is a working draft prepared for this preview. It has not been reviewed by a lawyer and
+                is not yet in force. It must be reviewed and completed before anything launches publicly or is
+                sold.
               </p>
             </div>
             <div className="rich">{children}</div>

@@ -5,7 +5,7 @@ import { getAllImages } from "@/content/images";
 export const metadata: Metadata = {
   title: "Image credits",
   description:
-    "Photographers, sources and licences for the stock photography used on the STHIRA preview. The images are illustrative and do not show STHIRA retreats.",
+    "Photographers, sources and licences for the stock photography used on this preview. The images are illustrative and do not show our retreats, teachers or guests.",
   alternates: { canonical: "/credits" },
 };
 
@@ -17,7 +17,7 @@ export default function CreditsPage() {
       <PlainHero
         label="Credits"
         title="Image credits"
-        lede="The photographs on this preview are stock images from Wikimedia Commons, used for illustration. They do not show STHIRA retreats, venues, teachers or guests."
+        lede="The photographs on this preview are stock images from Wikimedia Commons, used for illustration. They do not show our retreats, venues, teachers or guests."
       />
       <section className="section-tight">
         <div className="shell">
@@ -28,7 +28,7 @@ export default function CreditsPage() {
           </p>
           <p className="mt-5 max-w-[68ch] text-ink-soft">
             The two silent background videos, of still water and of a floating blossom, are free hero backgrounds from
-            MotionSites. They are generated footage used for atmosphere and do not show Malta or a STHIRA venue. The
+            MotionSites. They are generated footage used for atmosphere and do not show Malta or a retreat venue. The
             singing bowl tone is synthesised in your browser and is not a recording.
           </p>
           <ul className="mt-12 grid gap-x-10 gap-y-8 border-t border-line pt-10 md:grid-cols-2">

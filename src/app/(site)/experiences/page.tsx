@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import { ArrowLink, ButtonLink, Photo, SectionHeading } from "@/components/ui";
-import { CtaBand, PageHero, Statement } from "@/components/sections";
+import { DefinitionGrid, PageHero, Statement } from "@/components/sections";
+import { EnquirySection } from "@/components/enquiry-section";
 import { ExperienceStack, SingingBowl } from "@/components/experience";
 import { Reveal } from "@/components/reveal";
-import { experienceDetails, stackCopy } from "@/content/experiences";
+import { combinedFormats, experienceDetails, stackCopy } from "@/content/experiences";
 import { getPublishedExperiences } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "Experiences",
+  title: "Yoga and sound together",
   description:
-    "Yoga, sound journeys, meditation and breathwork with STHIRA in Malta. Practised on their own, combined in a private session, or brought together on retreat.",
+    "Combined yoga and sound experiences in Malta, planned together by Anāhata Sound and Sthira Yoga. Movement first, then listening, with meditation and breath alongside.",
   alternates: { canonical: "/experiences" },
 };
 
@@ -26,12 +27,33 @@ export default async function ExperiencesPage() {
     <>
       <PageHero
         image="meditation-2"
-        label="Experiences"
-        title="Different ways into stillness."
-        lede="Movement, sound, breath and sitting each open a different door. Try one, or let us bring several together."
+        label="Yoga & Sound"
+        title="Movement, then listening."
+        lede="Combined experiences planned by George and Ranjith together. Each practice also stands alone, and you can choose either."
       />
 
-      <Statement text="Movement, sound, sitting and breath. Each opens a different door into the same quiet room." />
+      <Statement text="Yoga steadies the body and the breath. Sound gives the mind somewhere to rest. Put in that order, each makes the other easier." />
+
+      <section className="section pt-0">
+        <div className="shell">
+          <Reveal>
+            <SectionHeading
+              title="Ways to combine them"
+              lede="Each combined session is planned by both practices, so neither is an add-on to the other."
+              className="mb-14"
+            />
+          </Reveal>
+          <DefinitionGrid items={combinedFormats} columns={3} />
+          <div className="mt-12 flex flex-wrap gap-x-10 gap-y-4">
+            <ArrowLink href="/sound">Anāhata Sound on its own</ArrowLink>
+            <ArrowLink href="/yoga">Sthira Yoga on its own</ArrowLink>
+          </div>
+        </div>
+      </section>
+
+      <div className="shell pb-12">
+        <h2 className="display-2 max-w-[18ch]">The practices involved.</h2>
+      </div>
 
       <ExperienceStack
         items={items.map((item) => ({
@@ -39,7 +61,7 @@ export default async function ExperiencesPage() {
           title: item.title,
           body: stackCopy[item.slug]?.body ?? item.summary,
           href: item.href,
-          linkLabel: `About ${item.title.toLowerCase()}`,
+          linkLabel: stackCopy[item.slug]?.linkLabel ?? item.title,
           photo: <Photo slot={item.image} sizes="100vw" className="absolute inset-0 h-full w-full bg-olive-deep" />,
           extra: item.slug === "sound" ? <SingingBowl /> : undefined,
         }))}
@@ -50,8 +72,8 @@ export default async function ExperiencesPage() {
           <div className="lg:col-span-6">
             <Reveal>
               <SectionHeading
-                title="Brought together"
-                lede="On retreat, these practices are sequenced across three days. In a private session, they can be combined in an afternoon: yoga that closes with sound, or breath that settles into meditation."
+                title="On retreat, and in private"
+                lede="On retreat the practices are sequenced across three days, and sound also has a journey to itself. In a private session they can be combined in an afternoon."
               />
               <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
                 <ButtonLink href="/retreats/malta">View the retreat</ButtonLink>
@@ -62,22 +84,25 @@ export default async function ExperiencesPage() {
           <div className="lg:col-span-5 lg:col-start-8">
             <Reveal delay={0.1}>
               <p className="border-t border-charcoal/25 pt-6 text-ink-soft">
-                Sessions are led by STHIRA and by collaborating practitioners working in their own disciplines. Some
-                collaborations are still proposed. Yoga, breathwork, meditation and sound are offered as wellbeing
-                practices and are not medical treatment.
+                Sound is led by George Attard of Anāhata Sound. Yoga, meditation and breath are led by Ranjith of Sthira
+                Yoga. Yoga, breathwork, meditation and sound are offered as wellbeing practices and are not medical
+                treatment.
               </p>
               <div className="mt-6">
-                <ArrowLink href="/our-people">Our people</ArrowLink>
+                <ArrowLink href="/our-story">Our story</ArrowLink>
               </div>
             </Reveal>
           </div>
         </div>
       </section>
 
-      <CtaBand
-        title="Not sure where to begin?"
-        body="Tell us a little about yourself and what you’re hoping for. We’ll suggest a starting point."
-        primary={{ label: "Enquire", href: "/contact" }}
+      <EnquirySection
+        id="enquire-yoga-sound"
+        title="Ask about yoga and sound."
+        body="Tell us roughly who it is for and when. George and Ranjith will reply together."
+        type="yoga_sound"
+        sourcePath="/experiences"
+        surface="ivory"
       />
     </>
   );
