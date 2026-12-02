@@ -7,33 +7,33 @@ import { Reveal } from "@/components/reveal";
 export const metadata: Metadata = {
   title: "Private experiences",
   description:
-    "Bespoke yoga and wellness experiences in Malta for private visitors, couples, visiting yoga groups and organisations. Planned by enquiry.",
+    "Bespoke yoga, sound and wellness experiences in Malta for private visitors, couples, visiting groups and organisations. Planned by enquiry with Sthira Yoga and Anāhata Sound.",
   alternates: { canonical: "/private-experiences" },
 };
 
 const audiences = [
   {
     title: "Private visitors",
-    body: "You’re in Malta for a few days and would like to practise. A single session where you’re staying, or a short series across your visit.",
+    body: "You’re in Malta for a few days and would like to practise or to listen. A single yoga session, a sound journey, or a short series across your visit.",
   },
   {
     title: "Couples",
     body: "Practice for two, planned around how each of you moves and what you’d like from the time. Often chosen to mark an occasion, or simply to slow down together.",
   },
   {
-    title: "Visiting yoga groups",
-    body: "For teachers and studios bringing students to Malta. We can support your programme with local teaching, sound or breath sessions, and practical knowledge of the island.",
+    title: "Visiting groups",
+    body: "For teachers, studios and hosts bringing people to Malta. We can support your programme with yoga, sound journeys or breath sessions, and practical knowledge of the island.",
   },
   {
     title: "Organisations",
-    body: "Small team days and offsites built around movement, breath and rest. Designed for mixed abilities and for people who have never practised.",
+    body: "Small team days and offsites built around movement, sound and rest. Designed for mixed abilities and for people who have never practised.",
   },
 ];
 
 const process = [
   { title: "Enquire", body: "Tell us who you are, roughly when, and how many people. A few lines is enough." },
   { title: "Talk", body: "We’ll reply by email and arrange a short conversation to understand what you’d like." },
-  { title: "Proposal", body: "You receive a written outline: what we suggest, who would lead it, and what it would cost." },
+  { title: "Proposal", body: "You receive a written outline: what we suggest, whether Ranjith, George or both would lead it, and what it would cost." },
   { title: "Confirm", body: "Nothing is booked until you have agreed the proposal in writing." },
 ];
 
@@ -44,14 +44,14 @@ export default function PrivateExperiencesPage() {
         image="private"
         label="Private experiences"
         title="Something of your own."
-        lede="Private sessions and small programmes in Malta, planned around your dates, your group and what you’d like to practise."
+        lede="Yoga, sound or both, planned privately in Malta around your dates, your group and what you’d like from the time."
       >
         <ButtonLink href="#enquire-private" variant="light">
           Enquire
         </ButtonLink>
       </PageHero>
 
-      <Statement text="Tell us who you are, when you are here and what you would like to practise. We shape the rest around you." />
+      <Statement text="Tell us who you are, when you are here and whether you are drawn to movement, to sound or to both. We shape the rest around you." />
 
       <section className="section">
         <div className="shell">
@@ -73,14 +73,14 @@ export default function PrivateExperiencesPage() {
             <Reveal>
               <SectionHeading
                 title="What it can include"
-                lede="A private experience can be one practice or several. Sound, meditation and breath sessions depend on the availability of collaborating practitioners."
+                lede="A private experience can be yoga alone, sound alone, or the two together. Yoga is led by Ranjith and sound by George."
               />
               <ul className="mt-10 grid gap-x-12 border-t border-charcoal/25 sm:grid-cols-2">
                 {[
-                  "Private or small group yoga",
-                  "Yoga that closes with live sound",
-                  "Guided meditation",
-                  "Pranayama and breath awareness",
+                  "Private or group yoga",
+                  "A sound journey for your group",
+                  "Yoga that settles into live sound",
+                  "Guided meditation and pranayama",
                   "A half day or full day of practice",
                   "A private retreat over several days",
                 ].map((line) => (

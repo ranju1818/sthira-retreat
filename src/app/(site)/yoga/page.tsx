@@ -6,9 +6,9 @@ import { Reveal } from "@/components/reveal";
 import { yogaOfferings } from "@/content/experiences";
 
 export const metadata: Metadata = {
-  title: "STHIRA Yoga",
+  title: "Sthira Yoga",
   description:
-    "Steady, breath-led yoga in Malta. Classes, private sessions, small groups and yoga with sound, taught with attention to the person in the room.",
+    "Sthira Yoga, led by Ranjith in Malta. Steady, breath-led yoga in classes, private sessions, groups and programmes, taught with attention to the person in the room.",
   alternates: { canonical: "/yoga" },
 };
 
@@ -23,7 +23,7 @@ export default function YogaPage() {
     <>
       <PageHero
         image="day-2"
-        label="STHIRA Yoga"
+        label="Sthira Yoga · Led by Ranjith"
         title="Practice that steadies."
         lede="Yoga taught slowly enough to feel, with the breath leading and the teaching shaped to the person in the room."
       >
@@ -41,7 +41,7 @@ export default function YogaPage() {
               <h2 className="display-2">Effort and ease, held together.</h2>
               <div className="mt-8 max-w-[56ch] space-y-5">
                 <p className="lede">
-                  The yoga we teach starts from one idea in the Yoga Sutras: a posture should be steady and it should be
+                  Sthira Yoga starts from one idea in the Yoga Sutras: a posture should be steady and it should be
                   comfortable. Neither on its own is enough.
                 </p>
                 <p className="text-ink-soft">
@@ -99,7 +99,7 @@ export default function YogaPage() {
                 with your doctor first, and let us know in conversation so the session can be adapted.
               </p>
               <div className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
-                <ArrowLink href="/experiences/sound">Yoga with sound</ArrowLink>
+                <ArrowLink href="/experiences">Yoga and sound together</ArrowLink>
                 <ArrowLink href="/experiences/meditation">Meditation and breath</ArrowLink>
               </div>
             </Reveal>
@@ -110,7 +110,7 @@ export default function YogaPage() {
       <EnquirySection
         id="enquire-yoga"
         title="Ask about yoga."
-        body="Tell us what you’re looking for: a private session, a small group, or a class. We’ll reply with what is possible and when."
+        body="Tell Ranjith what you’re looking for: a private session, a group, a class or a programme. The reply will say what is possible and when."
         type="private_yoga"
         sourcePath="/yoga"
       />

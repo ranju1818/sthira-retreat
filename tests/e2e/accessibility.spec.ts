@@ -4,13 +4,13 @@ import { expect, test } from "@playwright/test";
 const routes = [
   "/",
   "/yoga",
+  "/sound",
   "/retreats",
   "/retreats/malta",
   "/experiences",
-  "/experiences/sound",
   "/experiences/meditation",
+  "/our-story",
   "/our-people",
-  "/about",
   "/malta",
   "/private-experiences",
   "/contact",
@@ -45,7 +45,7 @@ test("form fields are labelled and reachable by keyboard", async ({ page }) => {
   }
   // The honeypot must never receive keyboard focus.
   await page.keyboard.press("Tab");
-  await expect(page.getByLabel(/I agree that STHIRA may use these details/)).toBeFocused();
+  await expect(page.getByLabel(/I agree that Sthira Yoga and Anāhata Sound may use these details/)).toBeFocused();
 });
 
 test("the FAQ opens with the keyboard", async ({ page }) => {

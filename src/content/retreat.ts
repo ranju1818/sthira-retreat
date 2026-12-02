@@ -10,8 +10,11 @@ export type ProgrammeDay = {
   title: string;
   intention: string;
   image: ImageSlot;
-  moments: { label: string; detail: string }[];
+  moments: { label: string; detail: string; lead: SessionLead }[];
 };
+
+/** Which practice holds a session. "Open" is unled time. */
+export type SessionLead = "Sthira Yoga" | "Anāhata Sound" | "Together" | "Open";
 
 export const programme: ProgrammeDay[] = [
   {
@@ -21,25 +24,26 @@ export const programme: ProgrammeDay[] = [
       "The first day is for landing. Nothing demanding, only enough practice to let travel fall away and the body settle.",
     image: "day-1",
     moments: [
-      { label: "Arrival and welcome", detail: "Time to arrive, meet the group and get your bearings." },
-      { label: "Gentle yoga", detail: "A slow, steady practice to ease the body after travel." },
-      { label: "Grounding meditation", detail: "A short guided sitting to settle attention." },
-      { label: "Introduction to the retreat", detail: "How the three days are shaped and how to make them your own." },
-      { label: "Sound journey", detail: "An evening of deep listening to close the day." },
+      { label: "Arrival and welcome", detail: "Time to arrive, meet the group and get your bearings.", lead: "Together" },
+      { label: "Gentle yoga", detail: "A slow, steady practice to ease the body after travel.", lead: "Sthira Yoga" },
+      { label: "Grounding meditation", detail: "A short guided sitting to settle attention.", lead: "Sthira Yoga" },
+      { label: "Introduction to the retreat", detail: "How the three days are shaped and how to make them your own.", lead: "Together" },
+      { label: "Evening sound journey", detail: "A full session of live sound to close the day. No movement, only listening.", lead: "Anāhata Sound" },
     ],
   },
   {
     day: "Day 2",
     title: "Breathe and reconnect",
     intention:
-      "The fullest day. Movement in the morning, breath and stillness through the middle, and real space left open for rest.",
+      "The fullest day. Movement in the morning, breath and stillness through the middle, and an afternoon given over to sound on its own.",
     image: "day-2",
     moments: [
-      { label: "Morning yoga", detail: "A longer, more complete practice while the day is cool." },
-      { label: "Pranayama", detail: "Breathing practices introduced gradually, with options for everyone." },
-      { label: "Meditation", detail: "Guided practice that builds on the first evening." },
-      { label: "Optional complementary experiences", detail: "Additional sessions may be offered, subject to practitioner availability." },
-      { label: "Reflection and rest", detail: "Unscheduled time. Walk, write, swim, sleep." },
+      { label: "Morning yoga", detail: "A longer, more complete practice while the day is cool.", lead: "Sthira Yoga" },
+      { label: "Pranayama", detail: "Breathing practices introduced gradually, with options for everyone.", lead: "Sthira Yoga" },
+      { label: "Meditation", detail: "Guided practice that builds on the first evening.", lead: "Sthira Yoga" },
+      { label: "Standalone sound journey", detail: "An afternoon session of sound entirely on its own, with no yoga before it. Come to this one even if you sit the movement out.", lead: "Anāhata Sound" },
+      { label: "Optional complementary sessions", detail: "Additional sessions may be offered by other practitioners, subject to their agreement and availability.", lead: "Open" },
+      { label: "Reflection and rest", detail: "Unscheduled time. Walk, write, swim, sleep.", lead: "Open" },
     ],
   },
   {
@@ -49,11 +53,11 @@ export const programme: ProgrammeDay[] = [
       "The last day gathers what the first two opened, and looks at what you might take home with you.",
     image: "day-3",
     moments: [
-      { label: "Mindful movement", detail: "An unhurried morning practice." },
-      { label: "Breathwork", detail: "A closing breath practice you can continue on your own." },
-      { label: "Reflection", detail: "Time alone and together to take stock." },
-      { label: "Closing sound experience", detail: "A final session of sound and rest." },
-      { label: "Integration and departure", detail: "A simple close, then onward at your own pace." },
+      { label: "Mindful movement", detail: "An unhurried morning practice.", lead: "Sthira Yoga" },
+      { label: "Breathwork", detail: "A closing breath practice you can continue on your own.", lead: "Sthira Yoga" },
+      { label: "Reflection", detail: "Time alone and together to take stock.", lead: "Together" },
+      { label: "Closing sound journey", detail: "A final session of sound and rest, led by George.", lead: "Anāhata Sound" },
+      { label: "Integration and departure", detail: "A simple close, then onward at your own pace.", lead: "Together" },
     ],
   },
 ];
@@ -61,6 +65,7 @@ export const programme: ProgrammeDay[] = [
 export const whoItIsFor: string[] = [
   "You want a few unhurried days of practice, not a packed schedule.",
   "You are travelling to Malta and would like yoga, breath and sound to be part of your stay.",
+  "You are drawn mainly to sound, or mainly to yoga. You can lean towards either.",
   "You are new to yoga, or returning to it, and want teaching that adapts to you.",
   "You practise regularly and want time to go deeper in a small group.",
   "You are coming alone, as a couple or with a friend. All are welcome.",
@@ -69,7 +74,7 @@ export const whoItIsFor: string[] = [
 export const mayBeIncluded: string[] = [
   "Guided yoga each day",
   "Meditation and pranayama sessions",
-  "Opening and closing sound experiences",
+  "Three sound journeys, one of them standalone",
   "Open time for rest and reflection",
   "A preparation note before you travel",
 ];
@@ -86,7 +91,8 @@ export const notYetConfirmed: { item: string; note: string }[] = [
   { item: "Venue", note: "Several settings in Malta are being considered. None is confirmed." },
   { item: "Price", note: "Pricing depends on the venue and on what is included." },
   { item: "Accommodation and meals", note: "Whether the retreat is residential has not been decided." },
-  { item: "Facilitators", note: "Collaborating practitioners are proposed and subject to their agreement." },
+  { item: "Additional facilitators", note: "Yoga is led by Ranjith and sound by George. Anyone else is proposed and subject to their agreement." },
+  { item: "How the retreat is run", note: "The shared identity and the arrangements between the two practices are a proposal still under discussion." },
   { item: "Group size", note: "The intention is a small group. The number is not final." },
   { item: "Booking terms", note: "Terms will be published and legally reviewed before any place is sold." },
 ];
@@ -137,7 +143,11 @@ export const retreatFaqs: { q: string; a: string }[] = [
   },
   {
     q: "Who will lead the sessions?",
-    a: "Yoga, meditation and pranayama are led by Ranjith. Sound is planned with George Attard of Anāhata with George, a collaboration that is still being confirmed.",
+    a: "The retreat is being developed by two practices together. Ranjith of Sthira Yoga leads yoga, meditation and pranayama. George Attard of Anāhata Sound leads the sound journeys. Any additional facilitators are proposed until they have agreed.",
+  },
+  {
+    q: "Can I come mainly for the sound?",
+    a: "Yes. The proposed programme includes a standalone sound journey that needs no yoga, and every movement session is optional.",
   },
   {
     q: "Can I come on my own?",

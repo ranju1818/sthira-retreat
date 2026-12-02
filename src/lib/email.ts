@@ -1,6 +1,6 @@
 import "server-only";
 import { getEmailConfig } from "@/lib/env";
-import { ENQUIRY_TYPE_LABELS, type EnquiryType } from "@/lib/enquiry";
+import { ENQUIRY_ROUTE_LABELS, ENQUIRY_TYPE_LABELS, ENQUIRY_TYPE_ROUTE, type EnquiryType } from "@/lib/enquiry";
 import { site } from "@/content/site";
 
 /**
@@ -21,14 +21,16 @@ export async function sendEnquiryNotification(enquiry: {
   participants: number | null;
   timing: string | null;
 }): Promise<boolean> {
-  const config = getEmailConfig();
+  const route = ENQUIRY_TYPE_ROUTE[enquiry.type];
+  const config = getEmailConfig(route);
   if (!config) return false;
 
   const adminUrl = `${site.url}/admin/enquiries/${enquiry.id}`;
   const lines = [
-    `A new enquiry was received through the STHIRA website.`,
+    `A new enquiry was received through the ${site.name} website.`,
     ``,
-    `Type: ${ENQUIRY_TYPE_LABELS[enquiry.type]}`,
+    `Category: ${ENQUIRY_TYPE_LABELS[enquiry.type]}`,
+    `For: ${ENQUIRY_ROUTE_LABELS[route]}`,
     `Name: ${enquiry.name}`,
     enquiry.country ? `Country: ${enquiry.country}` : null,
     enquiry.participants ? `Participants: ${enquiry.participants}` : null,
@@ -48,7 +50,7 @@ export async function sendEnquiryNotification(enquiry: {
         from: config.from,
         to: config.to,
         reply_to: enquiry.email,
-        subject: `New ${ENQUIRY_TYPE_LABELS[enquiry.type].toLowerCase()} from ${enquiry.name}`,
+        subject: `New enquiry (${ENQUIRY_TYPE_LABELS[enquiry.type]}) from ${enquiry.name}`,
         text: lines.join("\n"),
       }),
       signal: AbortSignal.timeout(8000),

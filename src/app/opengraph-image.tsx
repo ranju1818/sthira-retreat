@@ -1,15 +1,18 @@
 import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { brand } from "@/content/brand";
 
-export const alt = "STHIRA. Rooted in stillness. Open to transformation.";
+export const alt = `${brand.name}. Where movement meets stillness.`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OpenGraphImage() {
-  const [regular, italic] = await Promise.all([
+  const [regular, italic, extended] = await Promise.all([
     readFile(join(process.cwd(), "src/fonts/cormorant-garamond-latin-500-normal.woff")),
     readFile(join(process.cwd(), "src/fonts/cormorant-garamond-latin-400-italic.woff")),
+    // Carries the macron in Anāhata.
+    readFile(join(process.cwd(), "src/fonts/cormorant-garamond-latin-ext-500-normal.woff")),
   ]);
 
   return new ImageResponse(
@@ -27,16 +30,16 @@ export default async function OpenGraphImage() {
           fontFamily: "Cormorant",
         }}
       >
-        <div style={{ display: "flex", fontSize: 44, letterSpacing: 18 }}>STHIRA</div>
+        <div style={{ display: "flex", fontSize: 40, letterSpacing: 14 }}>{brand.name}</div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", fontSize: 104, lineHeight: 1 }}>Return to what</div>
+          <div style={{ display: "flex", fontSize: 104, lineHeight: 1 }}>Where movement</div>
           <div style={{ display: "flex", fontSize: 104, lineHeight: 1.05 }}>
-            <span style={{ fontStyle: "italic", fontWeight: 400, marginRight: 26 }}>grounds</span>
-            <span>you.</span>
+            <span style={{ marginRight: 26 }}>meets</span>
+            <span style={{ fontStyle: "italic", fontWeight: 400 }}>stillness.</span>
           </div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", fontSize: 30, color: "#d8c8b2" }}>
-          <span>Yoga, sound and wellness retreats in Malta</span>
+          <span>Sthira Yoga and Anāhata Sound, Malta</span>
         </div>
       </div>
     ),
@@ -45,6 +48,7 @@ export default async function OpenGraphImage() {
       fonts: [
         { name: "Cormorant", data: regular, weight: 500, style: "normal" },
         { name: "Cormorant", data: italic, weight: 400, style: "italic" },
+        { name: "Cormorant", data: extended, weight: 500, style: "normal" },
       ],
     },
   );

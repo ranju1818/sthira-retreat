@@ -5,7 +5,7 @@ import { site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Privacy information",
-  description: "Draft privacy information for the STHIRA website: what is collected through enquiry forms, why, and your rights.",
+  description: "Draft privacy information for the Sthira Yoga and Anāhata Sound preview website: what is collected through enquiry forms, why, and your rights.",
   alternates: { canonical: "/privacy" },
 };
 
@@ -13,12 +13,14 @@ export default function PrivacyPage() {
   return (
     <DraftPolicy
       title="Privacy information"
-      lede="How STHIRA intends to handle the personal information you share through this website."
+      lede="How the personal information you share through this website is intended to be handled."
     >
       <h2>Who is responsible</h2>
       <p>
-        STHIRA is responsible for the personal information collected through this website. The legal entity, registered
-        address and contact details of the data controller are to be confirmed before launch.
+        This website presents two independent practices, Sthira Yoga and Anāhata Sound, and the retreats they are
+        developing together. During this preview, enquiries are received and stored by Sthira Yoga, which operates the
+        website. The legal entity, registered address and contact details of the data controller, and whether the two
+        practices will be joint controllers, are to be confirmed before launch.
         {site.contactEmail ? (
           <>
             {" "}
@@ -58,12 +60,21 @@ export default function PrivacyPage() {
       </ul>
       <p>We do not sell personal information and we do not use it for advertising.</p>
 
+      <h2>Who sees your enquiry</h2>
+      <p>
+        The form asks what your enquiry is about so that it can reach the practice it concerns: Sthira Yoga for yoga,
+        Anāhata Sound for sound, and both for retreats and shared experiences. Sharing an enquiry with Anāhata Sound
+        will only begin once both practices have agreed how enquiries are routed, and this notice will be updated
+        before that happens. Bookings made on George Attard’s own website, anahatawithgeorge.com, are separate and are
+        covered by that website’s own privacy information.
+      </p>
+
       <h2>Who processes it for us</h2>
       <p>The website relies on a small number of service providers, each acting on our instructions:</p>
       <ul>
         <li>Supabase, which stores enquiries in a database</li>
         <li>Vercel, which hosts the website</li>
-        <li>Resend, which delivers notification emails to STHIRA when an enquiry arrives, once email is switched on</li>
+        <li>Resend, which delivers notification emails to the operators when an enquiry arrives, once email is switched on</li>
       </ul>
       <p>
         The hosting regions of these services, and any transfer of data outside the European Economic Area, are to be

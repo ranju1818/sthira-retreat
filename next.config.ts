@@ -19,6 +19,13 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    // Temporary (307) while the preview is under review, so nothing is cached if a route changes again.
+    return [
+      { source: "/experiences/sound", destination: "/sound", permanent: false },
+      { source: "/about", destination: "/our-story", permanent: false },
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

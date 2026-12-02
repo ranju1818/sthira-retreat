@@ -184,7 +184,7 @@ export function BreathPacer({ tone = "dark" }: { tone?: "dark" | "light" }) {
 
   return (
     <div ref={ref} className={`flex flex-col items-center ${ink}`}>
-      <div className="relative flex h-[min(68vw,21rem)] w-[min(68vw,21rem)] items-center justify-center">
+      <div className="relative flex h-[min(60vw,17rem)] w-[min(60vw,17rem)] items-center justify-center">
         <div aria-hidden className={`absolute inset-0 rounded-full border ${ring} opacity-40`} />
         <motion.div
           aria-hidden
@@ -211,7 +211,7 @@ export function BreathPacer({ tone = "dark" }: { tone?: "dark" | "light" }) {
         }`}
       >
         {running ? <Pause aria-hidden size={15} weight="fill" /> : <Play aria-hidden size={15} weight="fill" />}
-        {running ? "Pause" : breaths > 0 ? "Continue" : "Breathe with us"}
+        {running ? "Pause" : breaths > 0 ? "Continue" : "Begin the breath"}
       </button>
       <p className="mt-5 min-h-6 text-[0.9375rem] opacity-80">
         {breaths >= 3
@@ -254,7 +254,8 @@ function strikeBowl(context: AudioContext) {
   }
 }
 
-export function SingingBowl() {
+export function SingingBowl({ size = "compact" }: { size?: "compact" | "large" }) {
+  const large = size === "large";
   const contextRef = useRef<AudioContext | null>(null);
   const reduce = useReducedMotion();
   const [strikes, setStrikes] = useState<number[]>([]);
@@ -276,11 +277,13 @@ export function SingingBowl() {
   }
 
   return (
-    <div className="flex flex-col items-start gap-5">
+    <div className={`flex flex-col gap-5 ${large ? "items-center text-center" : "items-start"}`}>
       <button
         type="button"
         onClick={strike}
-        className="group relative flex h-36 w-36 select-none items-center justify-center rounded-full border border-ivory/60 bg-ivory/10 text-center text-[0.75rem] font-medium uppercase leading-snug tracking-[0.14em] text-ivory backdrop-blur-sm transition-colors duration-200 hover:bg-ivory/20 active:scale-[0.97] sm:h-40 sm:w-40"
+        className={`group relative flex select-none items-center justify-center rounded-full border border-ivory/60 bg-ivory/10 text-center font-medium uppercase leading-snug tracking-[0.14em] text-ivory backdrop-blur-sm transition-colors duration-200 hover:bg-ivory/20 active:scale-[0.97] ${
+          large ? "h-[min(60vw,17rem)] w-[min(60vw,17rem)] text-[0.8125rem]" : "h-36 w-36 text-[0.75rem] sm:h-40 sm:w-40"
+        }`}
       >
         {!reduce
           ? strikes.map((id) => (
@@ -289,7 +292,7 @@ export function SingingBowl() {
                 aria-hidden
                 className="pointer-events-none absolute inset-0 rounded-full border border-ivory/70"
                 initial={{ scale: 1, opacity: 0.8 }}
-                animate={{ scale: 2.7, opacity: 0 }}
+                animate={{ scale: large ? 1.9 : 2.7, opacity: 0 }}
                 transition={{ duration: 5, ease: "easeOut" }}
               />
             ))
@@ -301,7 +304,7 @@ export function SingingBowl() {
         </span>
       </button>
       <p className="max-w-[34ch] text-[0.8125rem] text-ivory/75">
-        Sound on. This is a synthesised tone to give a sense of it. Sessions use real instruments, played live.
+        Sound on. This is a synthesised tone, not a recording of George. Sessions use real instruments, played live.
       </p>
     </div>
   );

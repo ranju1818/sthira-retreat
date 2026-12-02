@@ -5,9 +5,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { List, X } from "@phosphor-icons/react";
+import { Wordmark } from "@/components/wordmark";
 import { plainHeaderRoutes, primaryNav } from "@/content/site";
 
 function isActive(pathname: string, href: string): boolean {
+  if (href === "/") return pathname === "/";
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 
@@ -91,15 +93,15 @@ export function Header() {
         <div className="shell flex h-[4.5rem] items-center justify-between gap-6">
           <Link
             href="/"
-            className="font-serif text-[1.55rem] font-medium uppercase leading-none tracking-[0.32em]"
-            aria-label="STHIRA home"
+            className="shrink-0 py-2"
             onClick={() => setOpen(false)}
           >
-            Sthira
+            <Wordmark />
+            <span className="sr-only"> home</span>
           </Link>
 
           <nav aria-label="Primary" className="hidden lg:block">
-            <ul className="flex items-center gap-8 xl:gap-10">
+            <ul className="flex items-center gap-5 xl:gap-8">
               {primaryNav.map((item) => {
                 const active = isActive(pathname, item.href);
                 return (
@@ -107,7 +109,7 @@ export function Header() {
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      className={`relative py-2 text-[0.9375rem] after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-200 after:ease-(--ease-soft) hover:after:scale-x-100 ${
+                      className={`relative whitespace-nowrap py-2 text-[0.875rem] xl:text-[0.9375rem] after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:bg-current after:transition-transform after:duration-200 after:ease-(--ease-soft) hover:after:scale-x-100 ${
                         active ? "after:scale-x-100" : "after:scale-x-0"
                       }`}
                     >
@@ -122,7 +124,7 @@ export function Header() {
           <div className="flex items-center gap-2">
             <Link
               href="/contact"
-              className={`hidden px-5 py-3 text-[0.75rem] font-medium uppercase leading-none tracking-[0.14em] transition-colors duration-200 select-none sm:inline-flex ${
+              className={`hidden px-5 py-3 text-[0.75rem] font-medium uppercase leading-none tracking-[0.14em] transition-colors duration-200 select-none sm:inline-flex lg:hidden ${
                 light
                   ? "border border-ivory/70 hover:bg-ivory hover:text-olive-deep"
                   : open
@@ -178,7 +180,7 @@ export function Header() {
                       className="flex items-baseline justify-between py-4 font-serif text-[2rem] leading-tight"
                       onClick={() => setOpen(false)}
                     >
-                      {item.label === "Private" ? "Private experiences" : item.label === "People" ? "Our people" : item.label}
+                      {item.label}
                     </Link>
                   </motion.li>
                 ))}

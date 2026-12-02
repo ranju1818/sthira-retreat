@@ -8,7 +8,7 @@ import { maltaReasons, nearby, visitorFacts } from "@/content/malta";
 export const metadata: Metadata = {
   title: "Why Malta",
   description:
-    "Why STHIRA is based in Malta, and what to know before you visit: getting there, language, seasons and places to see around a retreat.",
+    "Why Sthira Yoga and Anāhata Sound are based in Malta, and what to know before you visit: getting there, language, seasons and places to see around a retreat.",
   alternates: { canonical: "/malta" },
 };
 
@@ -30,7 +30,7 @@ export default function MaltaPage() {
             <Reveal>
               <h2 className="display-2">A place that slows you down.</h2>
               <p className="lede mt-8 max-w-[46ch] text-ink-soft">
-                STHIRA is based in Malta, and the island suits a short retreat. Distances are small and the days are
+                Both practices are based in Malta, and the island suits a short retreat. Distances are small and the days are
                 bright. The landscape asks you to walk, swim and look.
               </p>
             </Reveal>
@@ -55,7 +55,7 @@ export default function MaltaPage() {
           </Reveal>
         </div>
         <p className="shell mt-6 text-[0.8125rem] text-ink-soft">
-          Photographs show Malta and Gozo. They are stock images, not a STHIRA venue.{" "}
+          Photographs show Malta and Gozo. They are stock images, not a retreat venue.{" "}
           <Link href="/credits" className="link">
             Image credits
           </Link>

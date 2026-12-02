@@ -87,12 +87,16 @@ export default async function AdminOverviewPage() {
         </section>
         <section aria-labelledby="by-type">
           <h2 id="by-type" className="font-serif text-[1.5rem]">
-            By type
+            By category
           </h2>
           <dl className="mt-3 border-t border-line">
             {ENQUIRY_TYPES.map((type) => (
               <div key={type} className="flex items-baseline justify-between border-b border-line py-2.5">
-                <dt>{ENQUIRY_TYPE_LABELS[type]}</dt>
+                <dt>
+                  <Link href={`/admin/enquiries?type=${type}`} className="link">
+                    {ENQUIRY_TYPE_LABELS[type]}
+                  </Link>
+                </dt>
                 <dd className="tabular-nums">{metrics.by_type[type] ?? 0}</dd>
               </div>
             ))}
