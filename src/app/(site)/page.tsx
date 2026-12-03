@@ -46,13 +46,20 @@ export default async function HomePage() {
       <CinematicHero
         tall
         photo={
-          <Photo
-            slot="hero-home"
-            sizes="(max-width: 640px) 170vw, (max-width: 1024px) 140vw, 100vw"
-            priority
-            className="absolute inset-0 h-full w-full bg-olive-deep"
-          />
+          // The opening frame of the film, so the page paints at once and the
+          // moving picture takes over without a jump. Reduced motion keeps the still.
+          <picture>
+            <source media="(orientation: portrait)" srcSet="/media/hero-loop-portrait.jpg" />
+            <img
+              src="/media/hero-loop.jpg"
+              alt=""
+              fetchPriority="high"
+              decoding="async"
+              className="absolute inset-0 h-full w-full bg-olive-deep object-cover"
+            />
+          </picture>
         }
+        film={{ src: "/media/hero-loop.mp4", portrait: "/media/hero-loop-portrait.mp4" }}
         label="Anāhata Sound × Sthira Yoga"
         title="Where movement meets stillness."
         accent={["stillness."]}

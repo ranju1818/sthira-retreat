@@ -184,13 +184,31 @@ Indexing is blocked in three places while `NEXT_PUBLIC_SITE_INDEXABLE` is unset:
 
 The homepage is built as a short experience of a session, using Motion for React (`src/components/experience.tsx`):
 
-- **Hero:** the headline rises word by word and the photograph drifts back as you scroll.
+- **Hero:** a 20-second looping film plays behind the headline, which rises word by word. The opening frame is served as a still first, so the page paints before the video arrives. A button pauses the film.
 - **Two words:** a statement on sthira and anāhata that fills in word by word at reading pace.
 - **Two practices:** an equal diptych for Anāhata Sound and Sthira Yoga.
 - **One breath, or one note:** a guided breath beside a bowl you can strike. The tone is synthesised with the Web Audio API and is labelled as not being a recording of George.
 - **Three days:** one pinned scene where scrolling moves through the retreat day by day.
 
 Background videos only play while on screen. Under `prefers-reduced-motion` the videos show a still frame, the breath ring does not animate and all content is visible without scrolling effects.
+
+## Hero film
+
+The homepage film is a three.js scene rendered to video, not stock footage. The camera glides along a limestone path above the sea at first light, following a thread of light past four clearings: yoga, meditation, pranayama and sound. Source is in `tools/hero-loop/`.
+
+- `world.js`: the terrain and path. The landscape repeats every 96 metres and the camera travels exactly 96 metres per loop, which is why the loop has no seam.
+- `figures.js`: the people, posed with two-bone IK so limbs keep their length between postures.
+- `shaders.js`: grass, sky and cloud decks, sea, and the lens pass (fisheye barrel, edge smear, bloom, grade).
+- `scene.js`: assembles the scene and drives the dolly zoom. Every motion is a whole number of cycles per loop.
+- `render.mjs`: steps the scene frame by frame in headless Chromium and encodes with ffmpeg.
+
+```bash
+node tools/hero-loop/render.mjs --stills 0,150,300      # check the look
+node tools/hero-loop/render.mjs                         # landscape, public/media/hero-loop.mp4
+node tools/hero-loop/render.mjs --w 720 --h 1280 --out public/media/hero-loop-portrait.mp4
+```
+
+A full landscape render takes about 40 minutes on four CPU cores without a GPU. The render writes a near-lossless master, so point `--out` at a scratch path and re-encode for the web: the files in `public/media` are 1280x720 at CRF 28 and 720x1280 at CRF 30. After re-rendering, export frame 0 of each cut as `hero-loop.jpg` and `hero-loop-portrait.jpg`, since the page shows that still until the video plays. To watch the scene live, serve the repository root and open `tools/hero-loop/index.html?play`.
 
 ## Imagery
 
