@@ -208,7 +208,7 @@ node tools/hero-loop/render.mjs                         # landscape, public/medi
 node tools/hero-loop/render.mjs --w 720 --h 1280 --out public/media/hero-loop-portrait.mp4
 ```
 
-A full landscape render takes about 40 minutes on four CPU cores without a GPU. After re-rendering, export frame 0 of each cut as `hero-loop.jpg` and `hero-loop-portrait.jpg`, since the page shows that still until the video plays. To watch the scene live, serve the repository root and open `tools/hero-loop/index.html?play`.
+A full landscape render takes about 40 minutes on four CPU cores without a GPU. The render writes a near-lossless master, so point `--out` at a scratch path and re-encode for the web: the files in `public/media` are 1280x720 at CRF 28 and 720x1280 at CRF 30. After re-rendering, export frame 0 of each cut as `hero-loop.jpg` and `hero-loop-portrait.jpg`, since the page shows that still until the video plays. To watch the scene live, serve the repository root and open `tools/hero-loop/index.html?play`.
 
 ## Imagery
 
