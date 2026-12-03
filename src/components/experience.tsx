@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import {
   AnimatePresence,
   motion,
@@ -97,7 +97,14 @@ export function CinematicHero({
   const inView = useInView(ref, { amount: 0.05 });
   const [filmReady, setFilmReady] = useState(false);
   const [filmPaused, setFilmPaused] = useState(false);
-  const showFilm = Boolean(film) && !reduce;
+  // The video is added after hydration, so the still paints first and a visitor
+  // who prefers reduced motion never receives it at all.
+  const mounted = useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false,
+  );
+  const showFilm = Boolean(film) && mounted && !reduce;
 
   useEffect(() => {
     const video = videoRef.current;
@@ -142,10 +149,24 @@ export function CinematicHero({
           ) : null}
         </motion.div>
       </motion.div>
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-linear-to-t from-olive-deep/95 via-olive-deep/60 via-45% to-olive-deep/25"
-      />
+      {film ? (
+        // The film carries the frame, so shade only where the words sit: the foot and the left.
+        <>
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-linear-to-t from-olive-deep/90 via-olive-deep/35 via-45% to-olive-deep/15"
+          />
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 bg-linear-to-r from-olive-deep/60 via-olive-deep/20 via-55% to-transparent"
+          />
+        </>
+      ) : (
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-linear-to-t from-olive-deep/95 via-olive-deep/60 via-45% to-olive-deep/25"
+        />
+      )}
       <motion.div className="shell relative pb-16 pt-40 md:pb-24" style={reduce ? undefined : { opacity: fade, y: lift }}>
         {label ? (
           <motion.p
