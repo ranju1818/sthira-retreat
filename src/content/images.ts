@@ -1,7 +1,8 @@
 import manifest from "./images.json";
+import { editorialImages } from "./editorial-images";
 
 /**
- * All photography on the preview is licensed stock imagery. It is illustrative
+ * The stock photography in this manifest is licensed and illustrative
  * and never depicts an actual STHIRA retreat, venue, teacher or guest.
  * Sources and licences: the /credits page, IMAGE_CREDITS.md and images.json.
  */
@@ -25,6 +26,7 @@ export type SiteImage = {
 };
 
 export type ImageSlot =
+  | keyof typeof editorialImages
   | "hero-home"
   | "hero-alt-1"
   | "hero-alt-2"
@@ -49,7 +51,10 @@ export type ImageSlot =
 
 const images = manifest as Partial<Record<string, SiteImage>>;
 
-export function getImage(slot: ImageSlot): SiteImage | null {
+export function getImage(slot: ImageSlot): Pick<SiteImage, "file" | "alt" | "focal"> | null {
+  if (Object.hasOwn(editorialImages, slot)) {
+    return editorialImages[slot as keyof typeof editorialImages];
+  }
   return images[slot] ?? null;
 }
 

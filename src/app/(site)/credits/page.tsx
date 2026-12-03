@@ -17,14 +17,18 @@ export default function CreditsPage() {
       <PlainHero
         label="Credits"
         title="Image credits"
-        lede="The photographs on this preview are stock images from Wikimedia Commons, used for illustration. They do not show our retreats, venues, teachers or guests."
+        lede="This preview pairs original AI-generated editorial illustrations with licensed stock photography. Neither shows our retreats, venues, teachers or guests."
       />
       <section className="section-tight">
         <div className="shell">
           <p className="max-w-[68ch] text-ink-soft">
-            Each image is used under the licence shown and has been resized, and in some cases cropped, from the
+            Each stock photograph is used under the licence shown and has been resized, and in some cases cropped, from the
             original. Where an image is under a Creative Commons ShareAlike licence, our adapted version is available
             under the same licence. Thank you to the photographers.
+          </p>
+          <p className="mt-5 max-w-[68ch] text-ink-soft">
+            The homepage coast and the three practice still lifes were generated for this preview. The coast is inspired
+            by Malta and does not document a specific location.
           </p>
           <p className="mt-5 max-w-[68ch] text-ink-soft">
             The two silent background videos, of still water and of a floating blossom, are free hero backgrounds from

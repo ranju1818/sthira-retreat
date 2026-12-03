@@ -20,6 +20,7 @@ export function PageHero({
   children,
   tall = false,
   focal,
+  editorial = false,
 }: {
   image: ImageSlot;
   label?: string;
@@ -30,7 +31,27 @@ export function PageHero({
   children?: ReactNode;
   tall?: boolean;
   focal?: string;
+  editorial?: boolean;
 }) {
+  if (editorial) {
+    return (
+      <section className="border-b border-line bg-ivory pt-[4.5rem]">
+        <div className="shell grid gap-8 pb-9 pt-10 md:grid-cols-2 md:items-center md:gap-10 md:pb-12 md:pt-12 lg:gap-16 lg:pb-16 lg:pt-16">
+          <div className="min-w-0">
+            {label ? <p className="label mb-5 text-terracotta-deep">{label}</p> : null}
+            <h1 className="display-hero-inner max-w-[13ch] text-olive-deep">
+              {title.split(" ").map((word, index) => (
+                <span key={index}>{index > 0 ? " " : null}{accent?.includes(word) ? <em className="text-terracotta-deep">{word}</em> : word}</span>
+              ))}
+            </h1>
+            {lede ? <p className="lede mt-6 max-w-[40ch] text-ink-soft">{lede}</p> : null}
+            {children ? <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-4">{children}</div> : null}
+          </div>
+          <Photo slot={image} focal={focal} sizes="(min-width: 1344px) 600px, (min-width: 768px) 47vw, 94vw" priority className="aspect-[4/3] md:aspect-[4/5] lg:aspect-[5/4]" />
+        </div>
+      </section>
+    );
+  }
   return (
     <CinematicHero
       photo={
@@ -206,38 +227,29 @@ const approvalLabels: Record<ApprovalState, { text: string; tone: "proposed" | "
  */
 export function PracticeDiptych({ items }: { items: { practice: Practice; image: ImageSlot; focal?: string }[] }) {
   return (
-    <div className="grid gap-px bg-ivory md:grid-cols-2">
+    <div className="grid gap-8 md:grid-cols-2 md:gap-6 lg:gap-9">
       {items.map(({ practice, image, focal }, index) => (
-        <article
-          key={practice.key}
-          className="on-dark relative isolate flex min-h-[78dvh] items-end overflow-hidden bg-olive-deep text-ivory md:min-h-[92dvh]"
-        >
+        <article key={practice.key} className="grid content-start border border-line bg-ivory-deep">
           <Photo
             slot={image}
             focal={focal}
-            sizes="(min-width: 768px) 50vw, 100vw"
-            className="absolute inset-0 -z-10 h-full w-full bg-olive-deep"
+            sizes="(min-width: 1344px) 600px, (min-width: 768px) 46vw, 94vw"
+            className="aspect-[4/3] md:aspect-[5/3]"
           />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-t from-olive-deep/95 via-olive-deep/65 via-50% to-olive-deep/25"
-          />
-          <Reveal delay={index * 0.1} className="w-full px-[clamp(1.25rem,4vw,3.5rem)] pb-12 pt-40 md:pb-16">
-            <h3 className="display-1">{practice.name}</h3>
-            <p className="mt-3 text-[0.9375rem] text-sand">{practice.leadLine}</p>
-            <p className="lede mt-6 max-w-[36ch] text-ivory/90 md:min-h-[3.2em]">{practice.summary}</p>
-            <ul className="mt-8 grid gap-y-2 text-[0.9375rem] text-ivory/85">
+          <Reveal delay={index * 0.06} className="px-6 pb-7 pt-6 sm:px-8 sm:pb-8 sm:pt-7 lg:px-10">
+            <p className="label text-terracotta-deep">{practice.leadLine}</p>
+            <h3 className="display-2 mt-3">{practice.name}</h3>
+            <p className="mt-4 max-w-[42ch] text-ink-soft md:min-h-[3.4em]">{practice.summary}</p>
+            <ul className="mt-5 grid gap-2 border-t border-line pt-5 text-[0.9375rem] text-ink-soft">
               {practice.offerings.map((offering) => (
                 <li key={offering} className="flex items-center gap-3">
-                  <span aria-hidden className="h-px w-3 bg-sand" />
+                  <span aria-hidden className="h-px w-3 shrink-0 bg-terracotta" />
                   {offering}
                 </li>
               ))}
             </ul>
-            <div className="mt-10">
-              <ButtonLink href={practice.href} variant="outline-light">
-                {practice.name}
-              </ButtonLink>
+            <div className="mt-6">
+              <ArrowLink href={practice.href} className="min-h-11 text-olive-deep">{practice.name}</ArrowLink>
             </div>
           </Reveal>
         </article>

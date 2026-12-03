@@ -26,7 +26,8 @@ export default async function ExperiencesPage() {
   return (
     <>
       <PageHero
-        image="meditation-2"
+        editorial
+        image="editorial-together"
         label="Yoga & Sound"
         title="Movement, then listening."
         lede="Combined experiences planned by George and Ranjith together. Each practice also stands alone, and you can choose either."

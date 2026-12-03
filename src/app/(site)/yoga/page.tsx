@@ -22,12 +22,13 @@ export default function YogaPage() {
   return (
     <>
       <PageHero
-        image="day-2"
+        editorial
+        image="editorial-yoga"
         label="Sthira Yoga · Led by Ranjith"
         title="Practice that steadies."
         lede="Yoga taught slowly enough to feel, with the breath leading and the teaching shaped to the person in the room."
       >
-        <ButtonLink href="#enquire-yoga" variant="light">
+        <ButtonLink href="#enquire-yoga">
           Enquire
         </ButtonLink>
       </PageHero>

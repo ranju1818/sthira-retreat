@@ -45,15 +45,16 @@ export default async function MaltaRetreatPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       <PageHero
+        editorial
         image="malta-coast"
         label="Anāhata Sound × Sthira Yoga"
         title={retreat.title}
         lede="Arrive and ground. Breathe and reconnect. Integrate and renew. A small-group retreat where yoga and sound each have their own place."
       >
-        <ButtonLink href="#register" variant="light">
+        <ButtonLink href="#register">
           Register interest
         </ButtonLink>
-        <ButtonLink href="#programme" variant="outline-light" arrow={false}>
+        <ButtonLink href="#programme" variant="outline" arrow={false}>
           See the programme
         </ButtonLink>
       </PageHero>

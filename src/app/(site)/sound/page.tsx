@@ -40,20 +40,21 @@ export default async function SoundPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
 
       <PageHero
-        image="exp-sound"
+        editorial
+        image="editorial-sound"
         label={`${sound.name} · ${sound.leadLine}`}
         title="Sound, complete in itself."
         accent={["itself."]}
         lede="Sound journeys played live by George Attard. You lie down, close your eyes and listen. Nothing else is asked of you."
       >
-        <ButtonLink href="#enquire-sound" variant="light">
+        <ButtonLink href="#enquire-sound">
           Enquire about sound
         </ButtonLink>
         <a
           href={sound.externalUrl!}
           target="_blank"
           rel="noopener noreferrer"
-          className="on-dark group inline-flex select-none items-center justify-center gap-3 whitespace-nowrap border border-ivory/70 px-7 py-4 text-[0.8125rem] font-medium uppercase leading-none tracking-[0.14em] text-ivory transition-colors duration-200 hover:bg-ivory hover:text-olive-deep active:translate-y-px"
+          className="group inline-flex select-none items-center justify-center gap-3 whitespace-nowrap border border-charcoal/70 px-7 py-4 text-[0.8125rem] font-medium uppercase leading-none tracking-[0.14em] text-charcoal transition-colors duration-200 hover:bg-charcoal hover:text-ivory active:translate-y-px"
         >
           {sound.externalLabel}
           <ArrowUpRight aria-hidden size={15} />

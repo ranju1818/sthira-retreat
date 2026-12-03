@@ -177,14 +177,14 @@ Indexing is blocked in three places while `NEXT_PUBLIC_SITE_INDEXABLE` is unset:
 - **Palette:** warm ivory, forest olive, sage, sand, terracotta and warm charcoal, defined as tokens in `globals.css`. Terracotta is the single accent.
 - **Type:** Cormorant Garamond for headings, Hanken Grotesk for text. Both are self-hosted from `src/fonts` under the SIL Open Font License and loaded through `next/font/local` in `src/app/fonts.ts`, which preloads the Latin files and sizes the fallback fonts to avoid layout shift.
 - **Shape:** square corners throughout.
-- **Motion:** content fades up once as it enters the viewport, the hero photograph settles on load, and the experiences index cross-fades its image. Hover and press feedback stays at or under 200ms. All of it is skipped under reduced motion.
+- **Motion:** content fades up once as it enters the viewport, cinematic hero photographs settle on load, and the experiences index cross-fades its image. Hover and press feedback stays at or under 200ms. All of it is skipped under reduced motion.
 - **Components:** `src/components/ui.tsx` (buttons, links, photos, tags, FAQ), `src/components/sections.tsx` (heroes, programme, people, call to action), `src/components/enquiry-form.tsx`.
 
 ## Experience layer
 
 The homepage is built as a short experience of a session, using Motion for React (`src/components/experience.tsx`):
 
-- **Hero:** the headline rises word by word and the photograph drifts back as you scroll.
+- **Hero:** the homepage and key enquiry routes use a still editorial split layout; the remaining cinematic heroes retain their motion.
 - **Two words:** a statement on sthira and anāhata that fills in word by word at reading pace.
 - **Two practices:** an equal diptych for Anāhata Sound and Sthira Yoga.
 - **One breath, or one note:** a guided breath beside a bowl you can strike. The tone is synthesised with the Web Audio API and is labelled as not being a recording of George.
@@ -194,13 +194,13 @@ Background videos only play while on screen. Under `prefers-reduced-motion` the 
 
 ## Imagery
 
-All photographs are stock images from Wikimedia Commons, used for illustration. They do not show STHIRA retreats, venues, teachers or guests, and the site says so in the footer.
+The preview uses licensed stock photography from Wikimedia Commons and an original AI-generated editorial set. Neither shows our actual retreats, venues, teachers or guests. The generated images live in `public/images/editorial/` and are mapped in `src/content/editorial-images.ts`.
 
-Most are under Creative Commons Attribution or Attribution-ShareAlike licences, which require visible credit. That credit is the public `/credits` page, generated from `src/content/images.json`. Keep that page online, and linked from the footer, for as long as these images are used. `IMAGE_CREDITS.md` holds the same record for the repository.
+Most stock photographs are under Creative Commons Attribution or Attribution-ShareAlike licences, which require visible credit. That credit is the public `/credits` page, generated from `src/content/images.json`. Keep that page online, and linked from the footer, for as long as these images are used. `IMAGE_CREDITS.md` holds the same record for the repository.
 
 Licences were recorded as stated on each file's Wikimedia Commons page. Re-check them at the source, or replace the images with commissioned photography, before launch.
 
-To change an image, replace the file in `public/images/`, update its entry in `images.json` (including `width`, `height`, `alt` and the credit fields), and update `IMAGE_CREDITS.md`.
+To change a stock image, replace the file in `public/images/`, update its entry in `images.json` (including `width`, `height`, `alt` and the credit fields), and update `IMAGE_CREDITS.md`.
 
 ## Decisions worth knowing
 

@@ -85,9 +85,9 @@ export function Footer() {
             {brand.isProposal
               ? "The shared identity shown here is a proposal for both partners to review, not a confirmed legal or commercial structure. "
               : ""}
-            Retreat dates, venues, prices and additional practitioners are proposed and not yet confirmed. Photography
-            is illustrative stock imagery and does not show our retreats, venues, teachers or guests. Yoga, breathwork
-            and sound are not medical treatment.
+            Retreat dates, venues, prices and additional practitioners are proposed and not yet confirmed. Images
+            include licensed stock photography and generated illustrations. They do not show our retreats, venues,
+            teachers or guests. Yoga, breathwork and sound are not medical treatment.
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
             <p>© Anāhata Sound and Sthira Yoga. Each practice keeps its own name and identity.</p>

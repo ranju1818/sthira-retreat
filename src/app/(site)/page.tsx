@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { ArrowLink, ButtonLink, Photo, StatusTag } from "@/components/ui";
+import { EditorialHero } from "@/components/editorial-hero";
 import { PartnerPair, PeopleList, PracticeDiptych } from "@/components/sections";
-import { AmbientVideo, BreathPacer, CinematicHero, DayJourney, SingingBowl, WordReveal } from "@/components/experience";
+import { AmbientVideo, BreathPacer, DayJourney, SingingBowl, WordReveal } from "@/components/experience";
 import { Reveal } from "@/components/reveal";
 import { brand, partnerSlugs, practiceList, practices } from "@/content/brand";
 import { combinedFormats } from "@/content/experiences";
@@ -42,43 +43,40 @@ export default async function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation) }} />
 
-      {/* 1-2. Shared identity and hero */}
-      <CinematicHero
-        tall
-        photo={
-          <Photo
-            slot="hero-home"
-            sizes="(max-width: 640px) 170vw, (max-width: 1024px) 140vw, 100vw"
-            priority
-            className="absolute inset-0 h-full w-full bg-olive-deep"
-          />
-        }
-        label="Anāhata Sound × Sthira Yoga"
-        title="Where movement meets stillness."
-        accent={["stillness."]}
-        lede="Two complementary practices brought together through a shared passion for meaningful yoga, sound and wellness experiences in Malta and beyond."
-      >
-        <ButtonLink href="/sound" variant="outline-light">
-          Anāhata Sound
-        </ButtonLink>
-        <ButtonLink href="/yoga" variant="outline-light">
-          Sthira Yoga
-        </ButtonLink>
-        <ButtonLink href="/retreats" variant="light">
-          Retreats
-        </ButtonLink>
-      </CinematicHero>
+      <EditorialHero />
+
+      {/* 3. Two standalone practices, equal */}
+      <section aria-labelledby="practices-heading" className="shell section-tight">
+        <div className="pb-8 md:pb-10">
+          <Reveal>
+            <p className="label mb-4 text-terracotta-deep">The practices</p>
+            <h2 id="practices-heading" className="display-2 max-w-[18ch]">
+              Two practices, each complete on its own.
+            </h2>
+            <p className="lede mt-5 max-w-[52ch] text-ink-soft">
+              Come for sound. Come for yoga. Neither depends on the other, and each is led by the person who has made it
+              their work.
+            </p>
+          </Reveal>
+        </div>
+        <PracticeDiptych
+          items={[
+            { practice: practices.sound, image: "editorial-sound" },
+            { practice: practices.yoga, image: "editorial-yoga" },
+          ]}
+        />
+      </section>
 
       {/* Two words */}
-      <section className="section">
+      <section className="section-tight border-y border-line bg-ivory-deep">
         <div className="shell">
           <WordReveal
             className="max-w-[26ch] font-serif text-[clamp(1.9rem,4.2vw,3.75rem)] font-medium leading-[1.12] tracking-[-0.012em] text-olive-deep"
             text="Anāhata is the unstruck sound, the resonance of the heart. Sthira is Sanskrit for what is steady and grounded. One practice begins in listening, the other in movement. Both arrive at stillness."
           />
-          <dl className="mt-16 grid gap-px border-y border-charcoal/25 bg-charcoal/25 sm:grid-cols-2">
+          <dl className="mt-10 grid gap-px border-y border-charcoal/25 bg-charcoal/25 sm:grid-cols-2">
             {practiceList.map((practice, index) => (
-              <div key={practice.key} className={`bg-ivory py-8 ${index === 0 ? "sm:pr-10" : "sm:pl-10"}`}>
+              <div key={practice.key} className={`bg-ivory-deep py-7 ${index === 0 ? "sm:pr-10" : "sm:pl-10"}`}>
                 <dt className="font-serif text-[clamp(3rem,7vw,5.5rem)] italic leading-[1.1] text-olive" lang="sa-Latn">
                   {practice.word}
                 </dt>
@@ -94,27 +92,6 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {/* 3. Two standalone practices, equal */}
-      <section aria-labelledby="practices-heading">
-        <div className="shell pb-14">
-          <Reveal>
-            <h2 id="practices-heading" className="display-2 max-w-[18ch]">
-              Two practices, each complete on its own.
-            </h2>
-            <p className="lede mt-5 max-w-[52ch] text-ink-soft">
-              Come for sound. Come for yoga. Neither depends on the other, and each is led by the person who has made it
-              their work.
-            </p>
-          </Reveal>
-        </div>
-        <PracticeDiptych
-          items={[
-            { practice: practices.sound, image: "sound-2" },
-            { practice: practices.yoga, image: "exp-yoga" },
-          ]}
-        />
-      </section>
-
       {/* One breath, one note */}
       <section className="on-dark relative isolate overflow-hidden bg-olive-deep text-ivory">
         <AmbientVideo
@@ -122,7 +99,7 @@ export default async function HomePage() {
           poster="/media/still-water.jpg"
           className="absolute inset-0 -z-10 h-full w-full object-cover"
         />
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-olive-deep/80" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-olive-deep/70" />
         <div className="shell section">
           <Reveal>
             <h2 className="display-2 mx-auto max-w-[18ch] text-center">Begin with one note, or one breath.</h2>
@@ -144,12 +121,12 @@ export default async function HomePage() {
       {/* 4. Yoga and sound together */}
       <section className="section">
         <div className="shell grid gap-14 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <Reveal>
-              <Photo slot="yoga-3" sizes="(min-width: 1024px) 38vw, 100vw" className="aspect-[4/3] lg:aspect-[4/5]" />
+              <Photo slot="editorial-together" sizes="(min-width: 1024px) 38vw, 100vw" className="aspect-[4/3] lg:aspect-[4/5]" />
             </Reveal>
           </div>
-          <div className="lg:col-span-6 lg:col-start-7">
+          <div className="min-w-0 lg:col-span-6 lg:col-start-7">
             <Reveal>
               <h2 className="display-2 max-w-[14ch]">And when they meet.</h2>
               <p className="lede mt-6 max-w-[48ch] text-ink-soft">
@@ -170,7 +147,7 @@ export default async function HomePage() {
               ))}
             </ul>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-5">
-              <ButtonLink href="/experiences" variant="outline">
+              <ButtonLink href="/experiences" variant="outline" className="max-[360px]:px-4">
                 Yoga and sound together
               </ButtonLink>
             </div>

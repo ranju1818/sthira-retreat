@@ -67,7 +67,7 @@ export default function TermsPage() {
 
       <h2>Photography</h2>
       <p>
-        Photographs on this preview are licensed stock images used for illustration. They do not show our retreats,
+        Images on this preview include licensed stock photography and AI-generated editorial illustrations. They do not show our retreats,
         venues, teachers or guests.
       </p>
 

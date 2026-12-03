@@ -38,3 +38,7 @@ Two silent background loops are used for atmosphere. They are free hero backgrou
 | --- | --- | --- |
 | `public/media/still-water.mp4` | Mossy rocks on still, misty water | MotionSites backgrounds, "Mossy Islets" |
 | `public/media/blossom-water.mp4` | A white blossom floating on dark green water | MotionSites backgrounds, "Floating Blossom" |
+
+## Original editorial illustrations
+
+The four WebP files in `public/images/editorial/` are AI-generated illustrations produced for the design preview. They do not depict actual retreat venues, teachers, guests or George’s instruments. The coast is inspired by the Maltese landscape and is not a photograph of a named location. Existing stock attributions remain unchanged.

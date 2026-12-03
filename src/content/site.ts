@@ -68,7 +68,7 @@ export const footerNav: { heading: string; items: NavItem[] }[] = [
 ];
 
 /** Routes whose first section is plain ivory, so the header starts solid. */
-export const plainHeaderRoutes = ["/our-people", "/contact", "/privacy", "/terms", "/credits"];
+export const plainHeaderRoutes = ["/", "/sound", "/yoga", "/experiences", "/retreats", "/retreats/malta", "/our-people", "/contact", "/privacy", "/terms", "/credits"];
 
 /** Every public route, used by the sitemap and by the end-to-end tests. */
 export const publicRoutes = [

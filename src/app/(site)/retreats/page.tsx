@@ -60,12 +60,13 @@ export default async function RetreatsPage() {
   return (
     <>
       <PageHero
-        image="hero-alt-1"
+        editorial
+        image="malta-sea"
         label={brand.retreatsName}
         title="A few days, well spent."
         lede="Shared retreats in which yoga and sound each have their own place, with room left for rest."
       >
-        <ButtonLink href="/contact?type=retreat" variant="light">
+        <ButtonLink href="/contact?type=retreat">
           Register interest
         </ButtonLink>
       </PageHero>

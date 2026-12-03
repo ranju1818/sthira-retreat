@@ -8,7 +8,7 @@ import { brand } from "@/content/brand";
 export function Wordmark({ size = "header" }: { size?: "header" | "footer" }) {
   const scale =
     size === "footer"
-      ? "text-[1.7rem] tracking-[0.24em] sm:text-[2.4rem] md:text-[3rem]"
+      ? "text-[1.35rem] tracking-[0.15em] min-[380px]:text-[1.7rem] min-[380px]:tracking-[0.24em] sm:text-[2.4rem] md:text-[3rem]"
       : "text-[1.02rem] tracking-[0.2em] min-[400px]:text-[1.15rem] sm:text-[1.3rem] sm:tracking-[0.24em]";
   return (
     <span className={`inline-flex items-baseline whitespace-nowrap font-serif font-medium uppercase leading-none ${scale}`}>
