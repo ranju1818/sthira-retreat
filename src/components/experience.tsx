@@ -53,6 +53,13 @@ export function AmbientVideo({ src, poster, className }: { src: string; poster: 
 
 /* ---------------------------------------------------------------- Home hero */
 
+export type HeroFilm = {
+  /** Landscape cut. */
+  src: string;
+  /** Optional upright cut for phones held in portrait. */
+  portrait?: string;
+};
+
 /**
  * Opening frame for every page with a photograph. The headline rises word by
  * word, and the photograph drifts back as you scroll, as if stepping in.
@@ -64,9 +71,12 @@ export function CinematicHero({
   label,
   lede,
   tall = false,
+  film,
   children,
 }: {
   photo: ReactNode;
+  /** A silent loop laid over the photograph once it can play. */
+  film?: HeroFilm;
   title: string;
   /** Words of the title set in italic. */
   accent?: string[];
@@ -83,6 +93,18 @@ export function CinematicHero({
   const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0]);
   const lift = useTransform(scrollYProgress, [0, 1], [0, -70]);
   const words = title.split(" ");
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const inView = useInView(ref, { amount: 0.05 });
+  const [filmReady, setFilmReady] = useState(false);
+  const [filmPaused, setFilmPaused] = useState(false);
+  const showFilm = Boolean(film) && !reduce;
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (inView && !filmPaused) video.play().catch(() => {});
+    else video.pause();
+  }, [inView, filmPaused, showFilm]);
 
   return (
     <section
@@ -99,6 +121,25 @@ export function CinematicHero({
           transition={{ duration: 2.6, ease: EASE }}
         >
           {photo}
+          {film && showFilm ? (
+            <video
+              ref={videoRef}
+              className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${
+                filmReady ? "opacity-100" : "opacity-0"
+              }`}
+              muted
+              loop
+              playsInline
+              autoPlay
+              preload="auto"
+              aria-hidden
+              tabIndex={-1}
+              onPlaying={() => setFilmReady(true)}
+            >
+              {film.portrait ? <source src={film.portrait} type="video/mp4" media="(orientation: portrait)" /> : null}
+              <source src={film.src} type="video/mp4" />
+            </video>
+          ) : null}
         </motion.div>
       </motion.div>
       <div
@@ -142,6 +183,17 @@ export function CinematicHero({
           </motion.div>
         ) : null}
       </motion.div>
+      {film && showFilm ? (
+        <button
+          type="button"
+          onClick={() => setFilmPaused((value) => !value)}
+          aria-pressed={filmPaused}
+          aria-label={filmPaused ? "Play background film" : "Pause background film"}
+          className="absolute bottom-5 right-5 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full border border-ivory/50 bg-olive-deep/40 text-ivory backdrop-blur-sm transition-colors duration-200 hover:bg-olive-deep/70 md:bottom-8 md:right-8"
+        >
+          {filmPaused ? <Play aria-hidden size={15} weight="fill" /> : <Pause aria-hidden size={15} weight="fill" />}
+        </button>
+      ) : null}
     </section>
   );
 }
